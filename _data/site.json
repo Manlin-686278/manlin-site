@@ -1,19 +1,4 @@
 {
-  "meta": {
-    "title": "漫琳 Maureen｜聲音美學・心靈成長｜以樂為藥，讓祝福有聲",
-    "description": "漫琳 Maureen，八吉祥音樂工作室創辦人。以古典音樂、尼泊爾頌缽、芳香與呼吸靜心，陪伴你放慢步伐、放鬆休息，找回內在的從容。一日聲音美學課程 NT$888。",
-    "og_image": "/images/og-image.jpg"
-  },
-  "links": {
-    "line_url": "",
-    "facebook_url": "",
-    "instagram_url": "",
-    "youtube_url": "",
-    "studio_url": "https://bajixiang-studio.github.io/",
-    "email": "",
-    "phone": "",
-    "address": ""
-  },
   "sections": {
     "method": true,
     "studio": true,
@@ -23,6 +8,21 @@
     "register": true,
     "explore": true,
     "faq": true
+  },
+  "links": {
+    "line_url": "",
+    "facebook_url": "",
+    "instagram_url": "",
+    "youtube_url": "",
+    "studio_url": "https://bajixiang-studio.github.io/",
+    "email": "maureen686278@gmail.com",
+    "phone": "",
+    "address": ""
+  },
+  "meta": {
+    "title": "漫琳 Maureen｜聲音美學・心靈成長｜以樂為藥，讓祝福有聲",
+    "description": "漫琳 Maureen，八吉祥音樂工作室創辦人。以古典音樂、尼泊爾頌缽、芳香與呼吸靜心，陪伴你放慢步伐、放鬆休息，找回內在的從容。一日聲音美學課程 NT$888。",
+    "og_image": "/images/og-image.jpg"
   },
   "buttons": {
     "line": "加入 LINE 諮詢",
@@ -62,10 +62,22 @@
     "heading": "聲音美學的四種陪伴",
     "intro": "融合古典音樂、尼泊爾頌缽、聲音共振、芳香、呼吸引導與靜心練習，營造舒適、安全且具藝術美感的放鬆空間，由外而內，慢慢放下緊繃。",
     "values": [
-      { "title": "紓解壓力", "text": "聆聽柔和的音色與頌缽悠長的餘韻，練習放下緊繃，好好休息。" },
-      { "title": "情緒覺察", "text": "透過音樂與靜心，陪伴你覺察情緒，給它一個溫柔安放的空間。" },
-      { "title": "身心節奏", "text": "跟著呼吸與規律的節奏慢下來，回到舒適自在的生活步調。" },
-      { "title": "睡前放鬆", "text": "建立安靜的睡前儀式，以音樂與芳香為一天溫柔收尾。" }
+      {
+        "title": "紓解壓力",
+        "text": "聆聽柔和的音色與頌缽悠長的餘韻，練習放下緊繃，好好休息。"
+      },
+      {
+        "title": "情緒覺察",
+        "text": "透過音樂與靜心，陪伴你覺察情緒，給它一個溫柔安放的空間。"
+      },
+      {
+        "title": "身心節奏",
+        "text": "跟著呼吸與規律的節奏慢下來，回到舒適自在的生活步調。"
+      },
+      {
+        "title": "睡前放鬆",
+        "text": "建立安靜的睡前儀式，以音樂與芳香為一天溫柔收尾。"
+      }
     ]
   },
   "about": {
@@ -122,14 +134,62 @@
     "image_alt": "八吉祥音樂工作室的八吉祥標誌",
     "text": "以東方八吉祥的文化寓意，結合不同的聲音頻率與音樂元素，發展出八大主題體驗。讓每一次聆聽，都成為與自己相遇的旅程。",
     "items": [
-      { "hz": "396 Hz", "name": "寶傘", "theme": "安全感", "image": "/images/symbols/parasol.svg", "text": "如傘蔭庇，在聲音中感受被守護的安心。" },
-      { "hz": "417 Hz", "name": "金魚", "theme": "創造力", "image": "/images/symbols/fish.svg", "text": "如魚悠游，讓想法與靈感自在流動。" },
-      { "hz": "528 Hz", "name": "勝利幢", "theme": "行動力", "image": "/images/symbols/banner.svg", "text": "立起心中的旗幟，溫柔而堅定地向前。" },
-      { "hz": "639 Hz", "name": "蓮花", "theme": "愛與關係", "image": "/images/symbols/lotus.svg", "text": "出淤泥而不染，以柔軟的心連結彼此。" },
-      { "hz": "741 Hz", "name": "白海螺", "theme": "溝通表達", "image": "/images/symbols/conch.svg", "text": "螺聲遠揚，練習真誠地說出內在的聲音。" },
-      { "hz": "852 Hz", "name": "吉祥結", "theme": "內在覺察", "image": "/images/symbols/knot.svg", "text": "環環相扣，看見生命之間細緻的連結。" },
-      { "hz": "432 Hz", "name": "法輪", "theme": "智慧平衡", "image": "/images/symbols/wheel.svg", "text": "法輪常轉，在流動中找到平衡與從容。" },
-      { "hz": "963 Hz", "name": "寶瓶", "theme": "整體和諧", "image": "/images/symbols/vase.svg", "text": "寶瓶盈滿，收藏祝福，也分享美好。" }
+      {
+        "image": "/images/symbols/parasol.svg",
+        "hz": "396 Hz",
+        "name": "寶傘",
+        "theme": "安全感",
+        "text": "如傘蔭庇，在聲音中感受被守護的安心。"
+      },
+      {
+        "image": "/images/symbols/fish.svg",
+        "hz": "417 Hz",
+        "name": "金魚",
+        "theme": "創造力",
+        "text": "如魚悠游，讓想法與靈感自在流動。"
+      },
+      {
+        "image": "/images/symbols/banner.svg",
+        "hz": "528 Hz",
+        "name": "勝利幢",
+        "theme": "行動力",
+        "text": "立起心中的旗幟，溫柔而堅定地向前。"
+      },
+      {
+        "image": "/images/symbols/lotus.svg",
+        "hz": "639 Hz",
+        "name": "蓮花",
+        "theme": "愛與關係",
+        "text": "出淤泥而不染，以柔軟的心連結彼此。"
+      },
+      {
+        "image": "/images/symbols/conch.svg",
+        "hz": "741 Hz",
+        "name": "白海螺",
+        "theme": "溝通表達",
+        "text": "螺聲遠揚，練習真誠地說出內在的聲音。"
+      },
+      {
+        "image": "/images/symbols/knot.svg",
+        "hz": "852 Hz",
+        "name": "吉祥結",
+        "theme": "內在覺察",
+        "text": "環環相扣，看見生命之間細緻的連結。"
+      },
+      {
+        "image": "/images/symbols/wheel.svg",
+        "hz": "432 Hz",
+        "name": "法輪",
+        "theme": "智慧平衡",
+        "text": "法輪常轉，在流動中找到平衡與從容。"
+      },
+      {
+        "image": "/images/symbols/vase.svg",
+        "hz": "963 Hz",
+        "name": "寶瓶",
+        "theme": "整體和諧",
+        "text": "寶瓶盈滿，收藏祝福，也分享美好。"
+      }
     ],
     "note": "八吉祥與頻率配對為工作室的象徵性主題設計，非經證實的醫療功效。",
     "studio_note": "更多課程、體驗與活動資訊，請見八吉祥音樂工作室官方網站。"
@@ -137,9 +197,9 @@
   "register": {
     "eyebrow": "Registration",
     "heading": "掃碼洽詢・預約報名",
-    "text": "用手機 LINE 掃描 QR Code，或點「加入 LINE 諮詢」，傳送報名訊息給工作室，我們會回覆場次、名額與付款方式。",
     "qr": "/images/line-qr.jpg",
     "qr_alt": "八吉祥音樂工作室 LINE 官方帳號 QR Code",
+    "text": "用手機 LINE 掃描 QR Code，或點「加入 LINE 諮詢」，傳送報名訊息給工作室，我們會回覆場次、名額與付款方式。",
     "copy_button": "複製報名訊息",
     "copied": "已複製，請貼到 LINE 對話框",
     "message": "您好，我想報名 NT$888 一日聲音美學課程，請提供場次與報名方式。",
@@ -149,16 +209,37 @@
     "eyebrow": "Explore More",
     "heading": "讓聲音融入生活",
     "items": [
-      { "title": "主題體驗", "text": "睡眠放鬆、情緒覺察、關係與身心平衡。" },
-      { "title": "八週課程", "text": "持續練習音樂、芳香與靜心。" },
-      { "title": "私人體驗", "text": "一對一頌缽與芳香放鬆。" },
-      { "title": "企業與培訓", "text": "團體舒壓、包場及頌缽師培訓洽詢。" }
+      {
+        "title": "主題體驗",
+        "text": "睡眠放鬆、情緒覺察、關係與身心平衡。"
+      },
+      {
+        "title": "八週課程",
+        "text": "持續練習音樂、芳香與靜心。"
+      },
+      {
+        "title": "私人體驗",
+        "text": "一對一頌缽與芳香放鬆。"
+      },
+      {
+        "title": "企業與培訓",
+        "text": "團體舒壓、包場及頌缽師培訓洽詢。"
+      }
     ],
     "faq_heading": "常見問題",
     "faq": [
-      { "q": "沒有音樂基礎可以參加嗎？", "a": "可以，課程規劃以入門體驗為主，不需要任何音樂或頌缽基礎。" },
-      { "q": "如何完成報名？", "a": "掃描官方 LINE QR Code 或點「加入 LINE 諮詢」洽詢場次，由工作室確認名額及付款方式。" },
-      { "q": "音頻體驗可以取代醫療嗎？", "a": "不可以。本活動為藝術、放鬆與自我照顧體驗，不提供診斷或治療。如有身心健康上的疑慮，請諮詢合格的醫師或心理師。" }
+      {
+        "q": "沒有音樂基礎可以參加嗎？",
+        "a": "可以，課程規劃以入門體驗為主，不需要任何音樂或頌缽基礎。"
+      },
+      {
+        "q": "如何完成報名？",
+        "a": "掃描官方 LINE QR Code 或點「加入 LINE 諮詢」洽詢場次，由工作室確認名額及付款方式。"
+      },
+      {
+        "q": "音頻體驗可以取代醫療嗎？",
+        "a": "不可以。本活動為藝術、放鬆與自我照顧體驗，不提供診斷或治療。如有身心健康上的疑慮，請諮詢合格的醫師或心理師。"
+      }
     ]
   },
   "footer": {

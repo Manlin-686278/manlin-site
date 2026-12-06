@@ -1,19 +1,4 @@
 {
-  "meta": {
-    "title": "漫琳 Maureen｜聲音美學・心靈成長｜以樂為藥，讓祝福有聲",
-    "description": "漫琳 Maureen，八吉祥音樂工作室創辦人。以古典音樂、尼泊爾頌缽、芳香與呼吸靜心，陪伴你放慢步伐、放鬆休息，找回內在的從容。一日聲音美學課程 NT$888。",
-    "og_image": "/images/og-image.jpg"
-  },
-  "links": {
-    "line_url": "",
-    "facebook_url": "",
-    "instagram_url": "",
-    "youtube_url": "",
-    "studio_url": "https://bajixiang-studio.github.io/",
-    "email": "",
-    "phone": "",
-    "address": ""
-  },
   "sections": {
     "method": true,
     "studio": true,
@@ -23,6 +8,21 @@
     "register": true,
     "explore": true,
     "faq": true
+  },
+  "links": {
+    "line_url": "",
+    "facebook_url": "",
+    "instagram_url": "",
+    "youtube_url": "",
+    "studio_url": "https://bajixiang-studio.github.io/",
+    "email": "maureen686278@gmail.com",
+    "phone": "",
+    "address": ""
+  },
+  "meta": {
+    "title": "漫琳 Maureen｜聲音美學・心靈成長｜以樂為藥，讓祝福有聲",
+    "description": "漫琳 Maureen，八吉祥音樂工作室創辦人。以古典音樂、尼泊爾頌缽、芳香與呼吸靜心，陪伴你放慢步伐、放鬆休息，找回內在的從容。一日聲音美學課程 NT$888。",
+    "og_image": "/images/og-image.jpg"
   },
   "buttons": {
     "line": "加入 LINE 諮詢",
@@ -137,9 +137,9 @@
   "register": {
     "eyebrow": "Registration",
     "heading": "掃碼洽詢・預約報名",
-    "text": "用手機 LINE 掃描 QR Code，或點「加入 LINE 諮詢」，傳送報名訊息給工作室，我們會回覆場次、名額與付款方式。",
     "qr": "/images/line-qr.jpg",
     "qr_alt": "八吉祥音樂工作室 LINE 官方帳號 QR Code",
+    "text": "用手機 LINE 掃描 QR Code，或點「加入 LINE 諮詢」，傳送報名訊息給工作室，我們會回覆場次、名額與付款方式。",
     "copy_button": "複製報名訊息",
     "copied": "已複製，請貼到 LINE 對話框",
     "message": "您好，我想報名 NT$888 一日聲音美學課程，請提供場次與報名方式。",
@@ -149,16 +149,37 @@
     "eyebrow": "Explore More",
     "heading": "讓聲音融入生活",
     "items": [
-      { "title": "主題體驗", "text": "睡眠放鬆、情緒覺察、關係與身心平衡。" },
-      { "title": "八週課程", "text": "持續練習音樂、芳香與靜心。" },
-      { "title": "私人體驗", "text": "一對一頌缽與芳香放鬆。" },
-      { "title": "企業與培訓", "text": "團體舒壓、包場及頌缽師培訓洽詢。" }
+      {
+        "title": "主題體驗",
+        "text": "睡眠放鬆、情緒覺察、關係與身心平衡。"
+      },
+      {
+        "title": "八週課程",
+        "text": "持續練習音樂、芳香與靜心。"
+      },
+      {
+        "title": "私人體驗",
+        "text": "一對一頌缽與芳香放鬆。"
+      },
+      {
+        "title": "企業與培訓",
+        "text": "團體舒壓、包場及頌缽師培訓洽詢。"
+      }
     ],
     "faq_heading": "常見問題",
     "faq": [
-      { "q": "沒有音樂基礎可以參加嗎？", "a": "可以，課程規劃以入門體驗為主，不需要任何音樂或頌缽基礎。" },
-      { "q": "如何完成報名？", "a": "掃描官方 LINE QR Code 或點「加入 LINE 諮詢」洽詢場次，由工作室確認名額及付款方式。" },
-      { "q": "音頻體驗可以取代醫療嗎？", "a": "不可以。本活動為藝術、放鬆與自我照顧體驗，不提供診斷或治療。如有身心健康上的疑慮，請諮詢合格的醫師或心理師。" }
+      {
+        "q": "沒有音樂基礎可以參加嗎？",
+        "a": "可以，課程規劃以入門體驗為主，不需要任何音樂或頌缽基礎。"
+      },
+      {
+        "q": "如何完成報名？",
+        "a": "掃描官方 LINE QR Code 或點「加入 LINE 諮詢」洽詢場次，由工作室確認名額及付款方式。"
+      },
+      {
+        "q": "音頻體驗可以取代醫療嗎？",
+        "a": "不可以。本活動為藝術、放鬆與自我照顧體驗，不提供診斷或治療。如有身心健康上的疑慮，請諮詢合格的醫師或心理師。"
+      }
     ]
   },
   "footer": {

@@ -267,7 +267,7 @@ collections:
                 widget: list
                 summary: "{{fields.name}} {{fields.hz}}"
                 fields:
-                  - { name: image, label: 插圖（直式 4:5，約 420×525，請用不含文字的版本）, widget: image, required: false }
+                  - { name: image, label: 插圖（橫式 4:3，約 640×480，請用不含文字的版本）, widget: image, required: false }
                   - { name: hz, label: 頻率, widget: string }
                   - { name: name, label: 名稱, widget: string }
                   - { name: theme, label: 主題短句, widget: string }

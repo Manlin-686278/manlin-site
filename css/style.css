@@ -252,15 +252,15 @@ p { margin: 0 0 1.2em; }
 .section--night .btn--outline:hover { background: var(--gold-soft); color: var(--forest-deep); }
 .section--night .emblem { box-shadow: 0 0 0 6px rgba(220, 203, 166, .12), 0 0 40px rgba(240, 210, 140, .35); }
 
-.freqs { list-style: none; margin: 8px 0 28px; padding: 0; display: grid; gap: 34px 22px; grid-template-columns: 1fr; perspective: 1200px; }
+.freqs { list-style: none; margin: 8px 0 28px; padding: 0; display: grid; gap: 18px; grid-template-columns: 1fr 1fr; }
 .freq {
   position: relative; display: flex; flex-direction: column; border-radius: 6px; overflow: hidden;
-  background: linear-gradient(180deg, #fbf6ea, #f1e6cd); border: 1px solid rgba(220, 203, 166, .7);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, .35), 0 0 0 1px rgba(0, 0, 0, .05);
+  background: rgba(255, 255, 255, .05); border: 1px solid rgba(220, 203, 166, .35);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .3);
 }
-.freq:hover { box-shadow: 0 30px 60px rgba(0, 0, 0, .45), 0 0 34px rgba(240, 210, 140, .28); border-color: var(--gold-soft); }
+.freq:hover { box-shadow: 0 24px 50px rgba(0, 0, 0, .45), 0 0 30px rgba(240, 210, 140, .25); border-color: var(--gold-soft); }
 .freq__img { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #efe5cf; cursor: zoom-in; overflow: hidden; }
-.freq__img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform 1.4s var(--ease); }
+.freq__img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 1.4s var(--ease); }
 .freq:hover .freq__img img { transform: scale(1.08); }
 .freq__img::after { /* 滑過時一道金光掃過 */
   content: ""; position: absolute; top: 0; bottom: 0; left: -70%; width: 45%; pointer-events: none;
@@ -269,25 +269,17 @@ p { margin: 0 0 1.2em; }
 }
 .freq:hover .freq__img::after { left: 130%; }
 .freq__zoom {
-  position: absolute; right: 10px; bottom: 10px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  position: absolute; right: 8px; bottom: 8px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
   background: rgba(47, 59, 45, .78); color: #fff; opacity: 0; transform: scale(.7); transition: opacity .4s, transform .4s var(--ease);
 }
-.freq__zoom svg { width: 18px; height: 18px; fill: currentColor; }
+.freq__zoom svg { width: 16px; height: 16px; fill: currentColor; }
 .freq:hover .freq__zoom, .freq__img:focus-visible .freq__zoom { opacity: 1; transform: none; }
 .freq__img:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; }
-.freq__cap { position: relative; padding: 30px 18px 20px; text-align: center; flex: 1; }
-.freq__no {
-  position: absolute; top: -22px; left: 50%; translate: -50% 0; width: 44px; height: 44px; border-radius: 50%;
-  display: grid; place-items: center; font-family: var(--latin); font-size: 1.15rem; color: #fff; font-weight: 600;
-  background: radial-gradient(circle at 35% 30%, #f3dc9f, #b08d57 55%, #7d5f30);
-  box-shadow: 0 6px 14px rgba(47, 46, 41, .3), inset 0 1px 2px rgba(255, 255, 255, .6); border: 2px solid #fbf6ea;
-  transition: transform .8s var(--ease);
-}
-.freq:hover .freq__no { transform: rotate(360deg); }
-.freq h3 { font-size: 1.25rem; letter-spacing: .2em; }
-.freq__hz { font-family: var(--latin); color: var(--gold); font-size: .95rem; letter-spacing: .08em; margin-left: .6em; font-weight: 600; }
-.freq__theme { font-family: var(--serif); color: var(--forest); font-size: .95rem; letter-spacing: .12em; margin: .3em 0 .5em; }
-.freq__text { margin: 0; font-size: .86rem; line-height: 1.8; color: var(--text); }
+.freq__cap { padding: 12px 12px 14px; text-align: center; border-top: 1px solid rgba(220, 203, 166, .3); }
+.freq h3 { display: flex; justify-content: center; align-items: baseline; gap: .55em; flex-wrap: wrap; font-size: 1.08rem; letter-spacing: .16em; color: #fbf6e8; line-height: 1.4; }
+.freq__no { font-family: var(--latin); color: var(--gold-soft); font-size: .95rem; letter-spacing: .06em; }
+.freq__hz { font-family: var(--latin); color: var(--gold-soft); font-size: .9rem; letter-spacing: .1em; text-transform: uppercase; }
+.freq__theme { margin: .35em 0 0; font-family: var(--serif); color: #c9c5b4; font-size: .82rem; letter-spacing: .08em; line-height: 1.6; }
 .studio__note { color: var(--muted); font-size: .9rem; margin-top: 28px; }
 
 /* 頻率跑馬燈 */
@@ -552,7 +544,6 @@ p { margin: 0 0 1.2em; }
 /* ---------- 平板以上 ---------- */
 @media (min-width: 720px) {
   .creds { grid-template-columns: 1fr 1fr; gap: 26px 32px; }
-  .freqs { grid-template-columns: repeat(2, 1fr); }
   .voices { grid-template-columns: repeat(2, 1fr); }
   .gallery { grid-template-columns: repeat(3, 1fr); gap: 16px; }
 }
@@ -564,7 +555,7 @@ p { margin: 0 0 1.2em; }
   .hero__photo { width: min(400px, 100%); }
   .highlights { margin-top: 80px; }
   .cards--4 { grid-template-columns: repeat(4, 1fr); gap: 20px; }
-  .freqs { grid-template-columns: repeat(4, 1fr); gap: 38px 20px; }
+  .freqs { grid-template-columns: repeat(4, 1fr); gap: 22px; }
   .card { padding: 30px 24px 26px; }
   .about { grid-template-columns: 380px 1fr; gap: 64px; }
   .paper-frame { position: sticky; top: calc(var(--header-h) + 24px); }

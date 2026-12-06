@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Noto+Serif+TC:wght@400;600&display=swap">
-  <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
   <script>document.documentElement.classList.add('js')</script>
 
   <script type="application/ld+json">
@@ -179,15 +179,13 @@
         <p class="center-text reveal">{{ s.studio.text | escape }}</p>
         <ul class="freqs">
           {% for b in s.studio.items %}<li class="freq reveal tilt" style="--i:{{ forloop.index0 }}">
-            {% if b.image != blank %}<button type="button" class="freq__img zoomable" data-full="{{ b.image | relative_url }}" data-caption="0{{ forloop.index }} {{ b.name | escape }} {{ b.hz | escape }}｜{{ b.theme | escape }}" aria-label="放大插圖：{{ b.name | escape }}">
-              <img src="{{ b.image | relative_url }}" alt="八吉祥插圖：{{ b.name | escape }}" width="420" height="525" loading="lazy">
+            {% if b.image != blank %}<button type="button" class="freq__img zoomable" data-full="{{ b.image | relative_url }}" data-caption="0{{ forloop.index }} {{ b.name | escape }} {{ b.hz | escape }}｜{{ b.theme | escape }}{% if b.text != blank %}　{{ b.text | escape }}{% endif %}" aria-label="放大插圖：{{ b.name | escape }}">
+              <img src="{{ b.image | relative_url }}" alt="八吉祥插圖：{{ b.name | escape }}" width="640" height="480" loading="lazy">
               <span class="freq__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3Zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm1 2v2h2v2h-2v2H9v-2H7V9h2V7h2Z"/></svg></span>
             </button>{% endif %}
             <div class="freq__cap">
-              <span class="freq__no" aria-hidden="true">0{{ forloop.index }}</span>
-              <h3>{{ b.name | escape }}<span class="freq__hz" lang="en">{{ b.hz | escape }}</span></h3>
+              <h3><span class="freq__no" aria-hidden="true">0{{ forloop.index }}</span>{{ b.name | escape }}<span class="freq__hz" lang="en">{{ b.hz | escape }}</span></h3>
               <p class="freq__theme">{{ b.theme | escape }}</p>
-              {% if b.text != blank %}<p class="freq__text">{{ b.text | escape }}</p>{% endif %}
             </div>
           </li>
           {% endfor %}
@@ -359,6 +357,6 @@
   {% if s.sections.register %}<a class="float-cta is-hidden" href="#register">{{ s.buttons.register_float | escape }}</a>{% endif %}
   <a class="to-top" href="#top" aria-label="回到頁首"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7-1.4 1.4L13 8.8V20h-2V8.8l-4.6 4.6L5 12l7-7Z"/></svg></a>
 
-  <script src="{{ '/js/main.js' | relative_url }}" defer></script>
+  <script src="{{ '/js/main.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
 </body>
 </html>

@@ -117,7 +117,33 @@ p { margin: 0 0 1.2em; }
 .topbar.is-scrolled { --header-h: 58px; height: 58px; box-shadow: 0 6px 20px rgba(47, 46, 41, .07); background: rgba(247, 243, 234, .96); }
 .progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--gold-soft), var(--gold)); }
 .topbar__inner { height: 100%; width: min(1180px, 100% - 28px); margin-inline: auto; display: flex; align-items: center; gap: 14px; }
-.brand { text-decoration: none; display: flex; flex-direction: column; line-height: 1.25; margin-right: auto; }
+.brand { text-decoration: none; display: flex; align-items: center; gap: 10px; margin-right: auto; cursor: pointer; }
+.brand__text { display: flex; flex-direction: column; line-height: 1.25; }
+/* 品牌圖示：金色圓章＋蓮花＋聲波，聲波由內向外輪流亮起 */
+.mark { width: 42px; height: 42px; flex: none; overflow: visible; filter: drop-shadow(0 3px 5px rgba(125, 95, 48, .28)); transition: transform .6s var(--ease); }
+.topbar.is-scrolled .mark { width: 36px; height: 36px; }
+.mark__ring { transform-origin: 24px 24px; animation: spin 24s linear infinite; }
+.mark__waves path { opacity: .15; animation: markWave 2.8s ease-in-out infinite; }
+.mark__waves .w2 { animation-delay: .35s; }
+.mark__waves .w3 { animation-delay: .7s; }
+@keyframes markWave { 0%, 100% { opacity: .15; } 35% { opacity: 1; } 70% { opacity: .15; } }
+.mark__lotus { transform-origin: 24px 34px; animation: markBreathe 5.6s ease-in-out infinite; }
+@keyframes markBreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+.mark__spark { transform-origin: 33.5px 13.5px; animation: markSpark 3.6s ease-in-out infinite; }
+@keyframes markSpark { 0%, 100% { opacity: .2; transform: scale(.5); } 50% { opacity: 1; transform: scale(1.4); } }
+.brand__name, .topbar .btn--outline { white-space: nowrap; }
+@media (max-width: 600px) {
+  .brand { gap: 7px; }
+  .mark, .topbar.is-scrolled .mark { width: 32px; height: 32px; }
+  .brand__name { font-size: 1.02rem; letter-spacing: .08em; }
+  .brand__sub { font-size: .58rem; letter-spacing: .14em; }
+  .topbar__inner { gap: 8px; }
+  .topbar .btn--small { padding: .3em .7em; font-size: .8rem; letter-spacing: .04em; }
+}
+@media (max-width: 420px) { .brand__sub { display: none; } }
+.brand:hover .mark { transform: rotate(-8deg) scale(1.08); }
+.brand:hover .mark__ring { animation-duration: 6s; }
+.brand:hover .mark__waves path { animation-duration: 1.4s; }
 .brand__name { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; color: var(--ink); letter-spacing: .14em; }
 .brand__name span { font-family: var(--latin); font-size: 1.15em; letter-spacing: .06em; }
 .brand__sub { font-size: .66rem; letter-spacing: .24em; color: var(--muted); text-transform: uppercase; }

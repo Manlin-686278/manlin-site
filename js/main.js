@@ -19,6 +19,16 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
   }
 
+  // 點品牌名稱或左下角箭頭：平滑回到最上方
+  document.querySelectorAll('a[href="#top"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+      if (nav && nav.classList.contains('is-open') && btn) btn.click();
+    });
+  });
+
   // 頁首：捲動後變細、閱讀進度條；回到頁首按鈕
   var bar = document.querySelector('.topbar');
   var progress = document.querySelector('.progress');

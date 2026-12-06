@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="長笛與流動的聲音線條">
+  <defs>
+    <radialGradient id="paper" cx="42%" cy="36%" r="70%">
+      <stop offset="0" stop-color="#fffdf6"/><stop offset=".7" stop-color="#f5ecd8"/><stop offset="1" stop-color="#e8d9b8"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6e3ad"/><stop offset=".35" stop-color="#b08d57"/><stop offset=".6" stop-color="#7d5f30"/><stop offset=".8" stop-color="#e9cf8d"/><stop offset="1" stop-color="#8f6d3a"/>
+    </linearGradient>
+    <linearGradient id="tube" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b5228"/><stop offset=".22" stop-color="#fff4cf"/><stop offset=".42" stop-color="#e2c27c"/><stop offset=".75" stop-color="#9a7638"/><stop offset="1" stop-color="#4c3616"/>
+    </linearGradient>
+    <radialGradient id="key" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#fffbe8"/><stop offset=".55" stop-color="#d6b46a"/><stop offset="1" stop-color="#7a5a26"/>
+    </radialGradient>
+    <linearGradient id="r1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4E5C48" stop-opacity="0"/><stop offset=".5" stop-color="#4E5C48" stop-opacity=".75"/><stop offset="1" stop-color="#4E5C48" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="r2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b08d57" stop-opacity="0"/><stop offset=".5" stop-color="#b08d57"/><stop offset="1" stop-color="#b08d57" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff6d6" stop-opacity=".95"/><stop offset="1" stop-color="#fff6d6" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="disc"><circle cx="200" cy="200" r="176"/></clipPath>
+  </defs>
+  <circle cx="200" cy="200" r="182" fill="url(#paper)"/>
+  <g clip-path="url(#disc)">
+    <ellipse cx="200" cy="200" rx="160" ry="120" fill="url(#glow)"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M10 250 C80 190 130 310 200 250 S320 190 390 250" stroke="url(#r1)" stroke-width="10" opacity=".35"/>
+      <path d="M10 232 C80 172 130 292 200 232 S320 172 390 232" stroke="url(#r2)" stroke-width="2.4"/>
+      <path d="M10 270 C90 220 120 320 200 272 S310 214 390 272" stroke="url(#r2)" stroke-width="1.6" opacity=".7"/>
+      <path d="M10 290 C90 250 130 330 200 292 S300 250 390 296" stroke="url(#r1)" stroke-width="1.6" opacity=".8"/>
+    </g>
+  </g>
+  <g transform="rotate(-22 200 200)">
+    <ellipse cx="204" cy="232" rx="150" ry="8" fill="#2f2e29" opacity=".14"/>
+    <rect x="48" y="188" width="312" height="22" rx="11" fill="url(#tube)"/>
+    <rect x="48" y="186" width="16" height="26" rx="5" fill="url(#tube)"/>
+    <rect x="114" y="186" width="6" height="26" rx="3" fill="url(#tube)"/>
+    <rect x="262" y="186" width="6" height="26" rx="3" fill="url(#tube)"/>
+    <ellipse cx="92" cy="186" rx="14" ry="6" fill="url(#key)"/>
+    <ellipse cx="92" cy="185" rx="4" ry="2.4" fill="#3c2a10"/>
+    <g fill="url(#key)" stroke="#7a5a26" stroke-width=".8">
+      <circle cx="150" cy="192" r="9"/><circle cx="174" cy="192" r="9"/><circle cx="198" cy="192" r="9"/>
+      <circle cx="228" cy="192" r="9"/><circle cx="252" cy="192" r="9"/><circle cx="290" cy="192" r="9"/><circle cx="316" cy="192" r="8"/>
+    </g>
+    <path d="M140 190 H330" stroke="#fff8dc" stroke-width="1.4" opacity=".6"/>
+  </g>
+  <g fill="#b08d57">
+    <path d="M296 108 v-34 l22 -6 v30" fill="none" stroke="#b08d57" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="290" cy="110" rx="8" ry="6"/><ellipse cx="312" cy="104" rx="8" ry="6"/>
+    <path d="M106 128 v-28" fill="none" stroke="#4E5C48" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <ellipse cx="100" cy="130" rx="8" ry="6" fill="#4E5C48" opacity=".7"/>
+    <circle cx="150" cy="92" r="2.4" opacity=".7"/><circle cx="252" cy="82" r="2" opacity=".6"/><circle cx="340" cy="150" r="2.2" opacity=".6"/>
+  </g>
+  <circle cx="200" cy="200" r="182" fill="none" stroke="url(#rim)" stroke-width="9"/>
+  <circle cx="200" cy="200" r="171" fill="none" stroke="#dccba6" stroke-width="1.2"/>
+</svg>

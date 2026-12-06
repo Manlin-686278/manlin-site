@@ -81,7 +81,7 @@
   if (box && typeof box.showModal === 'function') {
     var boxImg = box.querySelector('img');
     var boxCap = box.querySelector('.lightbox__caption');
-    document.querySelectorAll('.gallery__item').forEach(function (item) {
+    document.querySelectorAll('.gallery__item, .zoomable').forEach(function (item) {
       item.addEventListener('click', function () {
         var img = item.querySelector('img');
         boxImg.src = item.getAttribute('data-full');
@@ -105,6 +105,56 @@
       var el = document.querySelector(q); if (el) ctaObs.observe(el);
     });
   } else if (cta) { cta.classList.remove('is-hidden'); }
+
+  if (!reduce) {
+    // 金色光點：隨機位置、大小、速度
+    document.querySelectorAll('[data-motes]').forEach(function (box) {
+      var n = parseInt(box.getAttribute('data-motes'), 10) || 12;
+      if (window.innerWidth < 600) n = Math.ceil(n * 0.6);
+      for (var i = 0; i < n; i++) {
+        var m = document.createElement('i');
+        var s = 4 + Math.random() * 10;
+        m.style.setProperty('--x', (Math.random() * 100).toFixed(1) + '%');
+        m.style.setProperty('--s', s.toFixed(1) + 'px');
+        m.style.setProperty('--t', (12 + Math.random() * 14).toFixed(1) + 's');
+        m.style.setProperty('--d', (-Math.random() * 20).toFixed(1) + 's');
+        m.style.setProperty('--dx', ((Math.random() - 0.5) * 120).toFixed(0) + 'px');
+        box.appendChild(m);
+      }
+    });
+
+    // 卡片立體傾斜（只在有滑鼠的裝置）
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.querySelectorAll('.tilt').forEach(function (el) {
+        var glare = document.createElement('span');
+        glare.className = 'glare';
+        el.appendChild(glare);
+        var max = el.classList.contains('freq') ? 7 : 9;
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+          el.classList.add('is-tilting');
+          el.style.transform = 'perspective(900px) rotateX(' + ((0.5 - py) * max).toFixed(2) + 'deg) rotateY(' +
+            ((px - 0.5) * max).toFixed(2) + 'deg) translateY(-6px)';
+          el.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+          el.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+        });
+        el.addEventListener('pointerleave', function () {
+          el.classList.remove('is-tilting');
+          el.style.transform = '';
+        });
+      });
+    }
+
+    // 首屏照片後方漣漪：捲動時微微視差
+    var ripple = document.querySelector('.ripple');
+    if (ripple) {
+      window.addEventListener('scroll', function () {
+        var y = window.scrollY;
+        if (y < window.innerHeight) ripple.style.translate = '0 ' + (y * 0.18).toFixed(1) + 'px';
+      }, { passive: true });
+    }
+  }
 
   // 捲動淡入
   var items = document.querySelectorAll('.reveal');

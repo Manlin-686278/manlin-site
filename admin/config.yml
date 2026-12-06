@@ -224,7 +224,9 @@ collections:
                 widget: list
                 summary: "{{fields.title}}"
                 fields:
+                  - { name: image, label: 圓形插圖（建議正方形 PNG 或 SVG，約 400×400）, widget: image, required: false }
                   - { name: title, label: 標題, widget: string }
+                  - { name: en, label: 英文小字（例：Release）, widget: string, required: false }
                   - { name: text, label: 一句話說明, widget: text }
 
           - name: about
@@ -265,10 +267,10 @@ collections:
                 widget: list
                 summary: "{{fields.name}} {{fields.hz}}"
                 fields:
-                  - { name: image, label: 圖示（可換成自己的圖片，建議正方形去背 PNG 或 SVG）, widget: image, required: false }
+                  - { name: image, label: 插圖（直式 4:5，約 420×525，請用不含文字的版本）, widget: image, required: false }
                   - { name: hz, label: 頻率, widget: string }
                   - { name: name, label: 名稱, widget: string }
-                  - { name: theme, label: 主題, widget: string }
+                  - { name: theme, label: 主題短句, widget: string }
                   - { name: text, label: 一句話說明, widget: text, required: false }
               - { name: note, label: 頻率下方說明（建議保留）, widget: text }
               - { name: studio_note, label: 工作室按鈕上方小字, widget: string }

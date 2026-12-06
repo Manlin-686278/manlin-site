@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="頌缽與聲波">
+  <defs>
+    <radialGradient id="paper" cx="42%" cy="36%" r="70%">
+      <stop offset="0" stop-color="#fffdf6"/><stop offset=".7" stop-color="#f5ecd8"/><stop offset="1" stop-color="#e8d9b8"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6e3ad"/><stop offset=".35" stop-color="#b08d57"/><stop offset=".6" stop-color="#7d5f30"/><stop offset=".8" stop-color="#e9cf8d"/><stop offset="1" stop-color="#8f6d3a"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5a4120"/><stop offset=".18" stop-color="#a7813f"/><stop offset=".36" stop-color="#f7e3a6"/><stop offset=".5" stop-color="#d4ae62"/><stop offset=".78" stop-color="#8e6a31"/><stop offset="1" stop-color="#4b3517"/>
+    </linearGradient>
+    <linearGradient id="inside" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f2d14"/><stop offset="1" stop-color="#a9843f"/>
+    </linearGradient>
+    <linearGradient id="cushion" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b4473a"/><stop offset="1" stop-color="#6d2219"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c99a63"/><stop offset=".5" stop-color="#8a5a2e"/><stop offset="1" stop-color="#5a3517"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff6d6" stop-opacity=".95"/><stop offset="1" stop-color="#fff6d6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b08d57" stop-opacity="0"/><stop offset=".5" stop-color="#b08d57"/><stop offset="1" stop-color="#b08d57" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="disc"><circle cx="200" cy="200" r="176"/></clipPath>
+  </defs>
+  <circle cx="200" cy="200" r="182" fill="url(#paper)"/>
+  <g clip-path="url(#disc)">
+    <path d="M24 300 Q70 250 110 272 T190 258 T270 276 T360 250 L380 400 L20 400Z" fill="#8fa08a" opacity=".22"/>
+    <path d="M20 322 Q90 290 150 310 T280 300 T380 312 L380 400 L20 400Z" fill="#6e8169" opacity=".18"/>
+    <ellipse cx="200" cy="200" rx="150" ry="120" fill="url(#glow)"/>
+  </g>
+  <g fill="none" stroke="url(#wave)" stroke-linecap="round">
+    <path d="M110 150 Q200 92 290 150" stroke-width="3" opacity=".9"/>
+    <path d="M84 126 Q200 52 316 126" stroke-width="2.4" opacity=".6"/>
+    <path d="M62 102 Q200 14 338 102" stroke-width="1.8" opacity=".35"/>
+  </g>
+  <ellipse cx="200" cy="312" rx="118" ry="24" fill="#2f2e29" opacity=".18"/>
+  <ellipse cx="200" cy="296" rx="112" ry="26" fill="url(#cushion)"/>
+  <ellipse cx="200" cy="290" rx="96" ry="16" fill="#c9594a" opacity=".55"/>
+  <path d="M94 196 Q98 292 200 298 Q302 292 306 196Z" fill="url(#metal)"/>
+  <path d="M120 214 Q126 270 168 286" fill="none" stroke="#fff8dc" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+  <path d="M110 236 Q160 262 290 236" fill="none" stroke="#5a4120" stroke-width="1.5" opacity=".35"/>
+  <ellipse cx="200" cy="196" rx="106" ry="22" fill="url(#rim)"/>
+  <ellipse cx="200" cy="197" rx="97" ry="17" fill="url(#inside)"/>
+  <ellipse cx="176" cy="200" rx="40" ry="5" fill="#f7e3a6" opacity=".35"/>
+  <g transform="rotate(-24 300 270)">
+    <rect x="236" y="262" width="150" height="15" rx="7.5" fill="url(#wood)"/>
+    <rect x="236" y="262" width="44" height="15" rx="7.5" fill="#efe3c9"/>
+    <rect x="244" y="265" width="120" height="3" rx="1.5" fill="#fff" opacity=".35"/>
+  </g>
+  <circle cx="200" cy="200" r="182" fill="none" stroke="url(#rim)" stroke-width="9"/>
+  <circle cx="200" cy="200" r="171" fill="none" stroke="#dccba6" stroke-width="1.2"/>
+</svg>

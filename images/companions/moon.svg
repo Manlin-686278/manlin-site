@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="夜空中的新月與平靜湖面">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2633"/><stop offset=".6" stop-color="#2f4150"/><stop offset="1" stop-color="#4a5d63"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6e3ad"/><stop offset=".35" stop-color="#b08d57"/><stop offset=".6" stop-color="#7d5f30"/><stop offset=".8" stop-color="#e9cf8d"/><stop offset="1" stop-color="#8f6d3a"/>
+    </linearGradient>
+    <radialGradient id="moon" cx="38%" cy="35%" r="75%">
+      <stop offset="0" stop-color="#fffbe6"/><stop offset=".5" stop-color="#f1d58d"/><stop offset="1" stop-color="#b8893d"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f6dea0" stop-opacity=".55"/><stop offset="1" stop-color="#f6dea0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d5059"/><stop offset="1" stop-color="#1d2a33"/>
+    </linearGradient>
+    <mask id="cres">
+      <circle cx="210" cy="150" r="66" fill="#fff"/>
+      <circle cx="240" cy="132" r="58" fill="#000"/>
+    </mask>
+    <path id="star" d="M0 -9 L2 -2 L9 0 L2 2 L0 9 L-2 2 L-9 0 L-2 -2Z"/>
+    <clipPath id="disc"><circle cx="200" cy="200" r="176"/></clipPath>
+  </defs>
+  <circle cx="200" cy="200" r="182" fill="url(#night)"/>
+  <g clip-path="url(#disc)">
+    <circle cx="196" cy="156" r="130" fill="url(#halo)"/>
+    <g fill="#f6e3ad">
+      <use href="#star" transform="translate(104 112) scale(.9)"/>
+      <use href="#star" transform="translate(300 92) scale(.7)" opacity=".85"/>
+      <use href="#star" transform="translate(320 196) scale(.55)" opacity=".7"/>
+      <use href="#star" transform="translate(84 206) scale(.5)" opacity=".6"/>
+      <circle cx="150" cy="70" r="1.6"/><circle cx="262" cy="56" r="1.4" opacity=".8"/><circle cx="346" cy="140" r="1.6" opacity=".7"/><circle cx="62" cy="160" r="1.4" opacity=".7"/><circle cx="130" cy="176" r="1.2" opacity=".6"/>
+    </g>
+    <path d="M40 258 Q100 222 150 240 T250 232 T360 244 L380 262 L20 262Z" fill="#253540" opacity=".9"/>
+    <path d="M0 252 Q120 236 200 246 T400 248 L400 270 L0 270Z" fill="#1f2d36"/>
+    <rect x="0" y="262" width="400" height="140" fill="url(#lake)"/>
+    <g stroke="#f1d58d" stroke-linecap="round">
+      <path d="M176 284 H224" stroke-width="4" opacity=".75"/>
+      <path d="M164 302 H236" stroke-width="3" opacity=".5"/>
+      <path d="M182 320 H218" stroke-width="2.6" opacity=".4"/>
+      <path d="M156 340 H244" stroke-width="2" opacity=".25"/>
+    </g>
+    <g fill="#fff" opacity=".12">
+      <ellipse cx="96" cy="214" rx="60" ry="12"/><ellipse cx="318" cy="226" rx="54" ry="10"/>
+    </g>
+  </g>
+  <g mask="url(#cres)">
+    <circle cx="210" cy="150" r="66" fill="url(#moon)"/>
+    <circle cx="178" cy="176" r="8" fill="#c9a258" opacity=".35"/>
+    <circle cx="164" cy="140" r="5" fill="#c9a258" opacity=".3"/>
+  </g>
+  <circle cx="200" cy="200" r="182" fill="none" stroke="url(#rim)" stroke-width="9"/>
+  <circle cx="200" cy="200" r="171" fill="none" stroke="#dccba6" stroke-width="1.2" opacity=".7"/>
+</svg>

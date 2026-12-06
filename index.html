@@ -63,6 +63,7 @@
 
     <!-- 1. 首屏 -->
     <section class="hero" aria-label="首頁">
+      <div class="motes motes--gold" data-motes="16" aria-hidden="true"></div>
       <div class="wrap hero__grid">
         <div class="hero__text">
           {% if ann.enabled %}<a class="notice hero-in" style="--d:0" href="{{ ann.link }}">
@@ -71,7 +72,7 @@
             {% if ann.link_text != blank %}<span class="notice__more">{{ ann.link_text | escape }} →</span>{% endif %}
           </a>{% endif %}
           <p class="eyebrow hero-in" style="--d:1" lang="en">{{ s.hero.eyebrow | escape }}</p>
-          <h1 class="hero-in" style="--d:2">{{ s.hero.title_line1 | escape }}<br>{{ s.hero.title_line2 | escape }}</h1>
+          <h1 class="hero-in" style="--d:2">{{ s.hero.title_line1 | escape }}<br><span class="shimmer">{{ s.hero.title_line2 | escape }}</span></h1>
           <p class="hero__tagline hero-in" style="--d:3">{{ s.hero.tagline | escape }}</p>
           <p class="hero__lead hero-in" style="--d:4">{{ s.hero.lead | escape | newline_to_br }}</p>
           <div class="btn-row hero-in" style="--d:5">
@@ -90,6 +91,7 @@
       {% if s.hero.highlights != blank %}<ul class="wrap highlights hero-in" style="--d:6">
         {% for h in s.hero.highlights %}<li>{{ h | escape }}</li>{% endfor %}
       </ul>{% endif %}
+      <div class="soundwave" aria-hidden="true"><i></i><i></i></div>
     </section>
 
     <!-- 2. 品牌理念 -->
@@ -118,8 +120,12 @@
         </header>
         <p class="center-text reveal">{{ s.method.intro | escape }}</p>
         <ol class="cards cards--4">
-          {% for v in s.method.values %}<li class="card reveal" style="--i:{{ forloop.index0 }}">
-            <span class="card__no" aria-hidden="true">0{{ forloop.index }}</span>
+          {% for v in s.method.values %}<li class="card card--art reveal tilt" style="--i:{{ forloop.index0 }}">
+            {% if v.image != blank %}<div class="card__art" aria-hidden="true">
+              <span class="card__halo"></span>
+              <img src="{{ v.image | relative_url }}" alt="" width="200" height="200" loading="lazy">
+            </div>{% endif %}
+            <span class="card__no" aria-hidden="true">0{{ forloop.index }}{% if v.en != blank %}<em lang="en">{{ v.en | escape }}</em>{% endif %}</span>
             <h3>{{ v.title | escape }}</h3>
             <p>{{ v.text | escape }}</p>
           </li>
@@ -162,7 +168,8 @@
     </section>
 
     {% if s.sections.studio %}<!-- 5. 八吉祥・八種生命祝福 -->
-    <section class="section section--sage" id="studio">
+    <section class="section section--night" id="studio">
+      <div class="motes" data-motes="22" aria-hidden="true"></div>
       <div class="wrap">
         <header class="heading reveal">
           <img class="emblem" src="{{ s.studio.image | relative_url }}" alt="{{ s.studio.image_alt | escape }}" width="176" height="176" loading="lazy">
@@ -170,12 +177,18 @@
           <h2>{{ s.studio.heading | escape }}</h2>
         </header>
         <p class="center-text reveal">{{ s.studio.text | escape }}</p>
-        <ul class="blessings">
-          {% for b in s.studio.items %}<li class="blessing reveal" style="--i:{{ forloop.index0 }}">
-            <span class="blessing__icon">{% if b.image != blank %}<img src="{{ b.image | relative_url }}" alt="" width="64" height="64" loading="lazy">{% endif %}</span>
-            <span class="blessing__hz">{{ b.hz | escape }}</span>
-            <h3>{{ b.name | escape }}<small>{{ b.theme | escape }}</small></h3>
-            {% if b.text != blank %}<p>{{ b.text | escape }}</p>{% endif %}
+        <ul class="freqs">
+          {% for b in s.studio.items %}<li class="freq reveal tilt" style="--i:{{ forloop.index0 }}">
+            {% if b.image != blank %}<button type="button" class="freq__img zoomable" data-full="{{ b.image | relative_url }}" data-caption="0{{ forloop.index }} {{ b.name | escape }} {{ b.hz | escape }}｜{{ b.theme | escape }}" aria-label="放大插圖：{{ b.name | escape }}">
+              <img src="{{ b.image | relative_url }}" alt="八吉祥插圖：{{ b.name | escape }}" width="420" height="525" loading="lazy">
+              <span class="freq__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3Zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm1 2v2h2v2h-2v2H9v-2H7V9h2V7h2Z"/></svg></span>
+            </button>{% endif %}
+            <div class="freq__cap">
+              <span class="freq__no" aria-hidden="true">0{{ forloop.index }}</span>
+              <h3>{{ b.name | escape }}<span class="freq__hz" lang="en">{{ b.hz | escape }}</span></h3>
+              <p class="freq__theme">{{ b.theme | escape }}</p>
+              {% if b.text != blank %}<p class="freq__text">{{ b.text | escape }}</p>{% endif %}
+            </div>
           </li>
           {% endfor %}
         </ul>
@@ -185,7 +198,11 @@
           <a class="btn btn--outline" href="{{ s.links.studio_url }}" target="_blank" rel="noopener">{{ s.buttons.studio | escape }}</a>
         </div>
       </div>
-    </section>{% endif %}
+    </section>
+    <div class="marquee" aria-hidden="true"><div class="marquee__track">
+      {% for b in s.studio.items %}<span>{{ b.hz | escape }}<b>{{ b.name | escape }}</b></span><i>◆</i>{% endfor %}
+      {% for b in s.studio.items %}<span>{{ b.hz | escape }}<b>{{ b.name | escape }}</b></span><i>◆</i>{% endfor %}
+    </div></div>{% endif %}
 
     {% if s.sections.course %}<!-- 6. 一日課程 -->
     <section class="section section--forest" id="course">
@@ -260,11 +277,6 @@
           {% endfor %}
         </ul>
       </div>
-      <dialog class="lightbox" aria-label="照片">
-        <form method="dialog"><button class="lightbox__close" aria-label="關閉">×</button></form>
-        <img src="" alt="">
-        <p class="lightbox__caption"></p>
-      </dialog>
     </section>{% endif %}
 
     {% if s.sections.register %}<!-- 7. 報名 -->
@@ -318,6 +330,12 @@
       </div>
     </section>{% endif %}
   </main>
+
+  <dialog class="lightbox" aria-label="放大圖片">
+    <form method="dialog"><button class="lightbox__close" aria-label="關閉">×</button></form>
+    <img src="" alt="">
+    <p class="lightbox__caption"></p>
+  </dialog>
 
   <!-- 9. 頁尾 -->
   <footer class="footer">

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="水面上的蓮花">
+  <defs>
+    <radialGradient id="paper" cx="42%" cy="36%" r="70%">
+      <stop offset="0" stop-color="#fffdf6"/><stop offset=".7" stop-color="#f5ecd8"/><stop offset="1" stop-color="#e8d9b8"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6e3ad"/><stop offset=".35" stop-color="#b08d57"/><stop offset=".6" stop-color="#7d5f30"/><stop offset=".8" stop-color="#e9cf8d"/><stop offset="1" stop-color="#8f6d3a"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfdcd6"/><stop offset="1" stop-color="#7f9c98"/>
+    </linearGradient>
+    <linearGradient id="petal" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#fff6f3"/><stop offset=".55" stop-color="#f6b9c4"/><stop offset="1" stop-color="#df6f8a"/>
+    </linearGradient>
+    <linearGradient id="petalB" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#f7dcd9"/><stop offset="1" stop-color="#c9587a"/>
+    </linearGradient>
+    <radialGradient id="pod" cx="45%" cy="35%" r="65%">
+      <stop offset="0" stop-color="#fbeaa8"/><stop offset=".6" stop-color="#d9ae4f"/><stop offset="1" stop-color="#8f6a25"/>
+    </radialGradient>
+    <radialGradient id="leaf" cx="40%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#9fb58e"/><stop offset="1" stop-color="#4e6a45"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff3ea" stop-opacity=".95"/><stop offset="1" stop-color="#fff3ea" stop-opacity="0"/>
+    </radialGradient>
+    <path id="p" d="M0 0 C-26 -28 -24 -86 0 -118 C24 -86 26 -28 0 0Z"/>
+    <clipPath id="disc"><circle cx="200" cy="200" r="176"/></clipPath>
+  </defs>
+  <circle cx="200" cy="200" r="182" fill="url(#paper)"/>
+  <g clip-path="url(#disc)">
+    <path d="M24 236 Q80 190 128 214 T220 200 T300 218 T380 196 L380 260 L20 260Z" fill="#9aab92" opacity=".25"/>
+    <rect x="0" y="252" width="400" height="160" fill="url(#water)"/>
+    <ellipse cx="200" cy="170" rx="150" ry="130" fill="url(#glow)"/>
+    <g fill="none" stroke="#fff" stroke-linecap="round" opacity=".7">
+      <ellipse cx="200" cy="292" rx="150" ry="20" stroke-width="1.6"/>
+      <ellipse cx="200" cy="292" rx="110" ry="14" stroke-width="1.4" opacity=".7"/>
+      <ellipse cx="200" cy="292" rx="186" ry="27" stroke-width="1.2" opacity=".5"/>
+    </g>
+    <ellipse cx="112" cy="300" rx="70" ry="17" fill="url(#leaf)"/>
+    <path d="M112 300 L60 296 M112 300 L80 312 M112 300 L150 312" stroke="#cfdcc2" stroke-width="1.2" opacity=".6"/>
+    <ellipse cx="300" cy="316" rx="56" ry="13" fill="url(#leaf)" opacity=".9"/>
+  </g>
+  <ellipse cx="200" cy="292" rx="82" ry="12" fill="#2f2e29" opacity=".16"/>
+  <g transform="translate(200 288)">
+    <use href="#p" fill="url(#petalB)" transform="rotate(-68) scale(.92)"/>
+    <use href="#p" fill="url(#petalB)" transform="rotate(68) scale(.92)"/>
+    <use href="#p" fill="url(#petal)" transform="rotate(-44) scale(1.02)"/>
+    <use href="#p" fill="url(#petal)" transform="rotate(44) scale(1.02)"/>
+    <use href="#p" fill="url(#petalB)" transform="rotate(-20) scale(1.08)"/>
+    <use href="#p" fill="url(#petalB)" transform="rotate(20) scale(1.08)"/>
+    <ellipse cx="0" cy="-58" rx="26" ry="10" fill="url(#pod)"/>
+    <g fill="#8f6a25" opacity=".7"><circle cx="-10" cy="-59" r="2"/><circle cx="0" cy="-61" r="2"/><circle cx="10" cy="-59" r="2"/><circle cx="-4" cy="-55" r="1.8"/><circle cx="6" cy="-55" r="1.8"/></g>
+    <use href="#p" fill="url(#petal)" transform="rotate(-30) scale(.86)"/>
+    <use href="#p" fill="url(#petal)" transform="rotate(30) scale(.86)"/>
+    <use href="#p" fill="url(#petal)" transform="scale(.98 .9)"/>
+    <path d="M-6 -20 C-14 -44 -10 -76 0 -96" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+  </g>
+  <g fill="#e9cf8d">
+    <circle cx="118" cy="120" r="2.4" opacity=".8"/><circle cx="290" cy="104" r="1.8" opacity=".7"/><circle cx="312" cy="170" r="2.6" opacity=".6"/><circle cx="96" cy="182" r="1.6" opacity=".6"/>
+  </g>
+  <circle cx="200" cy="200" r="182" fill="none" stroke="url(#rim)" stroke-width="9"/>
+  <circle cx="200" cy="200" r="171" fill="none" stroke="#dccba6" stroke-width="1.2"/>
+</svg>

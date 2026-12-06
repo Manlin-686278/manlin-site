@@ -9,7 +9,20 @@
     "facebook_url": "",
     "instagram_url": "",
     "youtube_url": "",
-    "studio_url": "https://bajixiang-studio.github.io/"
+    "studio_url": "https://bajixiang-studio.github.io/",
+    "email": "",
+    "phone": "",
+    "address": ""
+  },
+  "sections": {
+    "method": true,
+    "studio": true,
+    "course": true,
+    "testimonials": true,
+    "gallery": true,
+    "register": true,
+    "explore": true,
+    "faq": true
   },
   "buttons": {
     "line": "加入 LINE 諮詢",
@@ -25,7 +38,12 @@
     "lead": "在聲音的餘韻中，放慢生活的步伐。\n讓音樂、頌缽與芳香，陪伴你找回內在的從容。",
     "course_button": "探索一日課程 NT$888",
     "photo": "/images/maureen-hero.jpg",
-    "photo_alt": "漫琳 Maureen 老師"
+    "photo_alt": "漫琳 Maureen 老師",
+    "highlights": [
+      "長笛演奏 + 樂團指揮雙碩士",
+      "國際尼泊爾頌缽師證照",
+      "二十餘年音樂教育經驗"
+    ]
   },
   "philosophy": {
     "eyebrow": "Our Philosophy",
@@ -104,32 +122,17 @@
     "image_alt": "八吉祥音樂工作室的八吉祥標誌",
     "text": "以東方八吉祥的文化寓意，結合不同的聲音頻率與音樂元素，發展出八大主題體驗。讓每一次聆聽，都成為與自己相遇的旅程。",
     "items": [
-      { "hz": "396 Hz", "name": "寶傘", "theme": "安全感" },
-      { "hz": "417 Hz", "name": "金魚", "theme": "創造力" },
-      { "hz": "528 Hz", "name": "勝利幢", "theme": "行動力" },
-      { "hz": "639 Hz", "name": "蓮花", "theme": "愛與關係" },
-      { "hz": "741 Hz", "name": "白海螺", "theme": "溝通表達" },
-      { "hz": "852 Hz", "name": "吉祥結", "theme": "內在覺察" },
-      { "hz": "432 Hz", "name": "法輪", "theme": "智慧平衡" },
-      { "hz": "963 Hz", "name": "寶瓶", "theme": "整體和諧" }
+      { "hz": "396 Hz", "name": "寶傘", "theme": "安全感", "image": "/images/symbols/parasol.svg", "text": "如傘蔭庇，在聲音中感受被守護的安心。" },
+      { "hz": "417 Hz", "name": "金魚", "theme": "創造力", "image": "/images/symbols/fish.svg", "text": "如魚悠游，讓想法與靈感自在流動。" },
+      { "hz": "528 Hz", "name": "勝利幢", "theme": "行動力", "image": "/images/symbols/banner.svg", "text": "立起心中的旗幟，溫柔而堅定地向前。" },
+      { "hz": "639 Hz", "name": "蓮花", "theme": "愛與關係", "image": "/images/symbols/lotus.svg", "text": "出淤泥而不染，以柔軟的心連結彼此。" },
+      { "hz": "741 Hz", "name": "白海螺", "theme": "溝通表達", "image": "/images/symbols/conch.svg", "text": "螺聲遠揚，練習真誠地說出內在的聲音。" },
+      { "hz": "852 Hz", "name": "吉祥結", "theme": "內在覺察", "image": "/images/symbols/knot.svg", "text": "環環相扣，看見生命之間細緻的連結。" },
+      { "hz": "432 Hz", "name": "法輪", "theme": "智慧平衡", "image": "/images/symbols/wheel.svg", "text": "法輪常轉，在流動中找到平衡與從容。" },
+      { "hz": "963 Hz", "name": "寶瓶", "theme": "整體和諧", "image": "/images/symbols/vase.svg", "text": "寶瓶盈滿，收藏祝福，也分享美好。" }
     ],
     "note": "八吉祥與頻率配對為工作室的象徵性主題設計，非經證實的醫療功效。",
     "studio_note": "更多課程、體驗與活動資訊，請見八吉祥音樂工作室官方網站。"
-  },
-  "course": {
-    "eyebrow": "One Day Workshop",
-    "heading": "一日聲音美學課程",
-    "text": "給自己一天，重新聽見內在的聲音。零基礎也歡迎參加。",
-    "price": "NT$888",
-    "price_note": "每人課程費用｜日期、地點與時數待公告",
-    "syllabus": [
-      "聲音美學與頻率的入門認識",
-      "頌缽音色、敲擊與聆聽練習",
-      "芳香、呼吸與沉浸式靜心",
-      "情緒覺察與日常自我照顧"
-    ],
-    "button": "我要報名 NT$888",
-    "note": "以上為建議課綱，實際安排以工作室公告為準。"
   },
   "register": {
     "eyebrow": "Registration",

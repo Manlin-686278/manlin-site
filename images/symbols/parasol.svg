@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#9C7A45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <title>寶傘</title>
+  <circle cx="32" cy="8" r="2.4" fill="#EFE4CC"/>
+  <path d="M32 10.4V15"/>
+  <path d="M8 29C11 19 20 15 32 15s21 4 24 14Z" fill="#EFE4CC"/>
+  <path d="M8 29q4 4.5 8 0q4 4.5 8 0q4 4.5 8 0q4 4.5 8 0q4 4.5 8 0q4 4.5 8 0"/>
+  <path d="M20 17.5c2 3 3 7 3 11.5M44 17.5c-2 3-3 7-3 11.5"/>
+  <path d="M32 31v27M28 58h8"/>
+  <path d="M12 32v9M52 32v9M20 33v6M44 33v6" stroke-width="1.2"/>
+  <circle cx="12" cy="42.5" r="1.2" fill="#9C7A45"/><circle cx="52" cy="42.5" r="1.2" fill="#9C7A45"/>
+</svg>

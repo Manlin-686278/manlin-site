@@ -4,6 +4,10 @@ backend:
   name: github
   repo: Manlin-686278/manlin-site
   branch: main
+  commit_messages:
+    update: "後台更新：{{slug}}"
+    uploadMedia: "後台上傳圖片：{{path}}"
+    deleteMedia: "後台刪除圖片：{{path}}"
 
 media_folder: images/uploads
 public_folder: /images/uploads
@@ -12,7 +16,7 @@ public_folder: /images/uploads
 media_libraries:
   default:
     config:
-      max_file_size: 5000000
+      max_file_size: 8000000
       transformations:
         raster_image:
           format: webp
@@ -21,16 +25,139 @@ media_libraries:
           height: 1600
 
 collections:
+  # ──────────────── 常用：經常更新的內容 ────────────────
+  - name: updates
+    label: 常用更新
+    icon: event
+    files:
+      - name: course
+        label: 一日課程與場次
+        file: _data/course.json
+        format: json
+        editor: { preview: false }
+        fields:
+          - name: sessions
+            label: 近期場次（新增一筆＝新增一個場次；沒有場次時網站會顯示「場次即將公告」）
+            widget: list
+            required: false
+            summary: "{{fields.date}}｜{{fields.status}}｜{{fields.place}}"
+            fields:
+              - { name: date, label: 日期（例 1/18（六）或 2027/1/18）, widget: string }
+              - { name: time, label: 時間（例 10:00–17:00）, widget: string, required: false }
+              - { name: place, label: 地點, widget: string, required: false }
+              - name: status
+                label: 狀態
+                widget: select
+                options: [招生中, 即將額滿, 已額滿, 已結束]
+                default: 招生中
+              - { name: note, label: 備註（例 限額 12 人）, widget: string, required: false }
+          - { name: sessions_empty, label: 沒有場次時顯示的文字, widget: text }
+          - { name: price, label: 價格（例 NT$888）, widget: string }
+          - { name: price_note, label: 價格下方說明, widget: string }
+          - { name: eyebrow, label: 英文小字, widget: string }
+          - { name: heading, label: 課程名稱, widget: string }
+          - { name: text, label: 課程說明, widget: text }
+          - name: syllabus
+            label: 課綱
+            widget: list
+            field: { name: item, label: 課綱項目, widget: string }
+          - { name: includes_heading, label: 「課程包含」標題, widget: string }
+          - name: includes
+            label: 課程包含（沒有就留空，網站不顯示）
+            widget: list
+            required: false
+            field: { name: item, label: 項目, widget: string }
+          - { name: sessions_heading, label: 場次區標題, widget: string }
+          - { name: button, label: 報名按鈕文字, widget: string }
+          - { name: note, label: 按鈕下方小字, widget: string }
+
+      - name: announcement
+        label: 首頁公告
+        file: _data/announcement.json
+        format: json
+        editor: { preview: false }
+        fields:
+          - { name: enabled, label: 顯示公告, widget: boolean, default: false }
+          - { name: label, label: 標籤（例 最新消息、開課通知）, widget: string }
+          - { name: text, label: 公告內容（一句話）, widget: string }
+          - { name: link, label: 點擊後前往（#course＝課程、#register＝報名，或貼完整網址）, widget: string, required: false }
+          - { name: link_text, label: 連結文字（例 查看場次）, widget: string, required: false }
+
+      - name: testimonials
+        label: 學員分享
+        file: _data/testimonials.json
+        format: json
+        editor: { preview: false }
+        fields:
+          - name: items
+            label: 分享（請先取得學員同意；避免「治好、改善」等療效說法）
+            widget: list
+            required: false
+            summary: "{{fields.name}}：{{fields.quote}}"
+            fields:
+              - { name: quote, label: 分享內容, widget: text }
+              - { name: name, label: 稱呼（例 王小姐、Amy）, widget: string }
+              - { name: course, label: 參加的課程（可留空）, widget: string, required: false }
+          - { name: eyebrow, label: 英文小字, widget: string }
+          - { name: heading, label: 標題, widget: string }
+          - { name: note, label: 下方說明（建議保留）, widget: string }
+
+      - name: gallery
+        label: 活動剪影（相片）
+        file: _data/gallery.json
+        format: json
+        editor: { preview: false }
+        fields:
+          - name: items
+            label: 相片（可拖曳調整順序）
+            widget: list
+            required: false
+            summary: "{{fields.alt}}"
+            fields:
+              - { name: image, label: 相片, widget: image }
+              - { name: alt, label: 相片描述（給搜尋引擎與視障朋友，例 頌缽課程上課情形）, widget: string }
+              - { name: caption, label: 相片下方說明（可留空）, widget: string, required: false }
+          - { name: eyebrow, label: 英文小字, widget: string }
+          - { name: heading, label: 標題, widget: string }
+          - { name: intro, label: 說明, widget: string, required: false }
+
+  # ──────────────── 網站文字：較少更動 ────────────────
   - name: pages
-    label: 網站內容
+    label: 網站文字與設定
+    icon: article
     files:
       - name: site
-        label: 漫琳網站（全部文字）
+        label: 漫琳網站（各區塊文字）
         file: _data/site.json
         format: json
-        editor:
-          preview: false
+        editor: { preview: false }
         fields:
+          - name: sections
+            label: 顯示哪些區塊（取消勾選即可暫時隱藏）
+            widget: object
+            fields:
+              - { name: method, label: 聲音美學的四種陪伴, widget: boolean, default: true }
+              - { name: studio, label: 八吉祥・八種生命祝福, widget: boolean, default: true }
+              - { name: course, label: 一日課程, widget: boolean, default: true }
+              - { name: testimonials, label: 學員分享（有內容時才顯示）, widget: boolean, default: true }
+              - { name: gallery, label: 活動剪影（有相片時才顯示）, widget: boolean, default: true }
+              - { name: register, label: 報名區＋右下角報名按鈕, widget: boolean, default: true }
+              - { name: explore, label: 探索更多, widget: boolean, default: true }
+              - { name: faq, label: 常見問題, widget: boolean, default: true }
+
+          - name: links
+            label: 聯絡方式與連結
+            widget: object
+            fields:
+              - { name: line_url, label: LINE 官方帳號加好友網址（例 https://lin.ee/xxxx）, widget: string, required: false }
+              - { name: facebook_url, label: Facebook 網址, widget: string, required: false }
+              - { name: instagram_url, label: Instagram 網址（沒有就留空）, widget: string, required: false }
+              - { name: youtube_url, label: YouTube 網址（沒有就留空）, widget: string, required: false }
+              - { name: studio_url, label: 八吉祥音樂工作室網址, widget: string }
+              - { name: email, label: 聯絡信箱（沒有就留空）, widget: string, required: false }
+              - { name: phone, label: 聯絡電話（沒有就留空）, widget: string, required: false }
+              - { name: address, label: 上課地點（沒有就留空）, widget: string, required: false }
+
           - name: meta
             label: 搜尋引擎與 LINE 分享預覽
             widget: object
@@ -39,16 +166,6 @@ collections:
               - { name: title, label: 網頁標題（瀏覽器分頁、搜尋結果、LINE 分享標題）, widget: string }
               - { name: description, label: 網站簡介（搜尋結果、LINE 分享說明，約 80 字）, widget: text }
               - { name: og_image, label: 分享預覽圖（建議 1200×630）, widget: image }
-
-          - name: links
-            label: 連結（LINE、Facebook、工作室）
-            widget: object
-            fields:
-              - { name: line_url, label: LINE 官方帳號加好友網址（例 https://lin.ee/xxxx）, widget: string, required: false }
-              - { name: facebook_url, label: Facebook 網址, widget: string, required: false }
-              - { name: instagram_url, label: Instagram 網址（沒有就留空）, widget: string, required: false }
-              - { name: youtube_url, label: YouTube 網址（沒有就留空）, widget: string, required: false }
-              - { name: studio_url, label: 八吉祥音樂工作室網址, widget: string }
 
           - name: buttons
             label: 按鈕文字
@@ -63,6 +180,7 @@ collections:
           - name: hero
             label: 1. 首屏
             widget: object
+            collapsed: true
             fields:
               - { name: eyebrow, label: 英文小字, widget: string }
               - { name: title_line1, label: 大標題第一行, widget: string }
@@ -72,10 +190,16 @@ collections:
               - { name: course_button, label: 課程按鈕文字, widget: string }
               - { name: photo, label: 首屏照片（直式）, widget: image }
               - { name: photo_alt, label: 照片說明文字, widget: string }
+              - name: highlights
+                label: 首屏下方亮點（建議 3 項，照資歷原文）
+                widget: list
+                required: false
+                field: { name: item, label: 亮點, widget: string }
 
           - name: philosophy
             label: 2. 品牌理念
             widget: object
+            collapsed: true
             fields:
               - { name: eyebrow, label: 英文小字, widget: string }
               - { name: heading, label: 標題, widget: string }
@@ -90,6 +214,7 @@ collections:
           - name: method
             label: 3. 聲音美學的四種陪伴
             widget: object
+            collapsed: true
             fields:
               - { name: eyebrow, label: 英文小字, widget: string }
               - { name: heading, label: 標題, widget: string }
@@ -105,6 +230,7 @@ collections:
           - name: about
             label: 4. 關於漫琳
             widget: object
+            collapsed: true
             fields:
               - { name: eyebrow, label: 英文小字, widget: string }
               - { name: heading, label: 標題, widget: string }
@@ -127,6 +253,7 @@ collections:
           - name: studio
             label: 5. 八吉祥・八種生命祝福
             widget: object
+            collapsed: true
             fields:
               - { name: eyebrow, label: 英文小字, widget: string }
               - { name: heading, label: 標題, widget: string }
@@ -138,31 +265,18 @@ collections:
                 widget: list
                 summary: "{{fields.name}} {{fields.hz}}"
                 fields:
+                  - { name: image, label: 圖示（可換成自己的圖片，建議正方形去背 PNG 或 SVG）, widget: image, required: false }
                   - { name: hz, label: 頻率, widget: string }
                   - { name: name, label: 名稱, widget: string }
                   - { name: theme, label: 主題, widget: string }
+                  - { name: text, label: 一句話說明, widget: text, required: false }
               - { name: note, label: 頻率下方說明（建議保留）, widget: text }
               - { name: studio_note, label: 工作室按鈕上方小字, widget: string }
 
-          - name: course
-            label: 6. 一日課程
-            widget: object
-            fields:
-              - { name: eyebrow, label: 英文小字, widget: string }
-              - { name: heading, label: 標題, widget: string }
-              - { name: text, label: 說明, widget: text }
-              - { name: price, label: 價格, widget: string }
-              - { name: price_note, label: 價格下方說明（日期、地點）, widget: string }
-              - name: syllabus
-                label: 課綱
-                widget: list
-                field: { name: item, label: 課綱項目, widget: string }
-              - { name: button, label: 報名按鈕文字, widget: string }
-              - { name: note, label: 按鈕下方小字, widget: string }
-
           - name: register
-            label: 7. 報名
+            label: 6. 報名
             widget: object
+            collapsed: true
             fields:
               - { name: eyebrow, label: 英文小字, widget: string }
               - { name: heading, label: 標題, widget: string }
@@ -175,8 +289,9 @@ collections:
               - { name: note, label: 最下方小字, widget: string }
 
           - name: explore
-            label: 8. 探索更多＋常見問題
+            label: 7. 探索更多＋常見問題
             widget: object
+            collapsed: true
             fields:
               - { name: eyebrow, label: 英文小字, widget: string }
               - { name: heading, label: 標題, widget: string }
@@ -197,8 +312,9 @@ collections:
                   - { name: a, label: 回答, widget: text }
 
           - name: footer
-            label: 9. 頁尾
+            label: 8. 頁尾
             widget: object
+            collapsed: true
             fields:
               - { name: name, label: 名稱, widget: string }
               - { name: motto, label: 中文標語（按 Enter 換行）, widget: text }

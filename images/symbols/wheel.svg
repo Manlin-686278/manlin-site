@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#9C7A45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <title>法輪</title>
+  <circle cx="32" cy="32" r="20" fill="#EFE4CC"/>
+  <circle cx="32" cy="32" r="16"/>
+  <circle cx="32" cy="32" r="5" fill="#F7F0E0"/>
+  <circle cx="32" cy="32" r="1.6" fill="#9C7A45"/>
+  <path d="M32 27V16M32 37v11M27 32H16M37 32h11M28.5 28.5l-7.8-7.8M35.5 35.5l7.8 7.8M35.5 28.5l7.8-7.8M28.5 35.5l-7.8 7.8"/>
+  <g fill="#9C7A45" stroke="none">
+    <circle cx="32" cy="9" r="2"/><circle cx="32" cy="55" r="2"/><circle cx="9" cy="32" r="2"/><circle cx="55" cy="32" r="2"/>
+    <circle cx="15.7" cy="15.7" r="2"/><circle cx="48.3" cy="48.3" r="2"/><circle cx="48.3" cy="15.7" r="2"/><circle cx="15.7" cy="48.3" r="2"/>
+  </g>
+</svg>

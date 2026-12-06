@@ -1,6 +1,9 @@
-// 手機選單、複製報名訊息、右下角報名按鈕、捲動淡入。
+// 網站互動：手機選單、頁首捲動效果、目前區塊標示、複製報名訊息、照片放大、右下角按鈕、捲動淡入。
 (function () {
-  document.documentElement.classList.add('js');
+  var doc = document.documentElement;
+  doc.classList.add('js');
+  var io = 'IntersectionObserver' in window;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // 手機選單
   var btn = document.querySelector('.menu');
@@ -16,6 +19,41 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
   }
 
+  // 頁首：捲動後變細、閱讀進度條；回到頁首按鈕
+  var bar = document.querySelector('.topbar');
+  var progress = document.querySelector('.progress');
+  var toTop = document.querySelector('.to-top');
+  var ticking = false;
+  function onScroll() {
+    var y = window.scrollY || doc.scrollTop;
+    var max = doc.scrollHeight - window.innerHeight;
+    if (bar) bar.classList.toggle('is-scrolled', y > 24);
+    if (progress) progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
+    if (toTop) toTop.classList.toggle('is-shown', y > window.innerHeight * 1.2);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { window.requestAnimationFrame(onScroll); ticking = true; }
+  }, { passive: true });
+  onScroll();
+
+  // 導覽列：標示目前看到的區塊
+  if (io && nav) {
+    var links = {};
+    nav.querySelectorAll('a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var a = links[en.target.id];
+        if (!a) return;
+        if (en.isIntersecting) {
+          Object.keys(links).forEach(function (k) { links[k].classList.remove('is-active'); });
+          a.classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(links).forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
+  }
+
   // 複製報名訊息
   document.querySelectorAll('[data-copy]').forEach(function (b) {
     var label = b.textContent;
@@ -25,36 +63,52 @@
         b.textContent = b.getAttribute('data-copied') || '已複製';
         setTimeout(function () { b.textContent = label; }, 2400);
       };
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(done, fallback);
-      } else { fallback(); }
-      function fallback() {
+      var fallback = function () {
         var t = document.createElement('textarea');
         t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
         document.body.appendChild(t); t.select();
         try { document.execCommand('copy'); done(); } catch (e) {}
         document.body.removeChild(t);
-      }
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
     });
   });
 
-  var io = 'IntersectionObserver' in window;
+  // 活動照片：點一下放大
+  var box = document.querySelector('.lightbox');
+  if (box && typeof box.showModal === 'function') {
+    var boxImg = box.querySelector('img');
+    var boxCap = box.querySelector('.lightbox__caption');
+    document.querySelectorAll('.gallery__item').forEach(function (item) {
+      item.addEventListener('click', function () {
+        var img = item.querySelector('img');
+        boxImg.src = item.getAttribute('data-full');
+        boxImg.alt = img ? img.alt : '';
+        boxCap.textContent = item.getAttribute('data-caption') || '';
+        box.showModal();
+      });
+    });
+    box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+  }
 
-  // 右下角報名按鈕：在首屏、課程區、報名區、頁尾時先藏起來，避免重複
+  // 右下角報名按鈕：在首屏、課程、報名區與頁尾時隱藏，避免重複
   var cta = document.querySelector('.float-cta');
   if (cta && io) {
     var visible = new Set();
-    var watch = ['.hero', '#course', '#register', '.footer'].map(function (q) { return document.querySelector(q); }).filter(Boolean);
     var ctaObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { en.isIntersecting ? visible.add(en.target) : visible.delete(en.target); });
+      entries.forEach(function (en) { if (en.isIntersecting) { visible.add(en.target); } else { visible.delete(en.target); } });
       cta.classList.toggle('is-hidden', visible.size > 0);
-    }, { threshold: 0.15 });
-    watch.forEach(function (el) { ctaObs.observe(el); });
-  }
+    }, { threshold: 0.1 });
+    ['.hero', '#course', '#register', '.footer'].forEach(function (q) {
+      var el = document.querySelector(q); if (el) ctaObs.observe(el);
+    });
+  } else if (cta) { cta.classList.remove('is-hidden'); }
 
   // 捲動淡入
   var items = document.querySelectorAll('.reveal');
-  if (!io) { items.forEach(function (el) { el.classList.add('is-in'); }); return; }
+  if (!io || reduce) { items.forEach(function (el) { el.classList.add('is-in'); }); return; }
   var obs = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
       if (en.isIntersecting) { en.target.classList.add('is-in'); obs.unobserve(en.target); }

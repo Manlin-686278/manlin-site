@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#9C7A45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <title>金魚</title>
+  <path d="M25 8c-9 8-10 26-3 38 6-10 9-27 3-38Z" fill="#EFE4CC"/>
+  <path d="M22 46l-6 10 6-3 4 4-1-10"/>
+  <path d="M39 8c9 8 10 26 3 38-6-10-9-27-3-38Z" fill="#EFE4CC"/>
+  <path d="M42 46l6 10-6-3-4 4 1-10"/>
+  <circle cx="25" cy="16" r="1.2" fill="#9C7A45"/><circle cx="39" cy="16" r="1.2" fill="#9C7A45"/>
+  <path d="M21 24c2.5 1.5 5 1.5 7 0M21 30c2.5 1.5 5 1.5 7 0M36 24c2 1.5 4.5 1.5 7 0M36 30c2 1.5 4.5 1.5 7 0" stroke-width="1.1"/>
+  <path d="M32 12v40" stroke-width="1" stroke-dasharray="1 3"/>
+</svg>

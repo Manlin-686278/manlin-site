@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#9C7A45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <title>吉祥結</title>
+  <g transform="rotate(45 32 32)">
+    <rect x="18" y="18" width="28" height="28" fill="#EFE4CC"/>
+    <path d="M27.3 18v28M36.7 18v28M18 27.3h28M18 36.7h28"/>
+    <path d="M18 22.7a4.7 4.7 0 1 1 4.7-4.7M41.3 18a4.7 4.7 0 1 1 4.7 4.7M46 41.3a4.7 4.7 0 1 1-4.7 4.7M22.7 46a4.7 4.7 0 1 1-4.7-4.7"/>
+  </g>
+  <path d="M32 54v6M29 60h6" stroke-width="1.2"/>
+</svg>

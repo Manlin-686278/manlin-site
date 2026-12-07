@@ -31,14 +31,14 @@
     "register_float": "NT$888｜報名"
   },
   "hero": {
+    "photo": "/images/uploads/3716_0.webp",
+    "photo_alt": "漫琳 Maureen 老師",
     "eyebrow": "Sound Aesthetics · Inner Growth",
     "title_line1": "漫琳｜聲音美學",
     "title_line2": "心靈成長",
     "tagline": "以樂為藥，讓祝福有聲",
     "lead": "在聲音的餘韻中，放慢生活的步伐。\n讓音樂、頌缽與芳香，陪伴你找回內在的從容。",
     "course_button": "探索一日課程 NT$888",
-    "photo": "/images/maureen-hero.jpg",
-    "photo_alt": "漫琳 Maureen 老師",
     "highlights": [
       "長笛演奏 + 樂團指揮雙碩士",
       "國際尼泊爾頌缽師證照",
@@ -62,18 +62,38 @@
     "heading": "聲音美學的四種陪伴",
     "intro": "融合古典音樂、尼泊爾頌缽、聲音共振、芳香、呼吸引導與靜心練習，營造舒適、安全且具藝術美感的放鬆空間，由外而內，慢慢放下緊繃。",
     "values": [
-      { "title": "紓解壓力", "en": "Release", "image": "/images/companions/bowl.svg", "text": "聆聽柔和的音色與頌缽悠長的餘韻，練習放下緊繃，好好休息。" },
-      { "title": "情緒覺察", "en": "Awareness", "image": "/images/companions/lotus.svg", "text": "透過音樂與靜心，陪伴你覺察情緒，給它一個溫柔安放的空間。" },
-      { "title": "身心節奏", "en": "Rhythm", "image": "/images/companions/flute.svg", "text": "跟著呼吸與規律的節奏慢下來，回到舒適自在的生活步調。" },
-      { "title": "睡前放鬆", "en": "Rest", "image": "/images/companions/moon.svg", "text": "建立安靜的睡前儀式，以音樂與芳香為一天溫柔收尾。" }
+      {
+        "image": "/images/companions/bowl.svg",
+        "title": "紓解壓力",
+        "en": "Release",
+        "text": "聆聽柔和的音色與頌缽悠長的餘韻，練習放下緊繃，好好休息。"
+      },
+      {
+        "image": "/images/companions/lotus.svg",
+        "title": "情緒覺察",
+        "en": "Awareness",
+        "text": "透過音樂與靜心，陪伴你覺察情緒，給它一個溫柔安放的空間。"
+      },
+      {
+        "image": "/images/companions/flute.svg",
+        "title": "身心節奏",
+        "en": "Rhythm",
+        "text": "跟著呼吸與規律的節奏慢下來，回到舒適自在的生活步調。"
+      },
+      {
+        "image": "/images/companions/moon.svg",
+        "title": "睡前放鬆",
+        "en": "Rest",
+        "text": "建立安靜的睡前儀式，以音樂與芳香為一天溫柔收尾。"
+      }
     ]
   },
   "about": {
+    "photo": "/images/maureen.jpg",
+    "photo_alt": "漫琳 Maureen 老師的照片",
     "eyebrow": "Meet Maureen",
     "heading": "漫琳老師",
     "subheading": "讓藝術成為生命的祝福",
-    "photo": "/images/maureen.jpg",
-    "photo_alt": "漫琳 Maureen 老師的照片",
     "intro": "漫琳（Maureen）老師為八吉祥音樂工作室創辦人，擁有長笛演奏與樂團指揮雙碩士學歷，以及二十餘年的音樂教育經驗。長期深耕音樂藝術、芳香療法、心理諮詢與身心靈領域，融合音樂、頌缽與芳香，推廣聲音美學及心靈成長，讓音樂走出表演殿堂，成為日常生活中溫暖而優雅的陪伴。",
     "groups": [
       {
@@ -122,14 +142,62 @@
     "image_alt": "八吉祥音樂工作室的八吉祥標誌",
     "text": "以東方八吉祥的文化寓意，結合不同的聲音頻率與音樂元素，發展出八大主題體驗。讓每一次聆聽，都成為與自己相遇的旅程。",
     "items": [
-      { "hz": "432 Hz", "name": "法輪", "theme": "轉動智慧，開啟正念", "image": "/images/frequencies/freq-01.jpg", "text": "法輪常轉，在流動的聲音中找到平衡與從容。" },
-      { "hz": "741 Hz", "name": "法螺", "theme": "聲聲喚醒，傳遞真理", "image": "/images/frequencies/freq-02.jpg", "text": "螺聲遠揚，練習真誠地說出內在的聲音。" },
-      { "hz": "396 Hz", "name": "寶傘", "theme": "慈悲庇護，遮蔽煩惱", "image": "/images/frequencies/freq-03.jpg", "text": "如傘蔭庇，在聲音中感受被守護的安心。" },
-      { "hz": "528 Hz", "name": "白蓋", "theme": "清淨無染，轉化業力", "image": "/images/frequencies/freq-04.jpg", "text": "如白蓋高張，讓心回到清明與平靜。" },
-      { "hz": "639 Hz", "name": "蓮花", "theme": "出淤泥而不染，綻放光明", "image": "/images/frequencies/freq-05.jpg", "text": "以柔軟的心，溫柔連結自己與他人。" },
-      { "hz": "963 Hz", "name": "寶瓶", "theme": "滿載福德，滋養生命", "image": "/images/frequencies/freq-06.jpg", "text": "寶瓶盈滿，收藏祝福，也分享美好。" },
-      { "hz": "417 Hz", "name": "金魚", "theme": "自由自在，吉祥圓滿", "image": "/images/frequencies/freq-07.jpg", "text": "如魚悠游，讓想法與靈感自在流動。" },
-      { "hz": "852 Hz", "name": "吉祥結", "theme": "無盡循環，和諧圓融", "image": "/images/frequencies/freq-08.jpg", "text": "環環相扣，看見生命之間細緻的連結。" }
+      {
+        "image": "/images/frequencies/freq-01.jpg",
+        "hz": "432 Hz",
+        "name": "法輪",
+        "theme": "轉動智慧，開啟正念",
+        "text": "法輪常轉，在流動的聲音中找到平衡與從容。"
+      },
+      {
+        "image": "/images/frequencies/freq-02.jpg",
+        "hz": "741 Hz",
+        "name": "法螺",
+        "theme": "聲聲喚醒，傳遞真理",
+        "text": "螺聲遠揚，練習真誠地說出內在的聲音。"
+      },
+      {
+        "image": "/images/frequencies/freq-03.jpg",
+        "hz": "396 Hz",
+        "name": "寶傘",
+        "theme": "慈悲庇護，遮蔽煩惱",
+        "text": "如傘蔭庇，在聲音中感受被守護的安心。"
+      },
+      {
+        "image": "/images/frequencies/freq-04.jpg",
+        "hz": "528 Hz",
+        "name": "白蓋",
+        "theme": "清淨無染，轉化業力",
+        "text": "如白蓋高張，讓心回到清明與平靜。"
+      },
+      {
+        "image": "/images/frequencies/freq-05.jpg",
+        "hz": "639 Hz",
+        "name": "蓮花",
+        "theme": "出淤泥而不染，綻放光明",
+        "text": "以柔軟的心，溫柔連結自己與他人。"
+      },
+      {
+        "image": "/images/frequencies/freq-06.jpg",
+        "hz": "963 Hz",
+        "name": "寶瓶",
+        "theme": "滿載福德，滋養生命",
+        "text": "寶瓶盈滿，收藏祝福，也分享美好。"
+      },
+      {
+        "image": "/images/frequencies/freq-07.jpg",
+        "hz": "417 Hz",
+        "name": "金魚",
+        "theme": "自由自在，吉祥圓滿",
+        "text": "如魚悠游，讓想法與靈感自在流動。"
+      },
+      {
+        "image": "/images/frequencies/freq-08.jpg",
+        "hz": "852 Hz",
+        "name": "吉祥結",
+        "theme": "無盡循環，和諧圓融",
+        "text": "環環相扣，看見生命之間細緻的連結。"
+      }
     ],
     "note": "八吉祥與頻率配對為工作室的象徵性主題設計，非經證實的醫療功效。插圖取自八吉祥音樂工作室圖卡，點圖可放大。",
     "studio_note": "更多課程、體驗與活動資訊，請見八吉祥音樂工作室官方網站。"

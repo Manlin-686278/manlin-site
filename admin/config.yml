@@ -224,6 +224,7 @@ collections:
             fields:
               - { name: photo, label: ★ 老師照片（放在鳶尾花框內，直式 3:4，會裁成橢圓形）, widget: image }
               - { name: photo_alt, label: 照片說明文字, widget: string }
+              - { name: frame, label: ★ 照片外框底圖（直式約 4:5，中間留空給老師照片；清空則用原本的鳶尾花框）, widget: image, required: false }
               - { name: card, label: ★ 導師個人簡介圖（橫式，放在資歷下方，點圖可放大；清空即隱藏）, widget: image, required: false }
               - { name: card_alt, label: 簡介圖說明文字, widget: string, required: false }
               - { name: card_caption, label: 簡介圖下方小字, widget: string, required: false }

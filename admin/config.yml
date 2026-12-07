@@ -31,11 +31,44 @@ collections:
     icon: event
     files:
       - name: course
-        label: 一日課程與場次
+        label: 課程・場次・報名與付款
         file: _data/course.json
         format: json
         editor: { preview: false }
         fields:
+          - name: form_url
+            label: ★ 線上報名表網址（Google 表單；填了網站就出現「填寫線上報名表」按鈕，報名資料會存進 Google 試算表）
+            widget: string
+            required: false
+          - name: pay_url
+            label: ★ 入門課付款連結（綠界／藍新等收款連結；填了網站就出現「線上付款」按鈕，留空則不顯示）
+            widget: string
+            required: false
+          - name: more
+            label: ★ 進階課程（新增一筆＝多一張課程卡片；沒有資料時網站不顯示這一區）
+            widget: list
+            required: false
+            summary: "{{fields.level}}｜{{fields.name}}｜{{fields.price}}"
+            fields:
+              - { name: level, label: 等級標籤（例 進階、師資培訓）, widget: string, required: false }
+              - { name: name, label: 課程名稱, widget: string }
+              - { name: price, label: 價格（例 NT$3,600）, widget: string, required: false }
+              - { name: duration, label: 時數／堂數（例 共 4 堂・每堂 2 小時）, widget: string, required: false }
+              - { name: text, label: 課程介紹, widget: text, required: false }
+              - name: status
+                label: 狀態
+                widget: select
+                options: ["", 招生中, 即將開課, 即將額滿, 額滿]
+                default: 招生中
+                required: false
+              - { name: form_url, label: 這堂課專用報名表網址（留空＝使用上面的共用報名表）, widget: string, required: false }
+              - { name: pay_url, label: 這堂課的付款連結（留空＝不顯示付款按鈕）, widget: string, required: false }
+          - { name: more_eyebrow, label: 進階課程英文小字, widget: string, required: false }
+          - { name: more_heading, label: 進階課程標題, widget: string, required: false }
+          - { name: more_intro, label: 進階課程說明, widget: string, required: false }
+          - { name: form_button, label: 報名表按鈕文字, widget: string }
+          - { name: pay_button, label: 付款按鈕文字, widget: string }
+          - { name: pay_note, label: 有付款連結時顯示的提醒, widget: text }
           - name: sessions
             label: 近期場次（新增一筆＝新增一個場次；沒有場次時網站會顯示「場次即將公告」）
             widget: list
@@ -68,7 +101,7 @@ collections:
             required: false
             field: { name: item, label: 項目, widget: string }
           - { name: sessions_heading, label: 場次區標題, widget: string }
-          - { name: button, label: 報名按鈕文字, widget: string }
+          - { name: button, label: 報名按鈕文字（沒有報名表時使用，會帶到網頁下方的報名區）, widget: string }
           - { name: note, label: 按鈕下方小字, widget: string }
 
       - name: announcement

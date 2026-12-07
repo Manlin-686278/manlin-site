@@ -258,10 +258,38 @@
             <h3 class="course__sub">{{ c.sessions_heading | escape }}</h3>
             <p>{{ c.sessions_empty | escape }}</p>
           </div>{% endif %}
-          <a class="btn btn--gold" href="#register">{{ c.button | escape }}</a>
+          <div class="btn-row">
+            {% if c.form_url != blank %}<a class="btn btn--gold" href="{{ c.form_url }}" target="_blank" rel="noopener">{{ c.form_button | escape }}</a>{% else %}<a class="btn btn--gold" href="#register">{{ c.button | escape }}</a>{% endif %}
+            {% if c.pay_url != blank %}<a class="btn btn--ghost" href="{{ c.pay_url }}" target="_blank" rel="noopener">{{ c.pay_button | escape }}</a>{% endif %}
+          </div>
+          {% if c.pay_url != blank %}<p class="course__note">{{ c.pay_note | escape }}</p>{% endif %}
           <p class="course__note">{{ c.note | escape }}</p>
         </div>
       </div>
+      {% if c.more != blank %}<div class="wrap more-courses">
+        <header class="heading reveal">
+          <p class="eyebrow eyebrow--light" lang="en">{{ c.more_eyebrow | escape }}</p>
+          <h2 class="course__title">{{ c.more_heading | escape }}</h2>
+        </header>
+        {% if c.more_intro != blank %}<p class="center-text reveal">{{ c.more_intro | escape }}</p>{% endif %}
+        <ul class="levels">
+          {% for x in c.more %}{% assign fu = x.form_url %}{% if fu == blank %}{% assign fu = c.form_url %}{% endif %}<li class="level reveal tilt" style="--i:{{ forloop.index0 }}">
+            <div class="level__top">
+              {% if x.level != blank %}<span class="level__tag">{{ x.level | escape }}</span>{% endif %}
+              {% if x.status != blank %}<span class="level__status" data-status="{{ x.status | escape }}">{{ x.status | escape }}</span>{% endif %}
+            </div>
+            <h3>{{ x.name | escape }}</h3>
+            {% if x.price != blank %}<p class="level__price">{{ x.price | escape }}</p>{% endif %}
+            {% if x.duration != blank %}<p class="level__meta">{{ x.duration | escape }}</p>{% endif %}
+            {% if x.text != blank %}<p class="level__text">{{ x.text | escape | newline_to_br }}</p>{% endif %}
+            <div class="level__btns">
+              {% if fu != blank %}<a class="btn btn--gold btn--small" href="{{ fu }}" target="_blank" rel="noopener">{{ c.form_button | escape }}</a>{% else %}<a class="btn btn--gold btn--small" href="#register">我要報名</a>{% endif %}
+              {% if x.pay_url != blank %}<a class="btn btn--ghost btn--small" href="{{ x.pay_url }}" target="_blank" rel="noopener">線上付款</a>{% endif %}
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>{% endif %}
     </section>{% endif %}
 
     {% if s.sections.testimonials and tst.items != blank %}<!-- 學員分享 -->
@@ -315,6 +343,7 @@
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-6C21.3 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8Z"/></svg>
               {{ s.buttons.line | escape }}
             </a>{% endif %}
+            {% if c.form_url != blank %}<a class="btn btn--gold" href="{{ c.form_url }}" target="_blank" rel="noopener">{{ c.form_button | escape }}</a>{% endif %}
             <button class="btn btn--green" type="button" data-copy="{{ s.register.message | escape }}" data-copied="{{ s.register.copied | escape }}">{{ s.register.copy_button | escape }}</button>
           </div>
           <p class="register__msg">{{ s.register.message | escape }}</p>
@@ -323,7 +352,7 @@
             {% if s.links.email != blank %}<li><span>信箱</span><a href="mailto:{{ s.links.email | escape }}">{{ s.links.email | escape }}</a></li>{% endif %}
             {% if s.links.address != blank %}<li><span>地點</span>{{ s.links.address | escape }}</li>{% endif %}
           </ul>{% endif %}
-          <p class="small-note">{{ s.register.note | escape }}</p>
+          {% if c.pay_url != blank %}<p class="small-note">{{ c.pay_note | escape }}</p>{% else %}<p class="small-note">{{ s.register.note | escape }}</p>{% endif %}
         </div>
       </div>
     </section>{% endif %}

@@ -16,5 +16,14 @@
   "sessions": [],
   "sessions_empty": "場次即將公告，歡迎先加入 LINE，第一時間收到開課通知。",
   "button": "我要報名 NT$888",
-  "note": "以上為建議課綱，實際安排以工作室公告為準。"
+  "form_url": "",
+  "form_button": "填寫線上報名表",
+  "pay_url": "",
+  "pay_button": "線上付款 NT$888",
+  "pay_note": "付款完成後，請把付款畫面截圖傳到 LINE，工作室確認後會回覆上課資訊。",
+  "note": "以上為建議課綱，實際安排以工作室公告為準。",
+  "more_eyebrow": "Advanced Courses",
+  "more_heading": "進階課程",
+  "more_intro": "上完入門課，想更深入練習，可以繼續選擇進階課程。",
+  "more": []
 }

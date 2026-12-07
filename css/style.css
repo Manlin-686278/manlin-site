@@ -7,7 +7,8 @@
   --forest-deep: #2F3B2D;/* 深墨綠：課程區、頁尾 */
   --ink: #2F2E29;        /* 標題 */
   --text: #45443d;       /* 內文 */
-  --muted: #7a776c;      /* 次要文字 */
+  --muted: #6b685e;      /* 次要文字 */
+  --gold-ink: #86653a;   /* 淺底上的金色小字（較深，比較好讀） */
   --gold: #B08D57;       /* 金色細線、英文小標 */
   --gold-soft: #DCCBA6;
   --cream: #F7F3EA;      /* 米白底 */
@@ -58,7 +59,7 @@ p { margin: 0 0 1.2em; }
 
 /* ---------- 標題 ---------- */
 .eyebrow {
-  font-family: var(--latin); text-transform: uppercase; color: var(--gold);
+  font-family: var(--latin); text-transform: uppercase; color: var(--gold-ink);
   font-size: .9rem; letter-spacing: .28em; margin: 0 0 .5em;
 }
 .eyebrow--light { color: var(--gold-soft); }
@@ -432,7 +433,7 @@ p { margin: 0 0 1.2em; }
 .social a:hover svg { background: var(--gold-soft); color: var(--forest-deep); transform: translateY(-3px); }
 .footer__disclaimer { text-align: left; line-height: 1.9; color: #b4b2a6; border-top: 1px solid rgba(220, 203, 166, .25); padding-top: 1.6em; }
 .footer__disclaimer strong { display: block; color: var(--gold-soft); font-weight: 400; letter-spacing: .2em; }
-.footer__copy { color: #8f8d82; font-size: .8rem; margin: 0; }
+.footer__copy { color: #aaa89c; font-size: .8rem; margin: 0; }
 
 /* ---------- 右下角：報名、回到頁首 ---------- */
 .float-cta {

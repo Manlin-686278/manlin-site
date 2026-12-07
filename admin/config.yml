@@ -2,7 +2,7 @@
 # 一般不需要修改。若 GitHub 帳號或倉庫名稱改了，請改下面 repo 那一行。
 backend:
   name: github
-  repo: Manlin-686278/manlin-site
+  repo: maureen686278/maureen686278.github.io
   branch: main
   commit_messages:
     update: "後台更新：{{slug}}"
@@ -103,13 +103,13 @@ collections:
           - { name: note, label: 下方說明（建議保留）, widget: string }
 
       - name: gallery
-        label: 活動剪影（相片）
+        label: 相片集（老師相片、活動剪影）
         file: _data/gallery.json
         format: json
         editor: { preview: false }
         fields:
           - name: items
-            label: 相片（可拖曳調整順序）
+            label: 相片（按「新增」放一張；可拖曳調整順序；有相片時網站才會出現這一區）
             widget: list
             required: false
             summary: "{{fields.alt}}"
@@ -178,18 +178,18 @@ collections:
               - { name: register_float, label: 右下角報名按鈕, widget: string }
 
           - name: hero
-            label: 1. 首屏
+            label: 1. 首屏（老師大頭照在這裡）
             widget: object
             collapsed: true
             fields:
+              - { name: photo, label: ★ 首屏老師照片（直式，約 4:5；臉放在中間偏上，左右會略為裁切）, widget: image }
+              - { name: photo_alt, label: 照片說明文字（例 漫琳 Maureen 老師）, widget: string }
               - { name: eyebrow, label: 英文小字, widget: string }
               - { name: title_line1, label: 大標題第一行, widget: string }
               - { name: title_line2, label: 大標題第二行, widget: string }
               - { name: tagline, label: 標語, widget: string }
               - { name: lead, label: 說明（按 Enter 換行）, widget: text }
               - { name: course_button, label: 課程按鈕文字, widget: string }
-              - { name: photo, label: 首屏照片（直式）, widget: image }
-              - { name: photo_alt, label: 照片說明文字, widget: string }
               - name: highlights
                 label: 首屏下方亮點（建議 3 項，照資歷原文）
                 widget: list
@@ -230,15 +230,15 @@ collections:
                   - { name: text, label: 一句話說明, widget: text }
 
           - name: about
-            label: 4. 關於漫琳
+            label: 4. 關於漫琳（第二張老師照片在這裡）
             widget: object
             collapsed: true
             fields:
+              - { name: photo, label: ★ 老師照片（放在鳶尾花框內，直式 3:4，會裁成橢圓形）, widget: image }
+              - { name: photo_alt, label: 照片說明文字, widget: string }
               - { name: eyebrow, label: 英文小字, widget: string }
               - { name: heading, label: 標題, widget: string }
               - { name: subheading, label: 副標題, widget: string }
-              - { name: photo, label: 照片（放在鳶尾花框內）, widget: image }
-              - { name: photo_alt, label: 照片說明文字, widget: string }
               - { name: intro, label: 自我介紹, widget: text }
               - name: groups
                 label: 資歷分組

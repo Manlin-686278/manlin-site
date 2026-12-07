@@ -132,55 +132,10 @@ collections:
         format: json
         editor: { preview: false }
         fields:
-          - name: sections
-            label: 顯示哪些區塊（取消勾選即可暫時隱藏）
-            widget: object
-            fields:
-              - { name: method, label: 聲音美學的四種陪伴, widget: boolean, default: true }
-              - { name: studio, label: 八吉祥・八種生命祝福, widget: boolean, default: true }
-              - { name: course, label: 一日課程, widget: boolean, default: true }
-              - { name: testimonials, label: 學員分享（有內容時才顯示）, widget: boolean, default: true }
-              - { name: gallery, label: 活動剪影（有相片時才顯示）, widget: boolean, default: true }
-              - { name: register, label: 報名區＋右下角報名按鈕, widget: boolean, default: true }
-              - { name: explore, label: 探索更多, widget: boolean, default: true }
-              - { name: faq, label: 常見問題, widget: boolean, default: true }
-
-          - name: links
-            label: 聯絡方式與連結
-            widget: object
-            fields:
-              - { name: line_url, label: LINE 官方帳號加好友網址（例 https://lin.ee/xxxx）, widget: string, required: false }
-              - { name: facebook_url, label: Facebook 網址, widget: string, required: false }
-              - { name: instagram_url, label: Instagram 網址（沒有就留空）, widget: string, required: false }
-              - { name: youtube_url, label: YouTube 網址（沒有就留空）, widget: string, required: false }
-              - { name: studio_url, label: 八吉祥音樂工作室網址, widget: string }
-              - { name: email, label: 聯絡信箱（沒有就留空）, widget: string, required: false }
-              - { name: phone, label: 聯絡電話（沒有就留空）, widget: string, required: false }
-              - { name: address, label: 上課地點（沒有就留空）, widget: string, required: false }
-
-          - name: meta
-            label: 搜尋引擎與 LINE 分享預覽
-            widget: object
-            collapsed: true
-            fields:
-              - { name: title, label: 網頁標題（瀏覽器分頁、搜尋結果、LINE 分享標題）, widget: string }
-              - { name: description, label: 網站簡介（搜尋結果、LINE 分享說明，約 80 字）, widget: text }
-              - { name: og_image, label: 分享預覽圖（建議 1200×630）, widget: image }
-
-          - name: buttons
-            label: 按鈕文字
-            widget: object
-            collapsed: true
-            fields:
-              - { name: line, label: LINE 按鈕, widget: string }
-              - { name: studio, label: 工作室按鈕（電腦版）, widget: string }
-              - { name: studio_short, label: 工作室按鈕（手機版，短一點）, widget: string }
-              - { name: register_float, label: 右下角報名按鈕, widget: string }
-
           - name: hero
             label: 1. 首屏（老師大頭照在這裡）
             widget: object
-            collapsed: true
+            collapsed: false
             fields:
               - { name: photo, label: ★ 首屏老師照片（直式，約 4:5；臉放在中間偏上，左右會略為裁切）, widget: image }
               - { name: photo_alt, label: 照片說明文字（例 漫琳 Maureen 老師）, widget: string }
@@ -323,3 +278,49 @@ collections:
               - { name: motto_en, label: 英文標語, widget: string }
               - { name: disclaimer, label: 免責聲明（請勿刪除）, widget: text }
               - { name: copyright, label: 版權文字, widget: string }
+
+          # ── 以下為網站設定（較少更動）──
+          - name: sections
+            label: 顯示哪些區塊（取消勾選即可暫時隱藏）
+            widget: object
+            fields:
+              - { name: method, label: 聲音美學的四種陪伴, widget: boolean, default: true }
+              - { name: studio, label: 八吉祥・八種生命祝福, widget: boolean, default: true }
+              - { name: course, label: 一日課程, widget: boolean, default: true }
+              - { name: testimonials, label: 學員分享（有內容時才顯示）, widget: boolean, default: true }
+              - { name: gallery, label: 活動剪影（有相片時才顯示）, widget: boolean, default: true }
+              - { name: register, label: 報名區＋右下角報名按鈕, widget: boolean, default: true }
+              - { name: explore, label: 探索更多, widget: boolean, default: true }
+              - { name: faq, label: 常見問題, widget: boolean, default: true }
+
+          - name: links
+            label: 聯絡方式與連結
+            widget: object
+            fields:
+              - { name: line_url, label: LINE 官方帳號加好友網址（例 https://lin.ee/xxxx）, widget: string, required: false }
+              - { name: facebook_url, label: Facebook 網址, widget: string, required: false }
+              - { name: instagram_url, label: Instagram 網址（沒有就留空）, widget: string, required: false }
+              - { name: youtube_url, label: YouTube 網址（沒有就留空）, widget: string, required: false }
+              - { name: studio_url, label: 八吉祥音樂工作室網址, widget: string }
+              - { name: email, label: 聯絡信箱（沒有就留空）, widget: string, required: false }
+              - { name: phone, label: 聯絡電話（沒有就留空）, widget: string, required: false }
+              - { name: address, label: 上課地點（沒有就留空）, widget: string, required: false }
+
+          - name: meta
+            label: 搜尋引擎與 LINE 分享預覽
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: 網頁標題（瀏覽器分頁、搜尋結果、LINE 分享標題）, widget: string }
+              - { name: description, label: 網站簡介（搜尋結果、LINE 分享說明，約 80 字）, widget: text }
+              - { name: og_image, label: 分享預覽圖（建議 1200×630）, widget: image }
+
+          - name: buttons
+            label: 按鈕文字
+            widget: object
+            collapsed: true
+            fields:
+              - { name: line, label: LINE 按鈕, widget: string }
+              - { name: studio, label: 工作室按鈕（電腦版）, widget: string }
+              - { name: studio_short, label: 工作室按鈕（手機版，短一點）, widget: string }
+              - { name: register_float, label: 右下角報名按鈕, widget: string }

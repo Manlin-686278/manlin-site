@@ -218,12 +218,15 @@ collections:
                   - { name: text, label: 一句話說明, widget: text }
 
           - name: about
-            label: 4. 關於漫琳（第二張老師照片在這裡）
+            label: 4. 關於漫琳（第二張老師照片、簡介圖在這裡）
             widget: object
             collapsed: true
             fields:
               - { name: photo, label: ★ 老師照片（放在鳶尾花框內，直式 3:4，會裁成橢圓形）, widget: image }
               - { name: photo_alt, label: 照片說明文字, widget: string }
+              - { name: card, label: ★ 導師個人簡介圖（橫式，放在資歷下方，點圖可放大；清空即隱藏）, widget: image, required: false }
+              - { name: card_alt, label: 簡介圖說明文字, widget: string, required: false }
+              - { name: card_caption, label: 簡介圖下方小字, widget: string, required: false }
               - { name: eyebrow, label: 英文小字, widget: string }
               - { name: heading, label: 標題, widget: string }
               - { name: subheading, label: 副標題, widget: string }

@@ -187,6 +187,12 @@
             </div>
           </div>
         </div>
+        {% if s.about.card != blank %}<figure class="profile-card reveal">
+          <button type="button" class="profile-card__btn zoomable" data-full="{{ s.about.card | relative_url }}" data-caption="{{ s.about.card_alt | escape }}" aria-label="放大圖片：{{ s.about.card_alt | escape }}">
+            <img src="{{ s.about.card | relative_url }}" alt="{{ s.about.card_alt | escape }}" width="1200" height="675" loading="lazy">
+          </button>
+          {% if s.about.card_caption != blank %}<figcaption>{{ s.about.card_caption | escape }}</figcaption>{% endif %}
+        </figure>{% endif %}
       </div>
     </section>
 

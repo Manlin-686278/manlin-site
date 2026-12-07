@@ -325,8 +325,8 @@ p { margin: 0 0 1.2em; }
   box-shadow: 0 16px 40px rgba(47, 46, 41, .12);
 }
 .paper-frame img {
-  position: absolute; left: 50%; top: 50%; width: 56%; transform: translate(-50%, -47%);
-  aspect-ratio: 3 / 4; object-fit: cover; border-radius: 50% / 42%;
+  position: absolute; left: 50%; top: 50%; width: 80%; height: 82%; transform: translate(-50%, -50%);
+  object-fit: cover; object-position: 50% 30%; border-radius: 50%;
   border: 2px solid var(--gold-soft); box-shadow: 0 0 0 6px rgba(255, 255, 255, .55);
 }
 .profile-card { margin: 56px auto 0; max-width: 920px; text-align: center; }

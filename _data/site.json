@@ -39,19 +39,19 @@
         "text": "聆聽柔和的音色與頌缽悠長的餘韻，練習放下緊繃，好好休息。"
       },
       {
-        "image": "/images/companions/lotus.svg",
+        "image": "/images/uploads/3715_0.webp",
         "title": "情緒覺察",
         "en": "Awareness",
         "text": "透過音樂與靜心，陪伴你覺察情緒，給它一個溫柔安放的空間。"
       },
       {
-        "image": "/images/companions/flute.svg",
+        "image": "/images/uploads/4098_0.webp",
         "title": "身心節奏",
         "en": "Rhythm",
         "text": "跟著呼吸與規律的節奏慢下來，回到舒適自在的生活步調。"
       },
       {
-        "image": "/images/companions/moon.svg",
+        "image": "/images/uploads/3721_0.webp",
         "title": "睡前放鬆",
         "en": "Rest",
         "text": "建立安靜的睡前儀式，以音樂與芳香為一天溫柔收尾。"
@@ -241,7 +241,7 @@
   },
   "sections": {
     "method": true,
-    "studio": true,
+    "studio": false,
     "course": true,
     "testimonials": true,
     "gallery": true,

@@ -371,7 +371,10 @@
           <h2>{{ s.explore.heading | escape }}</h2>
         </header>
         <ul class="cards cards--4">
-          {% for e in s.explore.items %}<li class="card reveal" style="--i:{{ forloop.index0 }}">
+          {% for e in s.explore.items %}{% assign ex_img = e.image %}{% if ex_img == nil or ex_img == empty %}{% if forloop.index <= 4 %}{% capture ex_img %}/images/explore/explore-{{ forloop.index }}.svg{% endcapture %}{% endif %}{% endif %}<li class="card card--explore reveal tilt" style="--i:{{ forloop.index0 }}">
+            {% if ex_img and ex_img != empty %}<div class="card__arch" aria-hidden="true">
+              <img src="{{ ex_img | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" alt="" width="300" height="350" loading="lazy">
+            </div>{% endif %}
             <h3>{{ e.title | escape }}</h3>
             <p>{{ e.text | escape }}</p>
           </li>

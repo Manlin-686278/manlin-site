@@ -297,6 +297,22 @@ body.space-airy { --sec-y: 88px; }
 @keyframes breathe { 0%, 100% { opacity: .5; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.12); } }
 .card--art .card__no { font-size: 1.5rem; margin-bottom: .4em; }
 
+/* 探索更多：金色拱窗插圖 */
+.card--explore { text-align: center; padding-top: 26px; background: linear-gradient(180deg, #fffdf8, var(--card) 60%); }
+.card__arch { position: relative; width: min(150px, 72%); margin: 0 auto 18px; }
+.card__arch::before { /* 拱窗後方的柔光 */
+  content: ""; position: absolute; inset: 8% -12% -4%; border-radius: 50% 50% 20% 20%;
+  background: radial-gradient(ellipse at 50% 45%, rgba(240, 214, 150, .5), transparent 70%); filter: blur(10px);
+  animation: breathe 6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -1.5s);
+}
+.card__arch img {
+  position: relative; width: 100%; height: auto;
+  filter: drop-shadow(0 14px 14px rgba(47, 46, 41, .22)) drop-shadow(0 2px 3px rgba(47, 46, 41, .12));
+  transition: translate .7s var(--ease), scale .7s var(--ease);
+}
+.card--explore:hover .card__arch img { translate: 0 -6px; scale: 1.04; }
+@media (prefers-reduced-motion: reduce) { .card__arch::before { animation: none; } }
+
 /* ---------- 八吉祥 ---------- */
 .emblem { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; margin: 0 auto 16px; border: 1px solid var(--gold-soft); animation: spin 60s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }

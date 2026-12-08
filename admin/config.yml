@@ -318,6 +318,7 @@ collections:
                 widget: list
                 summary: "{{fields.title}}"
                 fields:
+                  - { name: image, label: 插圖（留空則用預設的金色拱窗插圖；自己上傳建議直式約 6:7、背景透明或淺色）, widget: image, required: false }
                   - { name: title, label: 標題, widget: string }
                   - { name: text, label: 說明, widget: text }
               - { name: faq_heading, label: 常見問題標題, widget: string }

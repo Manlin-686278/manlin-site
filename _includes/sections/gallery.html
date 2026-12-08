@@ -1,0 +1,19 @@
+    {% if s.sections.gallery and gal.items and gal.items != empty %}<!-- 活動剪影 -->
+    <section class="section section--sage" id="gallery">
+      <div class="wrap">
+        <header class="heading reveal">
+          <p class="eyebrow" lang="en">{{ gal.eyebrow | escape }}</p>
+          <h2>{{ gal.heading | escape }}</h2>
+        </header>
+        {% if gal.intro and gal.intro != empty %}<p class="center-text reveal">{{ gal.intro | escape }}</p>{% endif %}
+        <ul class="gallery">
+          {% for g in gal.items %}<li class="reveal" style="--i:{{ forloop.index0 }}">
+            <button type="button" class="gallery__item" data-full="{{ g.image | relative_url }}" data-caption="{{ g.caption | escape }}" aria-label="放大照片：{{ g.alt | escape }}">
+              <img src="{{ g.image | relative_url }}" alt="{{ g.alt | escape }}" loading="lazy">
+            </button>
+            {% if g.caption and g.caption != empty %}<p>{{ g.caption | escape }}</p>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>{% endif %}

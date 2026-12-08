@@ -1,0 +1,27 @@
+    {% if s.sections.explore or s.sections.faq %}<!-- 8. 探索更多＋常見問題 -->
+    <section class="section section--sage" id="explore">
+      <div class="wrap">
+        {% if s.sections.explore %}<header class="heading reveal">
+          <p class="eyebrow" lang="en">{{ s.explore.eyebrow | escape }}</p>
+          <h2>{{ s.explore.heading | escape }}</h2>
+        </header>
+        <ul class="cards cards--4">
+          {% for e in s.explore.items %}{% assign ex_img = e.image %}{% if ex_img == nil or ex_img == empty %}{% if forloop.index <= 4 %}{% capture ex_img %}/images/explore/explore-{{ forloop.index }}.svg{% endcapture %}{% endif %}{% endif %}<li class="card card--explore reveal tilt" style="--i:{{ forloop.index0 }}">
+            {% if ex_img and ex_img != empty %}<div class="card__arch" aria-hidden="true">
+              <img src="{{ ex_img | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" alt="" width="300" height="350" loading="lazy">
+            </div>{% endif %}
+            <h3>{{ e.title | escape }}</h3>
+            <p>{{ e.text | escape }}</p>
+          </li>
+          {% endfor %}
+        </ul>{% endif %}
+        {% if s.sections.faq %}<div class="faq reveal">
+          <h2 class="faq__title">{{ s.explore.faq_heading | escape }}</h2>
+          {% for f in s.explore.faq %}<details>
+            <summary>{{ f.q | escape }}</summary>
+            <div class="faq__a"><p>{{ f.a | escape }}</p></div>
+          </details>
+          {% endfor %}
+        </div>{% endif %}
+      </div>
+    </section>{% endif %}

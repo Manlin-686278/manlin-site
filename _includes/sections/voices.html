@@ -1,0 +1,17 @@
+    {% if s.sections.testimonials and tst.items and tst.items != empty %}<!-- 學員分享 -->
+    <section class="section section--cream" id="voices">
+      <div class="wrap">
+        <header class="heading reveal">
+          <p class="eyebrow" lang="en">{{ tst.eyebrow | escape }}</p>
+          <h2>{{ tst.heading | escape }}</h2>
+        </header>
+        <ul class="voices">
+          {% for t in tst.items %}<li class="voice reveal" style="--i:{{ forloop.index0 }}">
+            <blockquote>{{ t.quote | escape | newline_to_br }}</blockquote>
+            <p class="voice__by">— {{ t.name | escape }}{% if t.course and t.course != empty %}<small>{{ t.course | escape }}</small>{% endif %}</p>
+          </li>
+          {% endfor %}
+        </ul>
+        <p class="small-note center reveal">{{ tst.note | escape }}</p>
+      </div>
+    </section>{% endif %}

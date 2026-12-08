@@ -8,7 +8,7 @@
     "title_line2": "心靈成長",
     "tagline": "以樂為藥，讓祝福有聲",
     "lead": "在聲音的餘韻中，放慢生活的步伐。\n讓音樂、頌缽與芳香，陪伴你找回內在的從容。",
-    "course_button": "探索一日課程 NT$888",
+    "course_button": "探索一日課程",
     "highlights": [
       "長笛演奏 + 樂團指揮雙碩士",
       "國際尼泊爾頌缽師證照",
@@ -261,13 +261,13 @@
   },
   "meta": {
     "title": "漫琳 Maureen｜聲音美學・心靈成長｜以樂為藥，讓祝福有聲",
-    "description": "漫琳 Maureen，八吉祥音樂工作室創辦人。以古典音樂、尼泊爾頌缽、芳香與呼吸靜心，陪伴你放慢步伐、放鬆休息，找回內在的從容。一日聲音美學課程 NT$888。",
+    "description": "漫琳 Maureen，八吉祥音樂工作室創辦人。以古典音樂、尼泊爾頌缽、芳香與呼吸靜心，陪伴你放慢步伐、放鬆休息，找回內在的從容。一日聲音美學課程開放報名。",
     "og_image": "/images/og-share.jpg"
   },
   "buttons": {
     "line": "加入 LINE 諮詢",
     "studio": "前往八吉祥音樂工作室",
     "studio_short": "八吉祥工作室",
-    "register_float": "NT$888｜報名"
+    "register_float": "預約報名"
   }
 }

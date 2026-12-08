@@ -1,0 +1,21 @@
+    <section class="section section--cream ornament" id="entries">
+      <div class="wrap">
+        <header class="heading reveal">
+          <p class="eyebrow" lang="en">{{ h.eyebrow | escape }}</p>
+          <h2>{{ h.heading | escape }}</h2>
+        </header>
+        {% if h.intro and h.intro != empty %}<p class="center-text reveal">{{ h.intro | escape }}</p>{% endif %}
+        <ul class="entries">
+          {% for e in h.entries %}<li class="reveal" style="--i:{{ forloop.index0 }}">
+            <a class="entry tilt" href="{{ e.link | relative_url }}">
+              {% if e.icon and e.icon != empty %}<span class="entry__icon" aria-hidden="true"><img src="{{ e.icon | relative_url }}?v={{ ver }}" alt="" width="64" height="64" loading="lazy"></span>{% endif %}
+              {% if e.en and e.en != empty %}<span class="entry__en" lang="en">{{ e.en | escape }}</span>{% endif %}
+              <h3>{{ e.title | escape }}</h3>
+              <p>{{ e.text | escape }}</p>
+              <span class="entry__more">{{ h.button | escape }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3 1.4-1.4Z"/></svg></span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>

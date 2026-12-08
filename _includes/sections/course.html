@@ -1,0 +1,64 @@
+    {% if s.sections.course %}<!-- 6. 一日課程 -->
+    <section class="section section--forest" id="course">
+      <div class="wrap course">
+        <div class="course__main reveal">
+          <p class="eyebrow eyebrow--light" lang="en">{{ c.eyebrow | escape }}</p>
+          <h2 class="course__title">{{ c.heading | escape }}</h2>
+          <p>{{ c.text | escape }}</p>
+          <p class="price">{{ c.price | escape }}</p>
+          <p class="price-note">{{ c.price_note | escape }}</p>
+          <ol class="syllabus">
+            {% for item in c.syllabus %}<li><span>0{{ forloop.index }}</span>{{ item | escape }}</li>{% endfor %}
+          </ol>
+          {% if c.includes and c.includes != empty %}<h3 class="course__sub">{{ c.includes_heading | escape }}</h3>
+          <ul class="includes">{% for item in c.includes %}<li>{{ item | escape }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+        <div class="course__side reveal" style="--i:1">
+          {% if c.sessions and c.sessions != empty %}<h3 class="course__sub">{{ c.sessions_heading | escape }}</h3>
+          <ul class="sessions">
+            {% for x in c.sessions %}<li class="session" data-status="{{ x.status | escape }}">
+              <div class="session__date">{{ x.date | escape }}{% if x.time and x.time != empty %}<small>{{ x.time | escape }}</small>{% endif %}</div>
+              <div class="session__info">
+                {% if x.place and x.place != empty %}<span>{{ x.place | escape }}</span>{% endif %}
+                {% if x.note and x.note != empty %}<small>{{ x.note | escape }}</small>{% endif %}
+              </div>
+              {% if x.status and x.status != empty %}<span class="session__status">{{ x.status | escape }}</span>{% endif %}
+            </li>
+            {% endfor %}
+          </ul>{% else %}<div class="sessions-empty">
+            <h3 class="course__sub">{{ c.sessions_heading | escape }}</h3>
+            <p>{{ c.sessions_empty | escape }}</p>
+          </div>{% endif %}
+          <div class="btn-row">
+            {% if c.form_url and c.form_url != empty %}<a class="btn btn--gold" href="{{ c.form_url }}" target="_blank" rel="noopener">{{ c.form_button | escape }}</a>{% else %}<a class="btn btn--gold" href="#register">{{ c.button | escape }}</a>{% endif %}
+            {% if c.pay_url and c.pay_url != empty %}<a class="btn btn--ghost" href="{{ c.pay_url }}" target="_blank" rel="noopener">{{ c.pay_button | escape }}</a>{% endif %}
+          </div>
+          {% if c.pay_url and c.pay_url != empty %}<p class="course__note">{{ c.pay_note | escape }}</p>{% endif %}
+          <p class="course__note">{{ c.note | escape }}</p>
+        </div>
+      </div>
+      {% if c.more and c.more != empty %}<div class="wrap more-courses">
+        <header class="heading reveal">
+          <p class="eyebrow eyebrow--light" lang="en">{{ c.more_eyebrow | escape }}</p>
+          <h2 class="course__title">{{ c.more_heading | escape }}</h2>
+        </header>
+        {% if c.more_intro and c.more_intro != empty %}<p class="center-text reveal">{{ c.more_intro | escape }}</p>{% endif %}
+        <ul class="levels">
+          {% for x in c.more %}{% assign fu = x.form_url %}{% if fu == nil or fu == empty %}{% assign fu = c.form_url %}{% endif %}<li class="level reveal tilt" style="--i:{{ forloop.index0 }}">
+            <div class="level__top">
+              {% if x.level and x.level != empty %}<span class="level__tag">{{ x.level | escape }}</span>{% endif %}
+              {% if x.status and x.status != empty %}<span class="level__status" data-status="{{ x.status | escape }}">{{ x.status | escape }}</span>{% endif %}
+            </div>
+            <h3>{{ x.name | escape }}</h3>
+            {% if x.price and x.price != empty %}<p class="level__price">{{ x.price | escape }}</p>{% endif %}
+            {% if x.duration and x.duration != empty %}<p class="level__meta">{{ x.duration | escape }}</p>{% endif %}
+            {% if x.text and x.text != empty %}<p class="level__text">{{ x.text | escape | newline_to_br }}</p>{% endif %}
+            <div class="level__btns">
+              {% if fu and fu != empty %}<a class="btn btn--gold btn--small" href="{{ fu }}" target="_blank" rel="noopener">{{ c.form_button | escape }}</a>{% else %}<a class="btn btn--gold btn--small" href="#register">我要報名</a>{% endif %}
+              {% if x.pay_url and x.pay_url != empty %}<a class="btn btn--ghost btn--small" href="{{ x.pay_url }}" target="_blank" rel="noopener">線上付款</a>{% endif %}
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>{% endif %}
+    </section>{% endif %}

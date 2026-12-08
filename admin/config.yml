@@ -113,7 +113,7 @@ collections:
           - { name: enabled, label: 顯示公告, widget: boolean, default: false }
           - { name: label, label: 標籤（例 最新消息、開課通知）, widget: string }
           - { name: text, label: 公告內容（一句話）, widget: string }
-          - { name: link, label: 點擊後前往（#course＝課程、#register＝報名，或貼完整網址）, widget: string, required: false }
+          - { name: link, label: 點擊後前往（/course/＝一日課程頁、/course/#register＝報名區，或貼完整網址）, widget: string, required: false }
           - { name: link_text, label: 連結文字（例 查看場次）, widget: string, required: false }
 
       - name: testimonials
@@ -159,6 +159,74 @@ collections:
     label: 網站文字與設定
     icon: article
     files:
+      - name: home
+        label: 首頁入口・購物車・免費諮詢
+        file: _data/home.json
+        format: json
+        editor: { preview: false }
+        fields:
+          - { name: eyebrow, label: 入口區英文小字, widget: string }
+          - { name: heading, label: 入口區標題, widget: string }
+          - { name: intro, label: 入口區說明, widget: string, required: false }
+          - { name: button, label: 每張卡片的按鈕文字（例 了解更多）, widget: string }
+          - name: entries
+            label: 首頁入口卡片（同時也是上方選單；可拖曳調整順序）
+            widget: list
+            summary: "{{fields.title}} → {{fields.link}}"
+            fields:
+              - { name: title, label: 標題, widget: string }
+              - { name: en, label: 英文小字, widget: string, required: false }
+              - { name: text, label: 一句話簡介（也會顯示在該頁最上方）, widget: string }
+              - name: link
+                label: 點進去的頁面
+                widget: select
+                options:
+                  - { label: 品牌理念, value: /philosophy/ }
+                  - { label: 聲音美學, value: /method/ }
+                  - { label: 關於漫琳, value: /about/ }
+                  - { label: 八吉祥, value: /studio/ }
+                  - { label: 一日課程, value: /course/ }
+                  - { label: 探索更多, value: /explore/ }
+              - { name: icon, label: 圖示（可換成老師自己的圖，建議正方形 PNG/SVG）, widget: image }
+          - { name: more_heading, label: 各小頁面下方「繼續探索」標題, widget: string }
+          - { name: consult_heading, label: 免費諮詢區標題, widget: string }
+          - { name: consult_text, label: 免費諮詢區說明, widget: string }
+          - { name: consult_button, label: 免費諮詢按鈕文字, widget: string }
+          - { name: consult_url, label: 免費諮詢按鈕連結（留空＝使用 LINE 連結）, widget: string, required: false }
+          - { name: shop_label, label: 購物車按鈕文字, widget: string }
+          - { name: shop_url, label: 購物車連結（LINE 官方帳號網址）, widget: string }
+
+      - name: pillars
+        label: 品牌理念「四大面向」圖
+        file: _data/pillars.json
+        format: json
+        editor: { preview: false }
+        fields:
+          - { name: enabled, label: 顯示這一區, widget: boolean, default: true }
+          - { name: heading, label: 標題, widget: string }
+          - { name: text, label: 說明（避免「治療、改善、療癒」等療效說法）, widget: text }
+          - { name: center_title, label: 中間圓圈大字, widget: string }
+          - { name: center_sub, label: 中間圓圈小字, widget: string }
+          - name: items
+            label: 四個面向（請保持 4 個）
+            widget: list
+            max: 4
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: 標題, widget: string }
+              - { name: text, label: 小字說明, widget: string }
+              - name: icon
+                label: 圖示
+                widget: select
+                options:
+                  - { label: 音符, value: note }
+                  - { label: 葉子, value: leaf }
+                  - { label: 蓮花, value: lotus }
+                  - { label: 太陽, value: sun }
+                  - { label: 頌缽, value: bowl }
+                  - { label: 愛心, value: heart }
+          - { name: note, label: 下方提醒（建議保留）, widget: string }
+
       - name: site
         label: 漫琳網站（各區塊文字）
         file: _data/site.json

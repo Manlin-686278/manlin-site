@@ -2,6 +2,6 @@
   "enabled": false,
   "label": "最新消息",
   "text": "一日聲音美學課程開放報名中",
-  "link": "#course",
+  "link": "/course/",
   "link_text": "查看場次"
 }

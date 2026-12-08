@@ -1,0 +1,26 @@
+    <section class="section section--dawn" id="pillars">
+      <div class="wrap">
+        <header class="heading reveal">
+          <svg class="heading__lotus" viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M32 36C26 30 25 20 32 8c7 12 6 22 0 28Z"/><path d="M30 36c-8-1-14-7-16-15 8 0 14 5 16 15Z"/><path d="M34 36c8-1 14-7 16-15-8 0-14 5-16 15Z"/><path d="M28 37c-10 1-18-3-22-9 8-2 16 1 22 9Z"/><path d="M36 37c10 1 18-3 22-9-8-2-16 1-22 9Z"/></g></svg>
+          <h2>{{ pil.heading | escape }}</h2>
+        </header>
+        {% if pil.text and pil.text != empty %}<p class="pillars__text reveal">{{ pil.text | escape | newline_to_br }}</p>{% endif %}
+        <div class="pillars reveal">
+          <span class="pillars__ring" aria-hidden="true"></span>
+          {% for p in pil.items %}<div class="pillars__item pillars__item--{{ forloop.index }}">
+            <div class="pillars__body">
+              <span class="pillars__icon" aria-hidden="true">{% include pillar-icon.html name=p.icon %}</span>
+              <h3>{{ p.title | escape }}</h3>
+              <p>{{ p.text | escape }}</p>
+            </div>
+          </div>
+          {% endfor %}
+          <div class="pillars__center">
+            <span class="pillars__icon" aria-hidden="true">{% include pillar-icon.html name="lotus" %}</span>
+            <strong>{{ pil.center_title | escape }}</strong>
+            <span>{{ pil.center_sub | escape }}</span>
+          </div>
+        </div>
+        {% if pil.note and pil.note != empty %}<p class="small-note center reveal">{{ pil.note | escape }}</p>{% endif %}
+      </div>
+    </section>

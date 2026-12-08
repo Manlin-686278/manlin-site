@@ -1,0 +1,10 @@
+{% for e in h.entries %}{% if e.link == page.url %}{% assign cur = e %}{% endif %}{% endfor %}    <section class="page-head" aria-label="{{ page.title | escape }}">
+      <div class="motes motes--gold" data-motes="5" aria-hidden="true"></div>
+      <div class="wrap page-head__inner">
+        <nav class="crumbs" aria-label="目前位置"><a href="{{ '/' | relative_url }}">首頁</a><span aria-hidden="true">›</span><span aria-current="page">{{ page.title | escape }}</span></nav>
+        {% if cur.icon and cur.icon != empty %}<span class="page-head__icon" aria-hidden="true"><img src="{{ cur.icon | relative_url }}?v={{ ver }}" alt="" width="64" height="64"></span>{% endif %}
+        {% if cur.en and cur.en != empty %}<p class="eyebrow" lang="en">{{ cur.en | escape }}</p>{% endif %}
+        <h1>{{ page.title | escape }}</h1>
+        {% if cur.text and cur.text != empty %}<p class="page-head__lead">{{ cur.text | escape }}</p>{% endif %}
+      </div>
+    </section>

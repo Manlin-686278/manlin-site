@@ -1,0 +1,18 @@
+    <section class="section section--sage more" aria-label="繼續探索">
+      <div class="wrap">
+        <header class="heading reveal">
+          <p class="eyebrow" lang="en">Continue</p>
+          <h2>{{ h.more_heading | default: "繼續探索" | escape }}</h2>
+        </header>
+        <ul class="more__list">
+          {% for e in h.entries %}{% if e.link != page.url %}<li class="reveal" style="--i:{{ forloop.index0 }}">
+            <a class="more__item" href="{{ e.link | relative_url }}">
+              {% if e.icon and e.icon != empty %}<img src="{{ e.icon | relative_url }}?v={{ ver }}" alt="" width="40" height="40" loading="lazy">{% endif %}
+              <span>{{ e.title | escape }}</span>
+            </a>
+          </li>{% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+{% include consult.html %}

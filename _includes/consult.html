@@ -1,0 +1,10 @@
+    <section class="consult" aria-label="諮詢">
+      <div class="wrap wrap--narrow consult__inner reveal">
+        {% if h.consult_heading and h.consult_heading != empty %}<p class="consult__heading">{{ h.consult_heading | escape }}</p>{% endif %}
+        {% if h.consult_text and h.consult_text != empty %}<p class="consult__text">{{ h.consult_text | escape }}</p>{% endif %}
+        <a class="btn btn--pill" href="{{ consult_href }}"{% if s.links.line_url and s.links.line_url != empty %} target="_blank" rel="noopener"{% endif %}>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3a2 2 0 0 1-2-2V5Zm16 3h.5A2.5 2.5 0 0 1 22 10.5v5a2.5 2.5 0 0 1-2 2.45V21l-4-3h-4.5a2.5 2.5 0 0 1-2.45-2H15a4 4 0 0 0 4-4V8Z"/></svg>
+          {{ h.consult_button | escape }}
+        </a>
+      </div>
+    </section>

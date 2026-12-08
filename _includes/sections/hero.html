@@ -1,0 +1,31 @@
+    <section class="hero" aria-label="首頁">
+      <div class="motes motes--gold" data-motes="7" aria-hidden="true"></div>
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          {% if ann.enabled %}<a class="notice hero-in" style="--d:0" href="{{ ann.link | relative_url }}">
+            <span class="notice__label">{{ ann.label | escape }}</span>
+            <span>{{ ann.text | escape }}</span>
+            {% if ann.link_text and ann.link_text != empty %}<span class="notice__more">{{ ann.link_text | escape }} →</span>{% endif %}
+          </a>{% endif %}
+          <p class="eyebrow hero-in" style="--d:1" lang="en">{{ s.hero.eyebrow | escape }}</p>
+          <h1 class="hero-in" style="--d:2">{{ s.hero.title_line1 | escape }}<br><span class="shimmer">{{ s.hero.title_line2 | escape }}</span></h1>
+          <p class="hero__tagline hero-in" style="--d:3">{{ s.hero.tagline | escape }}</p>
+          <p class="hero__lead hero-in" style="--d:4">{{ s.hero.lead | escape | newline_to_br }}</p>
+          <div class="btn-row hero-in" style="--d:5">
+            {% if s.sections.course %}<a class="btn btn--green" href="{{ '/course/' | relative_url }}">{{ s.hero.course_button | escape }}</a>{% endif %}
+            <a class="btn btn--line" href="{{ line_href }}"{% if s.links.line_url and s.links.line_url != empty %} target="_blank" rel="noopener"{% endif %}>
+              {% include line-icon.html %}
+              {{ s.buttons.line | escape }}
+            </a>
+          </div>
+        </div>
+        {% assign hero_pf = s.hero.frame_style | default: "arch" %}<figure class="hero__photo pf pf--{{ hero_pf | escape }} hero-in" style="--d:2">
+          <span class="ripple" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src="{{ s.hero.photo | relative_url }}" alt="{{ s.hero.photo_alt | escape }}" width="388" height="470" fetchpriority="high">
+        </figure>
+      </div>
+      {% if s.hero.highlights and s.hero.highlights != empty %}<ul class="wrap highlights hero-in" style="--d:6">
+        {% for x in s.hero.highlights %}<li>{{ x | escape }}</li>{% endfor %}
+      </ul>{% endif %}
+      <div class="soundwave" aria-hidden="true"><i></i><i></i></div>
+    </section>

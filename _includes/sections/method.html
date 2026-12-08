@@ -1,0 +1,22 @@
+    {% if s.sections.method %}<!-- 3. 聲音美學的四種陪伴 -->
+    <section class="section section--sage" id="method">
+      <div class="wrap">
+        <header class="heading reveal">
+          <p class="eyebrow" lang="en">{{ s.method.eyebrow | escape }}</p>
+          <h2>{{ s.method.heading | escape }}</h2>
+        </header>
+        <p class="center-text reveal">{{ s.method.intro | escape }}</p>
+        <ol class="cards cards--4">
+          {% for v in s.method.values %}<li class="card card--art reveal tilt" style="--i:{{ forloop.index0 }}">
+            {% if v.image and v.image != empty %}<div class="card__art" aria-hidden="true">
+              <span class="card__halo"></span>
+              <img src="{{ v.image | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" alt="" width="200" height="200" loading="lazy">
+            </div>{% endif %}
+            <span class="card__no" aria-hidden="true">0{{ forloop.index }}{% if v.en and v.en != empty %}<em lang="en">{{ v.en | escape }}</em>{% endif %}</span>
+            <h3>{{ v.title | escape }}</h3>
+            <p>{{ v.text | escape }}</p>
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </section>{% endif %}

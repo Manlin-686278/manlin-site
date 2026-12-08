@@ -1,0 +1,26 @@
+    {% if s.sections.register %}<!-- 7. 報名 -->
+    <section class="section section--cream ornament" id="register">
+      <div class="wrap wrap--narrow">
+        <div class="register reveal">
+          <p class="eyebrow" lang="en">{{ s.register.eyebrow | escape }}</p>
+          <h2>{{ s.register.heading | escape }}</h2>
+          <img class="register__qr" src="{{ s.register.qr | relative_url }}" alt="{{ s.register.qr_alt | escape }}" width="540" height="540" loading="lazy">
+          <p>{{ s.register.text | escape }}</p>
+          <div class="btn-row center">
+            {% if s.links.line_url and s.links.line_url != empty %}<a class="btn btn--line" href="{{ s.links.line_url }}" target="_blank" rel="noopener">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-6C21.3 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8Z"/></svg>
+              {{ s.buttons.line | escape }}
+            </a>{% endif %}
+            {% if c.form_url and c.form_url != empty %}<a class="btn btn--gold" href="{{ c.form_url }}" target="_blank" rel="noopener">{{ c.form_button | escape }}</a>{% endif %}
+            <button class="btn btn--green" type="button" data-copy="{{ s.register.message | escape }}" data-copied="{{ s.register.copied | escape }}">{{ s.register.copy_button | escape }}</button>
+          </div>
+          <p class="register__msg">{{ s.register.message | escape }}</p>
+          {% capture contact_any %}{{ s.links.phone }}{{ s.links.email }}{{ s.links.address }}{% endcapture %}{% assign contact_any = contact_any | strip %}{% if contact_any != "" %}<ul class="contact-list">
+            {% if s.links.phone and s.links.phone != empty %}<li><span>電話</span><a href="tel:{{ s.links.phone | escape }}">{{ s.links.phone | escape }}</a></li>{% endif %}
+            {% if s.links.email and s.links.email != empty %}<li><span>信箱</span><a href="mailto:{{ s.links.email | escape }}">{{ s.links.email | escape }}</a></li>{% endif %}
+            {% if s.links.address and s.links.address != empty %}<li><span>地點</span>{{ s.links.address | escape }}</li>{% endif %}
+          </ul>{% endif %}
+          {% if c.pay_url and c.pay_url != empty %}<p class="small-note">{{ c.pay_note | escape }}</p>{% else %}<p class="small-note">{{ s.register.note | escape }}</p>{% endif %}
+        </div>
+      </div>
+    </section>{% endif %}

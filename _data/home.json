@@ -1,0 +1,57 @@
+{
+  "eyebrow": "Welcome",
+  "heading": "從這裡開始認識漫琳",
+  "intro": "選一個你有興趣的主題，點進去慢慢看。",
+  "button": "了解更多",
+  "entries": [
+    {
+      "title": "品牌理念",
+      "en": "Our Philosophy",
+      "text": "以樂為藥，讓祝福有聲。認識漫琳的聲音美學與四大面向。",
+      "link": "/philosophy/",
+      "icon": "/images/icons/philosophy.svg"
+    },
+    {
+      "title": "聲音美學",
+      "en": "Sound & Wellbeing",
+      "text": "古典音樂、頌缽與芳香，四種溫柔的陪伴。",
+      "link": "/method/",
+      "icon": "/images/icons/method.svg"
+    },
+    {
+      "title": "關於漫琳",
+      "en": "Meet Maureen",
+      "text": "長笛演奏與樂團指揮雙碩士，二十餘年音樂教育經驗。",
+      "link": "/about/",
+      "icon": "/images/icons/about.svg"
+    },
+    {
+      "title": "八吉祥",
+      "en": "Eight Auspicious",
+      "text": "八種生命祝福，八段聲音頻率的主題體驗。",
+      "link": "/studio/",
+      "icon": "/images/icons/studio.svg"
+    },
+    {
+      "title": "一日課程",
+      "en": "One Day Workshop",
+      "text": "給自己一天，重新聽見內在的聲音，零基礎也歡迎。",
+      "link": "/course/",
+      "icon": "/images/icons/course.svg"
+    },
+    {
+      "title": "探索更多",
+      "en": "Explore More",
+      "text": "主題體驗、八週課程、私人體驗與企業培訓。",
+      "link": "/explore/",
+      "icon": "/images/icons/explore.svg"
+    }
+  ],
+  "more_heading": "繼續探索",
+  "consult_heading": "想多了解頌缽與聲音美學？",
+  "consult_text": "歡迎加入 LINE 與漫琳聊聊，也能收到最新的頌缽活動消息。",
+  "consult_button": "免費諮詢・更多頌缽活動",
+  "consult_url": "",
+  "shop_label": "購物車",
+  "shop_url": "https://lin.ee/umhJeul"
+}

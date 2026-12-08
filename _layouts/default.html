@@ -1,0 +1,124 @@
+{% include vars.html %}{% if page.title %}{% capture doc_title %}{{ page.title }}｜漫琳 Maureen{% endcapture %}{% else %}{% assign doc_title = s.meta.title %}{% endif %}{% assign doc_desc = page.description | default: s.meta.description %}<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ doc_title | escape }}</title>
+  <meta name="description" content="{{ doc_desc | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta name="theme-color" content="#F7F3EA">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="漫琳 Maureen">
+  <meta property="og:title" content="{{ doc_title | escape }}">
+  <meta property="og:description" content="{{ doc_desc | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ s.meta.og_image | absolute_url }}?v={{ ver }}">
+  <meta property="og:image:alt" content="{{ s.meta.title | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="icon" href="{{ '/images/favicon-32.png' | relative_url }}" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="{{ '/images/apple-touch-icon.png' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Noto+Serif+TC:wght@400;600&display=swap">
+  <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}?v={{ ver }}">
+  <script>document.documentElement.classList.add('js')</script>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"漫琳 Maureen","jobTitle":"八吉祥音樂工作室創辦人","url":"{{ '/' | absolute_url }}","image":"{{ s.hero.photo | absolute_url }}","worksFor":{"@type":"Organization","name":"八吉祥音樂工作室","url":"{{ s.links.studio_url }}"}}
+  </script>
+</head>
+<body id="top" class="space-{{ s.layout.spacing | default: 'normal' | escape }} page-{{ page.key | default: 'home' | escape }}">
+  <a class="skip" href="#main">跳至主要內容</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="漫琳 Maureen 首頁">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <radialGradient id="markDisc" cx="40%" cy="32%" r="75%"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#ead9b3"/></radialGradient>
+            <linearGradient id="markGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dc9f"/><stop offset=".5" stop-color="#b08d57"/><stop offset="1" stop-color="#7d5f30"/></linearGradient>
+          </defs>
+          <circle class="mark__ring" cx="24" cy="24" r="22.5" fill="none" stroke="#B08D57" stroke-width=".8" stroke-dasharray="2 3"/>
+          <circle cx="24" cy="24" r="18.5" fill="url(#markDisc)" stroke="url(#markGold)" stroke-width="1.6"/>
+          <g class="mark__waves" fill="none" stroke="#B08D57" stroke-linecap="round">
+            <path class="w1" d="M19.5 20.5q4.5-3.4 9 0" stroke-width="1.4"/>
+            <path class="w2" d="M17 17.6q7-5.2 14 0" stroke-width="1.2"/>
+            <path class="w3" d="M14.6 14.8q9.4-6.8 18.8 0" stroke-width="1"/>
+          </g>
+          <g class="mark__lotus" fill="url(#markGold)">
+            <path d="M24 34.5c-2.6-2.2-3-5.6 0-9.2 3 3.6 2.6 7 0 9.2Z"/>
+            <path d="M23.2 34.6c-3.6-.2-6.4-2.4-7-5.8 3.6-.4 6.2 1.6 7 5.8Z" opacity=".85"/>
+            <path d="M24.8 34.6c3.6-.2 6.4-2.4 7-5.8-3.6-.4-6.2 1.6-7 5.8Z" opacity=".85"/>
+            <path d="M17 35.2h14" stroke="#B08D57" stroke-width=".9" stroke-linecap="round"/>
+          </g>
+          <circle class="mark__spark" cx="33.5" cy="13.5" r="1.1" fill="#e2bd73"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">漫琳 <span lang="en">Maureen</span></span>
+          <span class="brand__sub" lang="en">Sound &amp; Soul · 八吉祥</span>
+        </span>
+      </a>
+      <nav class="nav" id="nav" aria-label="主要導覽">
+        {% for e in h.entries %}<a href="{{ e.link | relative_url }}"{% if page.url == e.link %} class="is-active" aria-current="page"{% endif %}>{{ e.title | escape }}</a>
+        {% endfor %}
+      </nav>
+      <div class="topbar__actions">
+        {% if h.shop_url and h.shop_url != empty %}<a class="cart" href="{{ h.shop_url }}" target="_blank" rel="noopener" aria-label="{{ h.shop_label | escape }}（開啟 LINE）">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7V6a5 5 0 0 1 10 0v1h3l-1.2 13.1A2 2 0 0 1 16.8 22H7.2a2 2 0 0 1-2-1.9L4 7h3Zm2 0h6V6a3 3 0 0 0-6 0v1Zm-2.8 2 1 11h9.6l1-11H17v2h-2V9H9v2H7V9h-.8Z"/></svg>
+          <span>{{ h.shop_label | escape }}</span>
+        </a>{% endif %}
+        <a class="btn btn--outline btn--small studio-btn" href="{{ s.links.studio_url }}" target="_blank" rel="noopener">
+          <span class="only-wide">{{ s.buttons.studio | escape }}</span><span class="only-narrow">{{ s.buttons.studio_short | escape }}</span>
+        </a>
+      </div>
+      <button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="開啟選單">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+{{ content }}
+  </main>
+
+  <dialog class="lightbox" aria-label="放大圖片">
+    <form method="dialog"><button class="lightbox__close" aria-label="關閉">×</button></form>
+    <img alt="">
+    <p class="lightbox__caption"></p>
+  </dialog>
+
+  <footer class="footer">
+    <div class="wrap wrap--narrow">
+      <p class="footer__name">{{ s.footer.name | escape }}</p>
+      <p class="footer__motto">{{ s.footer.motto | escape | newline_to_br }}</p>
+      <p class="footer__en" lang="en">{{ s.footer.motto_en | escape }}</p>
+      <nav class="footer__nav" aria-label="網站導覽">
+        <a href="{{ '/' | relative_url }}">首頁</a>
+        {% for e in h.entries %}<a href="{{ e.link | relative_url }}">{{ e.title | escape }}</a>
+        {% endfor %}
+      </nav>
+      <ul class="social" aria-label="相關連結">
+        {% if s.links.line_url and s.links.line_url != empty %}<li><a href="{{ s.links.line_url }}" target="_blank" rel="noopener" aria-label="LINE 官方帳號"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-6C21.3 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8Z"/></svg><span>LINE</span></a></li>{% endif %}
+        {% if h.shop_url and h.shop_url != empty %}<li><a href="{{ h.shop_url }}" target="_blank" rel="noopener" aria-label="{{ h.shop_label | escape }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7V6a5 5 0 0 1 10 0v1h3l-1.2 13.1A2 2 0 0 1 16.8 22H7.2a2 2 0 0 1-2-1.9L4 7h3Zm2 0h6V6a3 3 0 0 0-6 0v1Z"/></svg><span>{{ h.shop_label | escape }}</span></a></li>{% endif %}
+        {% if s.links.facebook_url and s.links.facebook_url != empty %}<li><a href="{{ s.links.facebook_url }}" target="_blank" rel="noopener" aria-label="Facebook 粉絲專頁"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z"/></svg><span>Facebook</span></a></li>{% endif %}
+        {% if s.links.instagram_url and s.links.instagram_url != empty %}<li><a href="{{ s.links.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm4.9-8.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2ZM12 3.6c-2.3 0-2.6 0-3.5.1-3.1.1-4.8 1.8-4.9 4.9-.1.9-.1 1.2-.1 3.4s0 2.6.1 3.5c.1 3.1 1.8 4.8 4.9 4.9.9.1 1.2.1 3.5.1s2.6 0 3.5-.1c3.1-.1 4.8-1.8 4.9-4.9.1-.9.1-1.2.1-3.5s0-2.5-.1-3.4c-.1-3.1-1.8-4.8-4.9-4.9-.9-.1-1.2-.1-3.5-.1Z"/></svg><span>Instagram</span></a></li>{% endif %}
+        {% if s.links.youtube_url and s.links.youtube_url != empty %}<li><a href="{{ s.links.youtube_url }}" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.7 19 12 19 12 19s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span>YouTube</span></a></li>{% endif %}
+        {% if s.links.email and s.links.email != empty %}<li><a href="mailto:{{ s.links.email | escape }}" aria-label="寄信給漫琳"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 2v.4l8 5 8-5V7H4Zm16 2.8-8 5-8-5V17h16V9.8Z"/></svg><span>Email</span></a></li>{% endif %}
+        <li><a href="{{ s.links.studio_url }}" target="_blank" rel="noopener" aria-label="八吉祥音樂工作室網站"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.9a15.6 15.6 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8ZM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.4 1.1-2.8 1.9-4ZM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3Zm.8 2H8c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16ZM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.4 6.7 8 8Zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.4-1.1 2.8-1.9 4Zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4Zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6Zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4h-3.4Z"/></svg><span>八吉祥</span></a></li>
+      </ul>
+      <p class="footer__disclaimer"><strong>免責聲明</strong>{{ s.footer.disclaimer | escape }}</p>
+      <p class="footer__copy">{{ s.footer.copyright | escape }}</p>
+    </div>
+  </footer>
+
+  {% if s.sections.register %}<a class="float-cta is-hidden" href="{{ '/course/' | relative_url }}#register">{{ s.buttons.register_float | escape }}</a>{% endif %}
+  <a class="to-top" href="#top" aria-label="回到頁首"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7-1.4 1.4L13 8.8V20h-2V8.8l-4.6 4.6L5 12l7-7Z"/></svg></a>
+
+  <script src="{{ '/js/main.js' | relative_url }}?v={{ ver }}" defer></script>
+</body>
+</html>

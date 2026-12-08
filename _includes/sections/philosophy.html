@@ -1,0 +1,16 @@
+    <section class="section section--cream ornament" id="philosophy">
+      <div class="wrap wrap--narrow">
+        <header class="heading reveal">
+          <p class="eyebrow" lang="en">{{ s.philosophy.eyebrow | escape }}</p>
+          <h2>{{ s.philosophy.heading | escape }}</h2>
+        </header>
+        <p class="lead reveal">{{ s.philosophy.lead | escape | newline_to_br }}</p>
+        {% for p in s.philosophy.paragraphs %}<p class="reveal">{{ p | escape }}</p>
+        {% endfor %}
+        <blockquote class="quote reveal">
+          <p>{{ s.philosophy.quote | escape | newline_to_br }}</p>
+          <footer>{{ s.philosophy.quote_sign | escape }}</footer>
+        </blockquote>
+      </div>
+    </section>
+    {% if pil.enabled %}{% include sections/pillars.html %}{% endif %}

@@ -33,25 +33,25 @@
     "intro": "融合古典音樂、尼泊爾頌缽、聲音共振、芳香、呼吸引導與靜心練習，營造舒適、安全且具藝術美感的放鬆空間，由外而內，慢慢放下緊繃。",
     "values": [
       {
-        "image": "/images/companions/bowl.svg",
+        "image": "/images/uploads/3719_0.webp",
         "title": "紓解壓力",
         "en": "Release",
         "text": "聆聽柔和的音色與頌缽悠長的餘韻，練習放下緊繃，好好休息。"
       },
       {
-        "image": "/images/companions/lotus.svg",
+        "image": "/images/uploads/4551.webp",
         "title": "情緒覺察",
         "en": "Awareness",
         "text": "透過音樂與靜心，陪伴你覺察情緒，給它一個溫柔安放的空間。"
       },
       {
-        "image": "/images/companions/flute.svg",
+        "image": "/images/uploads/4550.webp",
         "title": "身心節奏",
         "en": "Rhythm",
         "text": "跟著呼吸與規律的節奏慢下來，回到舒適自在的生活步調。"
       },
       {
-        "image": "/images/companions/moon.svg",
+        "image": "/images/uploads/3721_0.webp",
         "title": "睡前放鬆",
         "en": "Rest",
         "text": "建立安靜的睡前儀式，以音樂與芳香為一天溫柔收尾。"
@@ -193,22 +193,22 @@
     "heading": "讓聲音融入生活",
     "items": [
       {
-        "image": "",
+        "image": "/images/uploads/暖光頌缽與薰衣草靜物-1.webp",
         "title": "主題體驗",
         "text": "睡眠放鬆、情緒覺察、關係與身心平衡。"
       },
       {
-        "image": "",
+        "image": "/images/uploads/暖光頌缽芳療靜物-2.webp",
         "title": "八週課程",
         "text": "持續練習音樂、芳香與靜心。"
       },
       {
-        "image": "",
+        "image": "/images/uploads/溫暖靜謐的頌缽冥想時光-3.webp",
         "title": "私人體驗",
         "text": "一對一頌缽與芳香放鬆。"
       },
       {
-        "image": "",
+        "image": "/images/uploads/頌缽療癒：體驗、學習與團體培訓-4.webp",
         "title": "企業與培訓",
         "text": "團體舒壓、包場及頌缽師培訓洽詢。"
       }
@@ -241,7 +241,7 @@
   },
   "sections": {
     "method": true,
-    "studio": true,
+    "studio": false,
     "course": true,
     "testimonials": true,
     "gallery": true,

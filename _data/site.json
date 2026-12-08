@@ -232,6 +232,9 @@
     "disclaimer": "音樂頻率與芳香放鬆體驗屬於輔助性身心健康照護，不替代專業醫療、心理治療或藥物治療；特定音頻的醫療功效仍有待科學研究驗證。如有身心健康上的疑慮，請諮詢合格的醫師或心理師。",
     "copyright": "© 2026 漫琳 Maureen・八吉祥音樂工作室 All Rights Reserved."
   },
+  "layout": {
+    "spacing": "compact"
+  },
   "sections": {
     "method": true,
     "studio": true,

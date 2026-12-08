@@ -1,6 +1,6 @@
 {
   "hero": {
-    "photo": "/images/uploads/4096_0.webp",
+    "photo": "/images/uploads/4097_0.webp",
     "frame_style": "soft",
     "photo_alt": "海邊的頌缽放鬆空間",
     "eyebrow": "Sound Aesthetics · Inner Growth",
@@ -193,18 +193,22 @@
     "heading": "讓聲音融入生活",
     "items": [
       {
+        "image": "",
         "title": "主題體驗",
         "text": "睡眠放鬆、情緒覺察、關係與身心平衡。"
       },
       {
+        "image": "",
         "title": "八週課程",
         "text": "持續練習音樂、芳香與靜心。"
       },
       {
+        "image": "",
         "title": "私人體驗",
         "text": "一對一頌缽與芳香放鬆。"
       },
       {
+        "image": "",
         "title": "企業與培訓",
         "text": "團體舒壓、包場及頌缽師培訓洽詢。"
       }

@@ -230,6 +230,7 @@ collections:
         editor: { preview: false }
         fields:
           - { name: enabled, label: 在首頁顯示這一區, widget: boolean, default: true }
+          - { name: icon, label: 標題上方的圖示（目前是生命之花；可換成自己的圖，建議正方形 PNG/SVG）, widget: image, required: false }
           - { name: eyebrow, label: 英文小字, widget: string }
           - { name: heading, label: 標題, widget: string }
           - { name: intro, label: 說明, widget: text, required: false }
@@ -241,7 +242,7 @@ collections:
               - { name: title, label: 分類名稱, widget: string }
               - { name: en, label: 英文小字（可留空）, widget: string, required: false }
               - { name: text, label: 一句話介紹, widget: string }
-              - { name: image, label: 圖片（可換成商品照或老師自己的圖，建議正方形）, widget: image, required: false }
+              - { name: image, label: 圖片（按「替換」即可換成商品照或老師自己的圖，建議正方形、背景透明或淺色）, widget: image, required: false }
           - { name: button, label: 按鈕文字, widget: string }
           - { name: note, label: 按鈕下方小字（可留空）, widget: string, required: false }
 

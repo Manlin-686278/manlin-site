@@ -2,7 +2,7 @@
     <section class="section section--dawn" id="shop">
       <div class="wrap">
         <header class="heading reveal">
-          <a class="sec-icon" href="{{ h.shop_url }}" target="_blank" rel="noopener" aria-label="前往{{ h.shop_label | escape }}"><img src="{{ '/images/shop/crystal.svg' | relative_url }}?v={{ ver }}" alt="" width="64" height="64"></a>
+          <a class="sec-icon" href="{{ h.shop_url }}" target="_blank" rel="noopener" aria-label="前往{{ h.shop_label | escape }}"><img src="{{ shop.icon | default: '/images/shop/flower-of-life.svg' | relative_url }}?v={{ ver }}" alt="" width="64" height="64"></a>
           <p class="eyebrow" lang="en">{{ shop.eyebrow | escape }}</p>
           <h2>{{ shop.heading | escape }}</h2>
         </header>

@@ -1,0 +1,28 @@
+{
+  "enabled": true,
+  "eyebrow": "Maureen's Selection",
+  "heading": "讓頻率無所不在",
+  "intro": "把聲音、香氣與自然的美好帶回日常。\n漫琳親自挑選、親身使用的好物，陪你在家也能為自己留一段安靜的時光。",
+  "items": [
+    {
+      "title": "聲音與頻率",
+      "en": "Sound",
+      "text": "頌缽、音叉、量子儀等音樂與頻率器材，從入門到進階，找到屬於你的那一個音色。",
+      "image": "/images/shop/sound.svg"
+    },
+    {
+      "title": "精油香氛",
+      "en": "Aroma",
+      "text": "天然精油與香氛小物，用喜歡的氣味，為空間與心情換上溫柔的底色。",
+      "image": "/images/shop/aroma.svg"
+    },
+    {
+      "title": "水晶與擺件",
+      "en": "Crystal",
+      "text": "天然水晶與靜心擺件，為書桌與靜心角落，增添一份清透的美感。",
+      "image": "/images/shop/crystal.svg"
+    }
+  ],
+  "button": "逛逛漫琳嚴選好物",
+  "note": "商品陸續上架中，歡迎透過 LINE 詢問或預訂。"
+}

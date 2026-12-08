@@ -31,7 +31,7 @@
             <p>{{ c.sessions_empty | escape }}</p>
           </div>{% endif %}
           {% if page.key != 'home' %}<div class="btn-row">
-            {% if c.form_url and c.form_url != empty %}<a class="btn btn--gold" href="{{ c.form_url }}" target="_blank" rel="noopener">{{ c.form_button | escape }}</a>{% else %}<a class="btn btn--gold" href="#register">{{ c.button | escape }}</a>{% endif %}
+            {% if c.form_url and c.form_url != empty %}<a class="btn btn--gold" href="{{ c.form_url }}" target="_blank" rel="noopener">{{ c.form_button | escape }}</a>{% else %}<a class="btn btn--gold" href="{% if s.sections.register %}#register{% else %}{{ line_href }}{% endif %}">{{ c.button | escape }}</a>{% endif %}
             {% if c.pay_url and c.pay_url != empty %}<a class="btn btn--ghost" href="{{ c.pay_url }}" target="_blank" rel="noopener">{{ c.pay_button | escape }}</a>{% endif %}
           </div>
           {% if c.pay_url and c.pay_url != empty %}<p class="course__note">{{ c.pay_note | escape }}</p>{% endif %}
@@ -55,7 +55,7 @@
             {% if x.duration and x.duration != empty %}<p class="level__meta">{{ x.duration | escape }}</p>{% endif %}
             {% if x.text and x.text != empty %}<p class="level__text">{{ x.text | escape | newline_to_br }}</p>{% endif %}
             <div class="level__btns">
-              {% if fu and fu != empty %}<a class="btn btn--gold btn--small" href="{{ fu }}" target="_blank" rel="noopener">{{ c.form_button | escape }}</a>{% else %}<a class="btn btn--gold btn--small" href="#register">我要報名</a>{% endif %}
+              {% if fu and fu != empty %}<a class="btn btn--gold btn--small" href="{{ fu }}" target="_blank" rel="noopener">{{ c.form_button | escape }}</a>{% else %}<a class="btn btn--gold btn--small" href="{% if s.sections.register %}#register{% else %}{{ line_href }}{% endif %}">我要報名</a>{% endif %}
               {% if x.pay_url and x.pay_url != empty %}<a class="btn btn--ghost btn--small" href="{{ x.pay_url }}" target="_blank" rel="noopener">線上付款</a>{% endif %}
             </div>
           </li>

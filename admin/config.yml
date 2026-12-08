@@ -223,6 +223,28 @@ collections:
                   - { label: 愛心, value: heart }
           - { name: note, label: 下方提醒（建議保留）, widget: string }
 
+      - name: shop
+        label: 讓頻率無所不在（漫琳嚴選好物）
+        file: _data/shop.json
+        format: json
+        editor: { preview: false }
+        fields:
+          - { name: enabled, label: 在首頁顯示這一區, widget: boolean, default: true }
+          - { name: eyebrow, label: 英文小字, widget: string }
+          - { name: heading, label: 標題, widget: string }
+          - { name: intro, label: 說明, widget: text, required: false }
+          - name: items
+            label: 商品分類卡片（點了會前往購物車；避免寫療效）
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: 分類名稱, widget: string }
+              - { name: en, label: 英文小字（可留空）, widget: string, required: false }
+              - { name: text, label: 一句話介紹, widget: string }
+              - { name: image, label: 圖片（可換成商品照或老師自己的圖，建議正方形）, widget: image, required: false }
+          - { name: button, label: 按鈕文字, widget: string }
+          - { name: note, label: 按鈕下方小字（可留空）, widget: string, required: false }
+
       - name: site
         label: 漫琳網站（各區塊文字）
         file: _data/site.json
@@ -298,7 +320,8 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - { name: photo, label: ★ 老師照片（直式；選「無框」時整張完整顯示，其他樣式會裁切成框的形狀）, widget: image }
+              - { name: photo, label: ★ 老師照片（「關於漫琳」頁面用；直式；選「無框」時整張完整顯示，其他樣式會裁切成框的形狀）, widget: image }
+              - { name: home_photo, label: ★ 首頁簡介用的照片（選填；想和「關於漫琳」頁面用不同的圖時才放，留空就用上面那張）, widget: image, required: false }
               - name: frame_style
                 label: ★ 照片外框樣式（若下方有上傳「外框底圖」，會優先用底圖）
                 widget: select

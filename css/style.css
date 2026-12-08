@@ -689,6 +689,25 @@ body.space-airy { --sec-y: 88px; }
 .btn--more svg { width: 18px; height: 18px; fill: currentColor; }
 .btn--more:hover { background: var(--gold); color: #fff; gap: .8em; }
 
+/* ---------- 讓頻率無所不在（漫琳嚴選好物） ---------- */
+.shop-list { list-style: none; margin: 8px auto 0; padding: 0; display: grid; gap: 18px; grid-template-columns: 1fr; max-width: 1000px; }
+.shop-card {
+  display: flex; flex-direction: column; align-items: center; height: 100%; text-align: center; text-decoration: none; color: var(--text);
+  padding: 30px 24px 26px; border-radius: 999px 999px 18px 18px;
+  background: linear-gradient(180deg, rgba(255, 252, 244, .95), rgba(255, 252, 244, .55));
+  border: 1px solid rgba(201, 169, 110, .32); box-shadow: 0 10px 26px rgba(176, 141, 87, .08);
+  transition: border-color .4s, box-shadow .5s var(--ease), transform .5s var(--ease);
+}
+.shop-card:hover { border-color: var(--gold); box-shadow: 0 18px 36px rgba(176, 141, 87, .16); }
+.shop-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.shop-card__art { display: grid; place-items: center; width: 128px; height: 128px; margin-bottom: 8px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 248, 230, 1) 0 45%, rgba(255, 248, 230, 0) 72%); }
+.shop-card__art img { width: 112px; height: 112px; }
+.shop-card__en { font-family: var(--latin); font-style: italic; color: var(--gold-ink, #8a6a3a); font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; }
+.shop-card h3 { font-size: 1.15rem; letter-spacing: .2em; margin: .2em 0 .5em; }
+.shop-card p { font-size: .9rem; line-height: 1.85; color: var(--muted); margin: 0; }
+#shop .sec-more .small-note { margin-top: 12px; }
+@media (min-width: 760px) { .shop-list { grid-template-columns: repeat(3, 1fr); gap: 22px; } }
+
 /* ---------- 諮詢按鈕區 ---------- */
 .consult { background: linear-gradient(180deg, var(--cream), #efe6d2); padding: 56px 0; text-align: center; border-top: 1px solid rgba(201, 169, 110, .25); }
 .consult__heading { font-family: var(--serif); font-size: clamp(1.15rem, 4.6vw, 1.45rem); color: var(--ink); letter-spacing: .14em; margin: 0 0 .4em; }
@@ -781,8 +800,9 @@ body.space-airy { --sec-y: 88px; }
 }
 @media (max-width: 600px) {
   .topbar__actions { gap: 6px; }
-  .cart { padding: .3em .7em; }
-  .cart span { display: none; }
+  .cart { padding: .35em .8em; gap: .3em; font-size: .78rem; letter-spacing: .06em; }
+  .cart svg { width: 15px; height: 15px; }
+  .brand__sub { display: none; }
   .studio-btn { display: none; }
   .section { padding: calc(var(--sec-y) * .8) 0; }
   .ornament::before, .ornament::after { width: 88px; height: 88px; opacity: .4; }

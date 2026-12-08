@@ -1,0 +1,29 @@
+    {% assign shop = site.data.shop %}{% if shop.enabled and h.shop_url and h.shop_url != empty %}<!-- 讓頻率無所不在：漫琳嚴選好物（連到購物車） -->
+    <section class="section section--dawn" id="shop">
+      <div class="wrap">
+        <header class="heading reveal">
+          <a class="sec-icon" href="{{ h.shop_url }}" target="_blank" rel="noopener" aria-label="前往{{ h.shop_label | escape }}"><img src="{{ '/images/shop/crystal.svg' | relative_url }}?v={{ ver }}" alt="" width="64" height="64"></a>
+          <p class="eyebrow" lang="en">{{ shop.eyebrow | escape }}</p>
+          <h2>{{ shop.heading | escape }}</h2>
+        </header>
+        {% if shop.intro and shop.intro != empty %}<p class="center-text reveal">{{ shop.intro | escape | newline_to_br }}</p>{% endif %}
+        <ul class="shop-list">
+          {% for x in shop.items %}<li class="reveal" style="--i:{{ forloop.index0 }}">
+            <a class="shop-card tilt" href="{{ h.shop_url }}" target="_blank" rel="noopener">
+              {% if x.image and x.image != empty %}<span class="shop-card__art" aria-hidden="true"><img src="{{ x.image | relative_url }}?v={{ ver }}" alt="" width="120" height="120" loading="lazy"></span>{% endif %}
+              {% if x.en and x.en != empty %}<span class="shop-card__en" lang="en">{{ x.en | escape }}</span>{% endif %}
+              <h3>{{ x.title | escape }}</h3>
+              <p>{{ x.text | escape }}</p>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+        <div class="sec-more reveal">
+          <a class="btn btn--pill" href="{{ h.shop_url }}" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7V6a5 5 0 0 1 10 0v1h3l-1.2 13.1A2 2 0 0 1 16.8 22H7.2a2 2 0 0 1-2-1.9L4 7h3Zm2 0h6V6a3 3 0 0 0-6 0v1Z"/></svg>
+            {{ shop.button | default: h.shop_label | escape }}
+          </a>
+          {% if shop.note and shop.note != empty %}<p class="small-note center">{{ shop.note | escape }}</p>{% endif %}
+        </div>
+      </div>
+    </section>{% endif %}

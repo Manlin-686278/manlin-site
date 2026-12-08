@@ -1,11 +1,11 @@
-    <!-- 4. 關於漫琳 -->
+    <!-- 4. 關於漫琳 -->{% assign about_img = s.about.photo %}{% if page.key == 'home' and s.about.home_photo and s.about.home_photo != empty %}{% assign about_img = s.about.home_photo %}{% endif %}
     <section class="section section--cream ornament ornament--right" id="about">
       <div class="wrap">
         <div class="about">
           {% if s.about.frame and s.about.frame != empty %}<figure class="paper-frame reveal" style="background-image: url('{{ s.about.frame | relative_url }}')">
-            <img src="{{ s.about.photo | relative_url }}" alt="{{ s.about.photo_alt | escape }}" width="380" height="480" loading="lazy">
+            <img src="{{ about_img | relative_url }}" alt="{{ s.about.photo_alt | escape }}" width="380" height="480" loading="lazy">
           </figure>{% else %}{% assign about_pf = s.about.frame_style | default: "soft" %}<figure class="about-photo pf pf--{{ about_pf | escape }} reveal">
-            <img src="{{ s.about.photo | relative_url }}" alt="{{ s.about.photo_alt | escape }}" loading="lazy">
+            <img src="{{ about_img | relative_url }}" alt="{{ s.about.photo_alt | escape }}" loading="lazy">
           </figure>{% endif %}
           <div class="about__text">
             <div class="reveal">

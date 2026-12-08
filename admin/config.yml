@@ -85,8 +85,8 @@ collections:
                 default: 招生中
               - { name: note, label: 備註（例 限額 12 人）, widget: string, required: false }
           - { name: sessions_empty, label: 沒有場次時顯示的文字, widget: text }
-          - { name: price, label: 價格（例 NT$888）, widget: string }
-          - { name: price_note, label: 價格下方說明, widget: string }
+          - { name: price, label: 價格（選填，例 NT$888；留空就不顯示價格，只會出現在一日課程頁，首頁不會顯示）, widget: string, required: false }
+          - { name: price_note, label: 價格下方說明（選填；沒有填價格時不會顯示）, widget: string, required: false }
           - { name: eyebrow, label: 英文小字, widget: string }
           - { name: heading, label: 課程名稱, widget: string }
           - { name: text, label: 課程說明, widget: text }
@@ -181,7 +181,6 @@ collections:
                   - { label: 品牌理念, value: /philosophy/ }
                   - { label: 聲音美學, value: /method/ }
                   - { label: 關於漫琳, value: /about/ }
-                  - { label: 八吉祥, value: /studio/ }
                   - { label: 一日課程, value: /course/ }
                   - { label: 探索更多, value: /explore/ }
               - { name: icon, label: 圖示（可換成老師自己的圖，建議正方形 PNG/SVG）, widget: image }

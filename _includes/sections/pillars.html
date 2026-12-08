@@ -1,27 +1,50 @@
     <section class="section section--dawn" id="pillars">
       <div class="wrap">
         <header class="heading reveal">
-          <svg class="heading__lotus" viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M32 36C26 30 25 20 32 8c7 12 6 22 0 28Z"/><path d="M30 36c-8-1-14-7-16-15 8 0 14 5 16 15Z"/><path d="M34 36c8-1 14-7 16-15-8 0-14 5-16 15Z"/><path d="M28 37c-10 1-18-3-22-9 8-2 16 1 22 9Z"/><path d="M36 37c10 1 18-3 22-9-8-2-16 1-22 9Z"/></g></svg>
+          <svg class="heading__lotus" viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M32 36C26 30 25 20 32 8c7 12 6 22 0 28Z"/><path d="M30 36c-8-1-14-7-16-15 8 0 14 5 16 15Z"/><path d="M34 36c8-1 14-7 16-15-8 0-14 5-16 15Z"/><path d="M28 37c-10 1-18-3-22-9 8-2 16 1 22 9Z"/><path d="M36 37c10 1 18-3 22-9-8-2-16 1-22 9Z"/></g></svg>
           <h2>{{ pil.heading | escape }}</h2>
         </header>
         {% if pil.text and pil.text != empty %}<p class="pillars__text reveal">{{ pil.text | escape | newline_to_br }}</p>{% endif %}
         <div class="pillars reveal">
-          <span class="pillars__ring" aria-hidden="true"></span>
+          <svg class="pillars__art" viewBox="0 0 400 400" aria-hidden="true">
+            <defs>
+              <linearGradient id="plGold" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D8BC85"/><stop offset=".5" stop-color="#B08D57"/><stop offset="1" stop-color="#C9A86E"/></linearGradient>
+              <linearGradient id="plP1" x1="200" y1="168" x2="200" y2="14" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFBF3"/><stop offset="1" stop-color="#EFDDB4"/></linearGradient>
+              <linearGradient id="plP2" x1="200" y1="168" x2="200" y2="14" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFBF3"/><stop offset="1" stop-color="#D9E3C9"/></linearGradient>
+              <linearGradient id="plP3" x1="200" y1="168" x2="200" y2="14" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFBF3"/><stop offset="1" stop-color="#E0D6EC"/></linearGradient>
+              <linearGradient id="plP4" x1="200" y1="168" x2="200" y2="14" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFBF3"/><stop offset="1" stop-color="#F1DCD3"/></linearGradient>
+              <path id="plPetal" d="M200 172C128 152 104 56 200 14c96 42 72 138 0 158Z"/>
+            </defs>
+            <circle cx="200" cy="200" r="194" fill="none" stroke="url(#plGold)" stroke-width="1" stroke-dasharray="1 6" opacity=".6"/>
+            <g stroke="url(#plGold)" stroke-width="1.1">
+              <use href="#plPetal" fill="url(#plP1)" transform="rotate(-45 200 200)"/>
+              <use href="#plPetal" fill="url(#plP2)" transform="rotate(45 200 200)"/>
+              <use href="#plPetal" fill="url(#plP3)" transform="rotate(-135 200 200)"/>
+              <use href="#plPetal" fill="url(#plP4)" transform="rotate(135 200 200)"/>
+            </g>
+            <g stroke="url(#plGold)" stroke-width="1" fill="none" opacity=".45">
+              <path d="M200 6v14M200 380v14M6 200h14M380 200h14"/>
+            </g>
+            <g fill="url(#plGold)">
+              <path d="M200 34l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>
+              <path d="M200 350l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>
+              <path d="M34 200l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" transform="translate(0 -8)"/>
+              <path d="M366 200l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" transform="translate(0 -8)"/>
+            </g>
+            <circle cx="200" cy="200" r="52" fill="#FFFCF5" stroke="url(#plGold)" stroke-width="1.2"/>
+            <circle cx="200" cy="200" r="45" fill="none" stroke="url(#plGold)" stroke-width=".8" opacity=".6"/>
+          </svg>
           {% for p in pil.items %}<div class="pillars__item pillars__item--{{ forloop.index }}">
-            <div class="pillars__body">
-              <span class="pillars__icon" aria-hidden="true">{% include pillar-icon.html name=p.icon %}</span>
-              <h3>{{ p.title | escape }}</h3>
-              <p>{{ p.text | escape }}</p>
-            </div>
+            <span class="pillars__icon" aria-hidden="true">{% include pillar-icon.html name=p.icon %}</span>
+            <h3>{{ p.title | escape }}</h3>
+            <p>{{ p.text | escape }}</p>
           </div>
           {% endfor %}
           <div class="pillars__center">
-            <span class="pillars__icon" aria-hidden="true">{% include pillar-icon.html name="lotus" %}</span>
             <strong>{{ pil.center_title | escape }}</strong>
             <span>{{ pil.center_sub | escape }}</span>
           </div>
         </div>
         {% if pil.note and pil.note != empty %}<p class="small-note center reveal">{{ pil.note | escape }}</p>{% endif %}
-        {% include sec-more.html link="/philosophy/" %}
       </div>
     </section>

@@ -12,7 +12,6 @@
           <p>{{ s.philosophy.quote | escape | newline_to_br }}</p>
           <footer>{{ s.philosophy.quote_sign | escape }}</footer>
         </blockquote>
-        {% if pil.enabled != true %}{% include sec-more.html link="/philosophy/" %}{% endif %}
+        {% include sec-more.html link="/philosophy/" %}
       </div>
     </section>
-    {% if pil.enabled %}{% include sections/pillars.html %}{% endif %}

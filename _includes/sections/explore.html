@@ -16,7 +16,7 @@
           </li>
           {% endfor %}
         </ul>{% endif %}
-        {% include sec-more.html link="/explore/" %}
+        {% include sec-more.html link="/explore/" external=s.links.studio_url %}
         {% if s.sections.faq and page.key != 'home' %}<div class="faq reveal">
           <h2 class="faq__title">{{ s.explore.faq_heading | escape }}</h2>
           {% for f in s.explore.faq %}<details>

@@ -2,6 +2,7 @@
     <section class="section section--sage" id="explore">
       <div class="wrap">
         {% if s.sections.explore %}<header class="heading reveal">
+          {% include sec-icon.html link="/explore/" %}
           <p class="eyebrow" lang="en">{{ s.explore.eyebrow | escape }}</p>
           <h2>{{ s.explore.heading | escape }}</h2>
         </header>
@@ -15,7 +16,8 @@
           </li>
           {% endfor %}
         </ul>{% endif %}
-        {% if s.sections.faq %}<div class="faq reveal">
+        {% include sec-more.html link="/explore/" %}
+        {% if s.sections.faq and page.key != 'home' %}<div class="faq reveal">
           <h2 class="faq__title">{{ s.explore.faq_heading | escape }}</h2>
           {% for f in s.explore.faq %}<details>
             <summary>{{ f.q | escape }}</summary>

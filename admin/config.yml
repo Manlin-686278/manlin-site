@@ -160,17 +160,14 @@ collections:
     icon: article
     files:
       - name: home
-        label: 首頁入口・購物車・免費諮詢
+        label: 選單與圖示・購物車・免費諮詢
         file: _data/home.json
         format: json
         editor: { preview: false }
         fields:
-          - { name: eyebrow, label: 入口區英文小字, widget: string }
-          - { name: heading, label: 入口區標題, widget: string }
-          - { name: intro, label: 入口區說明, widget: string, required: false }
-          - { name: button, label: 每張卡片的按鈕文字（例 了解更多）, widget: string }
+          - { name: button, label: 首頁各區「了解更多」按鈕文字, widget: string }
           - name: entries
-            label: 首頁入口卡片（同時也是上方選單；可拖曳調整順序）
+            label: 上方選單與各主題圖示（首頁各區大標題上方的圓形圖示；可拖曳調整選單順序）
             widget: list
             summary: "{{fields.title}} → {{fields.link}}"
             fields:

@@ -1,16 +1,18 @@
     <section class="section section--cream ornament" id="philosophy">
       <div class="wrap wrap--narrow">
         <header class="heading reveal">
+          {% include sec-icon.html link="/philosophy/" %}
           <p class="eyebrow" lang="en">{{ s.philosophy.eyebrow | escape }}</p>
           <h2>{{ s.philosophy.heading | escape }}</h2>
         </header>
         <p class="lead reveal">{{ s.philosophy.lead | escape | newline_to_br }}</p>
-        {% for p in s.philosophy.paragraphs %}<p class="reveal">{{ p | escape }}</p>
-        {% endfor %}
+        {% if page.key != 'home' %}{% for p in s.philosophy.paragraphs %}<p class="reveal">{{ p | escape }}</p>
+        {% endfor %}{% endif %}
         <blockquote class="quote reveal">
           <p>{{ s.philosophy.quote | escape | newline_to_br }}</p>
           <footer>{{ s.philosophy.quote_sign | escape }}</footer>
         </blockquote>
+        {% if pil.enabled != true %}{% include sec-more.html link="/philosophy/" %}{% endif %}
       </div>
     </section>
     {% if pil.enabled %}{% include sections/pillars.html %}{% endif %}

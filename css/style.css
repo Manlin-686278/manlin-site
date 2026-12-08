@@ -664,6 +664,30 @@ body.space-airy { --sec-y: 88px; }
 .entry__more svg { width: 16px; height: 16px; fill: currentColor; }
 .entry:hover .entry__more { background: #9a7a48; gap: .7em; }
 
+/* ---------- 首頁各區：標題上方圖示＋「了解更多」（像知頌） ---------- */
+.sec-icon {
+  display: grid; place-items: center; width: 76px; height: 76px; margin: 0 auto 14px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 32%, #fffdf6, #f1e6cc); border: 1px solid var(--gold-soft);
+  box-shadow: 0 0 0 6px rgba(255, 252, 244, .55), 0 0 0 7px rgba(176, 141, 87, .25), 0 10px 22px rgba(176, 141, 87, .18);
+  transition: transform .5s var(--ease), box-shadow .5s;
+}
+.sec-icon img { width: 46px; height: 46px; }
+.sec-icon:hover { transform: translateY(-4px); box-shadow: 0 0 0 6px rgba(255, 252, 244, .7), 0 0 0 7px var(--gold), 0 14px 28px rgba(176, 141, 87, .3); }
+.sec-icon:focus-visible, .emblem-link:focus-visible, .btn--more:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.about__text .sec-icon { margin-left: 0; }
+.emblem-link { display: inline-block; border-radius: 50%; transition: transform .5s var(--ease); }
+.emblem-link:hover { transform: translateY(-4px); }
+.sec-more { text-align: center; margin-top: 34px; }
+.course__main .sec-more { text-align: left; margin-top: 26px; }
+.btn--more {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-width: min(320px, 100%);
+  border-radius: 999px; background: #fffdf8; color: var(--gold-ink, #8a6a3a); border: 1px solid var(--gold-soft);
+  letter-spacing: .16em; box-shadow: 0 6px 18px rgba(47, 46, 41, .06);
+  transition: background-color .3s, color .3s, gap .3s var(--ease);
+}
+.btn--more svg { width: 18px; height: 18px; fill: currentColor; }
+.btn--more:hover { background: var(--gold); color: #fff; gap: .8em; }
+
 /* ---------- 諮詢按鈕區 ---------- */
 .consult { background: linear-gradient(180deg, var(--cream), #efe6d2); padding: 56px 0; text-align: center; border-top: 1px solid rgba(201, 169, 110, .25); }
 .consult__heading { font-family: var(--serif); font-size: clamp(1.15rem, 4.6vw, 1.45rem); color: var(--ink); letter-spacing: .14em; margin: 0 0 .4em; }

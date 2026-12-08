@@ -1,9 +1,16 @@
 ---
-# 首頁只放「入口」。各主題的完整內容在各自的小頁面（philosophy/、method/、about/、studio/、course/、explore/）。
-# 網頁上的文字請到後台 /admin/ 修改。
+# 首頁：保留原本的設計，每一區大標題上方有圖示、下方有「了解更多」，點進去是該主題的完整小頁面。
+# 首頁不顯示課程價格、報名區與常見問題（都在各小頁面裡）。網頁上的文字請到後台 /admin/ 修改。
 layout: default
 key: home
 ---
 {% include vars.html %}{% include sections/hero.html %}
-{% include sections/entries.html %}
+{% include sections/philosophy.html %}
+{% include sections/method.html %}
+{% include sections/about.html %}
+{% include sections/studio.html %}
+{% include sections/course.html %}
+{% include sections/voices.html %}
+{% include sections/gallery.html %}
+{% include sections/explore.html %}
 {% include consult.html %}

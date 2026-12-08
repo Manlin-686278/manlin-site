@@ -9,18 +9,19 @@
           </figure>{% endif %}
           <div class="about__text">
             <div class="reveal">
+              {% include sec-icon.html link="/about/" %}
               <p class="eyebrow" lang="en">{{ s.about.eyebrow | escape }}</p>
               <h2 class="about__name">{{ s.about.heading | escape }}</h2>
               <p class="about__sub">{{ s.about.subheading | escape }}</p>
               <p>{{ s.about.intro | escape }}</p>
             </div>
-            <div class="creds">
+            {% if page.key != 'home' %}<div class="creds">
               {% for g in s.about.groups %}<div class="creds__group reveal" style="--i:{{ forloop.index0 }}">
                 <h3>{{ g.title | escape }}</h3>
                 <ul>{% for item in g.items %}<li>{{ item | escape }}</li>{% endfor %}</ul>
               </div>
               {% endfor %}
-            </div>
+            </div>{% endif %}
             <div class="reveal">
               <p class="small-note">{{ s.about.note | escape }}</p>
               <a class="btn btn--line" href="{{ line_href }}"{% if s.links.line_url and s.links.line_url != empty %} target="_blank" rel="noopener"{% endif %}>
@@ -30,6 +31,7 @@
             </div>
           </div>
         </div>
+        {% include sec-more.html link="/about/" %}
         {% if s.about.card and s.about.card != empty %}<figure class="profile-card reveal">
           <button type="button" class="profile-card__btn zoomable" data-full="{{ s.about.card | relative_url }}" data-caption="{{ s.about.card_alt | escape }}" aria-label="放大圖片：{{ s.about.card_alt | escape }}">
             <img src="{{ s.about.card | relative_url }}" alt="{{ s.about.card_alt | escape }}" width="1200" height="675" loading="lazy">

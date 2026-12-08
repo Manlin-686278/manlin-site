@@ -3,7 +3,7 @@
       <div class="motes" data-motes="22" aria-hidden="true"></div>
       <div class="wrap">
         <header class="heading reveal">
-          <img class="emblem" src="{{ s.studio.image | relative_url }}" alt="{{ s.studio.image_alt | escape }}" width="176" height="176" loading="lazy">
+          {% if page.key == 'home' %}<a class="emblem-link" href="{{ '/studio/' | relative_url }}" aria-label="進入「八吉祥」頁面">{% endif %}<img class="emblem" src="{{ s.studio.image | relative_url }}" alt="{{ s.studio.image_alt | escape }}" width="176" height="176" loading="lazy">{% if page.key == 'home' %}</a>{% endif %}
           <p class="eyebrow" lang="en">{{ s.studio.eyebrow | escape }}</p>
           <h2>{{ s.studio.heading | escape }}</h2>
         </header>
@@ -26,6 +26,7 @@
           <p class="studio__note">{{ s.studio.studio_note | escape }}</p>
           <a class="btn btn--outline" href="{{ s.links.studio_url }}" target="_blank" rel="noopener">{{ s.buttons.studio | escape }}</a>
         </div>
+        {% include sec-more.html link="/studio/" %}
       </div>
     </section>
     <div class="marquee" aria-hidden="true"><div class="marquee__track">

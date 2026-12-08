@@ -2,16 +2,17 @@
     <section class="section section--forest" id="course">
       <div class="wrap course">
         <div class="course__main reveal">
+          {% include sec-icon.html link="/course/" %}
           <p class="eyebrow eyebrow--light" lang="en">{{ c.eyebrow | escape }}</p>
           <h2 class="course__title">{{ c.heading | escape }}</h2>
           <p>{{ c.text | escape }}</p>
-          <p class="price">{{ c.price | escape }}</p>
+          {% if page.key == 'home' %}{% include sec-more.html link="/course/" %}{% else %}<p class="price">{{ c.price | escape }}</p>
           <p class="price-note">{{ c.price_note | escape }}</p>
           <ol class="syllabus">
             {% for item in c.syllabus %}<li><span>0{{ forloop.index }}</span>{{ item | escape }}</li>{% endfor %}
           </ol>
           {% if c.includes and c.includes != empty %}<h3 class="course__sub">{{ c.includes_heading | escape }}</h3>
-          <ul class="includes">{% for item in c.includes %}<li>{{ item | escape }}</li>{% endfor %}</ul>{% endif %}
+          <ul class="includes">{% for item in c.includes %}<li>{{ item | escape }}</li>{% endfor %}</ul>{% endif %}{% endif %}
         </div>
         <div class="course__side reveal" style="--i:1">
           {% if c.sessions and c.sessions != empty %}<h3 class="course__sub">{{ c.sessions_heading | escape }}</h3>
@@ -29,15 +30,15 @@
             <h3 class="course__sub">{{ c.sessions_heading | escape }}</h3>
             <p>{{ c.sessions_empty | escape }}</p>
           </div>{% endif %}
-          <div class="btn-row">
+          {% if page.key != 'home' %}<div class="btn-row">
             {% if c.form_url and c.form_url != empty %}<a class="btn btn--gold" href="{{ c.form_url }}" target="_blank" rel="noopener">{{ c.form_button | escape }}</a>{% else %}<a class="btn btn--gold" href="#register">{{ c.button | escape }}</a>{% endif %}
             {% if c.pay_url and c.pay_url != empty %}<a class="btn btn--ghost" href="{{ c.pay_url }}" target="_blank" rel="noopener">{{ c.pay_button | escape }}</a>{% endif %}
           </div>
           {% if c.pay_url and c.pay_url != empty %}<p class="course__note">{{ c.pay_note | escape }}</p>{% endif %}
-          <p class="course__note">{{ c.note | escape }}</p>
+          <p class="course__note">{{ c.note | escape }}</p>{% endif %}
         </div>
       </div>
-      {% if c.more and c.more != empty %}<div class="wrap more-courses">
+      {% if c.more and c.more != empty and page.key != 'home' %}<div class="wrap more-courses">
         <header class="heading reveal">
           <p class="eyebrow eyebrow--light" lang="en">{{ c.more_eyebrow | escape }}</p>
           <h2 class="course__title">{{ c.more_heading | escape }}</h2>

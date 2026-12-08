@@ -2,6 +2,7 @@
     <section class="section section--sage" id="method">
       <div class="wrap">
         <header class="heading reveal">
+          {% include sec-icon.html link="/method/" %}
           <p class="eyebrow" lang="en">{{ s.method.eyebrow | escape }}</p>
           <h2>{{ s.method.heading | escape }}</h2>
         </header>
@@ -18,5 +19,6 @@
           </li>
           {% endfor %}
         </ol>
+        {% include sec-more.html link="/method/" %}
       </div>
     </section>{% endif %}

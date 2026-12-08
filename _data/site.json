@@ -1,6 +1,7 @@
 {
   "hero": {
     "photo": "/images/uploads/4096_0.webp",
+    "frame_style": "soft",
     "photo_alt": "海邊的頌缽放鬆空間",
     "eyebrow": "Sound Aesthetics · Inner Growth",
     "title_line1": "漫琳｜聲音美學",
@@ -59,6 +60,7 @@
   },
   "about": {
     "photo": "/images/uploads/3999.webp",
+    "frame_style": "soft",
     "photo_alt": "漫琳 Maureen 老師的照片",
     "frame": "",
     "card": "",

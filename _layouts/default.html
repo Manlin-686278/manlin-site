@@ -1,4 +1,4 @@
-{% include vars.html %}{% if page.title %}{% capture doc_title %}{{ page.title }}｜漫琳 Maureen{% endcapture %}{% else %}{% assign doc_title = s.meta.title %}{% endif %}{% assign doc_desc = page.description | default: s.meta.description %}<!doctype html>
+{% include vars.html %}{% if page.title %}{% capture doc_title %}{{ page.title }}｜漫琳 Maureen{% endcapture %}{% else %}{% assign doc_title = s.meta.title %}{% endif %}{% assign doc_desc = page.description | default: s.meta.description %}{% if page.key == 'awakening' %}{% capture doc_title %}{{ site.data.awakening.seo_title }}{% endcapture %}{% assign doc_desc = site.data.awakening.seo_description %}{% assign og_img = site.data.awakening.hero.image %}{% else %}{% assign og_img = s.meta.og_image %}{% endif %}<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="utf-8">
@@ -14,7 +14,7 @@
   <meta property="og:title" content="{{ doc_title | escape }}">
   <meta property="og:description" content="{{ doc_desc | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:image" content="{{ s.meta.og_image | absolute_url }}?v={{ ver }}">
+  <meta property="og:image" content="{{ og_img | absolute_url }}?v={{ ver }}">
   <meta property="og:image:alt" content="{{ s.meta.title | escape }}">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -24,7 +24,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Noto+Serif+TC:wght@400;600&display=swap">
+  {% if page.page_fonts %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{{ page.page_fonts }}&display=swap">{% endif %}
   <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}?v={{ ver }}">
+  {% if page.page_css %}<link rel="stylesheet" href="{{ page.page_css | relative_url }}?v={{ ver }}">{% endif %}
   <script>document.documentElement.classList.add('js')</script>
 
   <script type="application/ld+json">
@@ -116,9 +118,10 @@
     </div>
   </footer>
 
-  {% if s.sections.register %}<a class="float-cta is-hidden" href="{{ '/course/' | relative_url }}#register">{{ s.buttons.register_float | escape }}</a>{% endif %}
+  {% if s.sections.register %}<a class="float-cta is-hidden" href="{% if page.cta_href %}{{ page.cta_href }}{% else %}{{ '/courses/awakening/' | relative_url }}#register{% endif %}">{{ s.buttons.register_float | escape }}</a>{% endif %}
   <a class="to-top" href="#top" aria-label="回到頁首"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7-1.4 1.4L13 8.8V20h-2V8.8l-4.6 4.6L5 12l7-7Z"/></svg></a>
 
   <script src="{{ '/js/main.js' | relative_url }}?v={{ ver }}" defer></script>
+  {% if page.page_js %}<script src="{{ page.page_js | relative_url }}?v={{ ver }}" defer></script>{% endif %}
 </body>
 </html>

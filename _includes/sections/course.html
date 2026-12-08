@@ -2,11 +2,11 @@
     <section class="section section--forest" id="course">
       <div class="wrap course">
         <div class="course__main reveal">
-          {% include sec-icon.html link="/course/" %}
+          {% include sec-icon.html link="/courses/awakening/" %}
           <p class="eyebrow eyebrow--light" lang="en">{{ c.eyebrow | escape }}</p>
           <h2 class="course__title">{{ c.heading | escape }}</h2>
           <p>{{ c.text | escape }}</p>
-          {% if page.key == 'home' %}{% include sec-more.html link="/course/" %}{% else %}{% assign cp = c.price | strip %}{% if cp and cp != empty and cp != '0' %}<p class="price">{{ cp | escape }}</p>
+          {% if page.key == 'home' %}{% include sec-more.html link="/courses/awakening/" %}{% else %}{% assign cp = c.price | strip %}{% if cp and cp != empty and cp != '0' %}<p class="price">{{ cp | escape }}</p>
           {% if c.price_note and c.price_note != empty %}<p class="price-note">{{ c.price_note | escape }}</p>{% endif %}{% endif %}
           <ol class="syllabus">
             {% for item in c.syllabus %}<li><span>0{{ forloop.index }}</span>{{ item | escape }}</li>{% endfor %}

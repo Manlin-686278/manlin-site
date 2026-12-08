@@ -111,7 +111,7 @@
       entries.forEach(function (en) { if (en.isIntersecting) { visible.add(en.target); } else { visible.delete(en.target); } });
       cta.classList.toggle('is-hidden', visible.size > 0);
     }, { threshold: 0.1 });
-    ['.hero', '.page-head', '#course', '#register', '.consult', '.footer'].forEach(function (q) {
+    ['.hero', '.aw-hero', '.page-head', '#course', '#info', '#register', '.consult', '.aw-closing', '.footer'].forEach(function (q) {
       var el = document.querySelector(q); if (el) ctaObs.observe(el);
     });
   } else if (cta) { cta.classList.remove('is-hidden'); }

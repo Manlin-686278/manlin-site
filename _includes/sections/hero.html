@@ -12,7 +12,7 @@
           <p class="hero__tagline hero-in" style="--d:3">{{ s.hero.tagline | escape }}</p>
           <p class="hero__lead hero-in" style="--d:4">{{ s.hero.lead | escape | newline_to_br }}</p>
           <div class="btn-row hero-in" style="--d:5">
-            {% if s.sections.course %}<a class="btn btn--green" href="{{ '/course/' | relative_url }}">{{ s.hero.course_button | escape }}</a>{% endif %}
+            {% if s.sections.course %}<a class="btn btn--green" href="{{ '/courses/awakening/' | relative_url }}">{{ s.hero.course_button | escape }}</a>{% endif %}
             <a class="btn btn--line" href="{{ line_href }}"{% if s.links.line_url and s.links.line_url != empty %} target="_blank" rel="noopener"{% endif %}>
               {% include line-icon.html %}
               {{ s.buttons.line | escape }}

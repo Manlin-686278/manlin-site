@@ -181,7 +181,7 @@ collections:
                   - { label: 品牌理念, value: /philosophy/ }
                   - { label: 聲音美學, value: /method/ }
                   - { label: 關於漫琳, value: /about/ }
-                  - { label: 一日課程, value: /course/ }
+                  - { label: 一日覺醒課, value: /courses/awakening/ }
                   - { label: 探索更多, value: /explore/ }
               - { name: icon, label: 圖示（可換成老師自己的圖，建議正方形 PNG/SVG）, widget: image }
           - { name: more_heading, label: 各小頁面下方「繼續探索」標題, widget: string }
@@ -222,6 +222,164 @@ collections:
                   - { label: 頌缽, value: bowl }
                   - { label: 愛心, value: heart }
           - { name: note, label: 下方提醒（建議保留）, widget: string }
+
+      - name: awakening
+        label: 一日覺醒課（課程頁 /courses/awakening/）
+        file: _data/awakening.json
+        format: json
+        editor: { preview: false }
+        fields:
+          - { name: seo_title, label: 搜尋引擎標題, widget: string }
+          - { name: seo_description, label: 搜尋引擎與分享說明, widget: text }
+          - name: hero
+            label: 1. 主視覺
+            widget: object
+            fields:
+              - { name: image, label: ★ 背景大圖（橫式，建議 1600px 寬；會加上深藍色漸層讓字清楚）, widget: image }
+              - { name: image_alt, label: 圖片描述, widget: string }
+              - { name: eyebrow, label: 英文小標, widget: string }
+              - { name: title, label: 主標題, widget: string }
+              - { name: title_en, label: 英文名稱, widget: string }
+              - { name: subtitle, label: 副標題, widget: string }
+              - { name: slogan, label: 品牌標語, widget: string }
+              - { name: copy, label: 主視覺文案（按 Enter 換行；空一行＝分段）, widget: text }
+              - { name: button_primary, label: 金色按鈕文字（前往報名表）, widget: string }
+              - { name: button_secondary, label: 外框按鈕文字（前往課程流程）, widget: string }
+          - name: philosophy
+            label: 2. 課程理念
+            widget: object
+            fields:
+              - { name: eyebrow, label: 英文標題, widget: string }
+              - { name: heading, label: 中文標題, widget: string }
+              - { name: paragraphs, label: 段落, widget: list, field: { name: p, label: 段落, widget: text } }
+          - name: core
+            label: 3. 四大核心面向
+            widget: object
+            fields:
+              - { name: eyebrow, label: 英文標題, widget: string }
+              - { name: heading, label: 中文標題, widget: string }
+              - name: items
+                label: 卡片（避免「療癒、治療、改善」等療效說法）
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: 標題, widget: string }
+                  - { name: en, label: 英文, widget: string }
+                  - { name: tagline, label: 小標, widget: string }
+                  - { name: text, label: 說明, widget: text }
+                  - { name: image, label: 圖片（直式或正方形，上方會裁成拱門形）, widget: image }
+                  - { name: image_alt, label: 圖片描述, widget: string }
+          - name: journey
+            label: 4. 一日旅程時間軸
+            widget: object
+            fields:
+              - { name: eyebrow, label: 英文標題, widget: string }
+              - { name: heading, label: 中文標題, widget: string }
+              - name: steps
+                label: 流程（可拖曳調整順序）
+                widget: list
+                summary: "{{fields.time}} {{fields.title}}"
+                fields:
+                  - { name: time, label: 時間（例 10:00－10:30）, widget: string }
+                  - { name: title, label: 標題, widget: string }
+                  - { name: text, label: 說明, widget: string }
+          - name: experiences
+            label: 5. 四大精品沉浸式體驗（左右交錯大圖）
+            widget: object
+            fields:
+              - { name: eyebrow, label: 英文標題, widget: string }
+              - { name: heading, label: 中文標題, widget: string }
+              - name: items
+                label: 體驗
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: 標題, widget: string }
+                  - { name: en, label: 英文, widget: string }
+                  - { name: text, label: 說明, widget: text }
+                  - { name: image, label: ★ 大圖（橫式 4:3；茶席與書寫目前是插畫，有實拍照片時請替換）, widget: image }
+                  - { name: image_alt, label: 圖片描述, widget: string }
+          - name: teacher
+            label: 6. 關於漫琳老師
+            widget: object
+            fields:
+              - { name: eyebrow, label: 英文標題, widget: string }
+              - { name: heading, label: 中文標題, widget: string }
+              - { name: photo, label: ★ 老師本人照片（直式 4:5，請用本人照片）, widget: image }
+              - { name: photo_alt, label: 照片描述, widget: string }
+              - { name: name, label: 姓名, widget: string }
+              - { name: title, label: 頭銜, widget: string }
+              - { name: studio, label: 工作室, widget: string }
+              - { name: bio, label: 簡介, widget: text }
+              - { name: credentials, label: 專業背景（請與證書核對後再填）, widget: list, field: { name: item, label: 項目, widget: string } }
+              - { name: motto, label: 品牌理念, widget: string }
+              - { name: note, label: 下方說明（建議保留）, widget: string, required: false }
+          - name: audience
+            label: 7. 適合對象
+            widget: object
+            fields:
+              - { name: eyebrow, label: 英文標題, widget: string }
+              - { name: heading, label: 中文標題, widget: string }
+              - { name: image, label: ★ 圖片（直式 4:5）, widget: image }
+              - { name: image_alt, label: 圖片描述, widget: string }
+              - { name: items, label: 適合的人, widget: list, field: { name: item, label: 項目, widget: string } }
+              - { name: closing, label: 結語, widget: text }
+          - name: info
+            label: 8. 課程資訊（邀請函）
+            widget: object
+            fields:
+              - { name: eyebrow, label: 英文名稱, widget: string }
+              - { name: heading, label: 課程名稱, widget: string }
+              - name: rows
+                label: 資訊列（梯次也會自動列在下方）
+                widget: list
+                summary: "{{fields.label}}：{{fields.value}}"
+                fields:
+                  - { name: label, label: 項目, widget: string }
+                  - { name: value, label: 內容, widget: string }
+              - { name: price_label, label: 價格標籤, widget: string }
+              - { name: price, label: 價格（選填；留空就不顯示）, widget: string, required: false }
+              - { name: includes_heading, label: 課程包含標題, widget: string }
+              - { name: includes, label: 課程包含, widget: list, field: { name: item, label: 項目, widget: string } }
+              - { name: note, label: 下方小字, widget: string, required: false }
+              - { name: button, label: 報名按鈕文字, widget: string }
+          - name: form
+            label: 9. 線上報名表單
+            widget: object
+            fields:
+              - { name: endpoint, label: ★ 報名表送出網址（Google Apps Script 網址，設定方式見 tools/報名表設定說明.md；留空＝改用電子郵件送出）, widget: string, required: false }
+              - { name: eyebrow, label: 英文標題, widget: string }
+              - { name: heading, label: 標題, widget: string }
+              - { name: intro, label: 說明, widget: string }
+              - { name: goals_placeholder, label: 「希望獲得什麼」欄位的提示文字, widget: string }
+              - { name: no_session_label, label: 尚無梯次時的選項文字, widget: string }
+              - { name: consent, label: 個資同意文字, widget: text }
+              - { name: button, label: 送出按鈕文字, widget: string }
+              - { name: success_title, label: 報名完成標題, widget: string }
+              - { name: success_text, label: 報名完成內文, widget: text }
+              - { name: waitlist_text, label: 候補時的提示, widget: string }
+          - name: closing
+            label: 10. 品牌結尾與聯絡
+            widget: object
+            fields:
+              - { name: image, label: ★ 背景圖（橫式）, widget: image }
+              - { name: image_alt, label: 圖片描述, widget: string }
+              - { name: poem, label: 結尾文案, widget: text }
+              - { name: brand, label: 品牌名稱, widget: string }
+              - { name: slogan, label: 品牌標語, widget: string }
+              - { name: phone, label: 聯絡電話, widget: string, required: false }
+              - { name: line_id, label: LINE ID, widget: string, required: false }
+              - { name: email, label: Email, widget: string, required: false }
+              - { name: button_book, label: 預約按鈕文字, widget: string }
+              - { name: button_line, label: LINE 按鈕文字（連結使用「漫琳網站 → 連結」的 LINE 網址）, widget: string }
+              - { name: button_email, label: Email 按鈕文字, widget: string }
+          - name: policies
+            label: 頁尾說明
+            widget: object
+            fields:
+              - { name: privacy, label: 隱私權政策, widget: text }
+              - { name: cancellation, label: 報名與取消規則（請依工作室實際規定填寫；留空會顯示「報名確認時一併說明」）, widget: text, required: false }
+              - { name: safety, label: 課程安全說明（建議保留）, widget: text }
 
       - name: shop
         label: 讓頻率無所不在（漫琳嚴選好物）

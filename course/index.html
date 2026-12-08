@@ -1,11 +1,20 @@
 ---
-layout: default
-key: course
-title: 一日課程
-description: 一日聲音美學課程：給自己一天，重新聽見內在的聲音。課程內容、場次與報名方式。
+# 舊網址：一日課程已搬到 /courses/awakening/，這一頁會自動轉過去（保留 #register 等錨點）。
+layout: null
 permalink: /course/
+sitemap: false
 ---
-{% include vars.html %}{% include page-head.html %}
-{% include sections/course.html %}
-{% include sections/register.html %}
-{% include more-entries.html %}
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <title>一日覺醒課｜漫琳 Maureen</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="{{ '/courses/awakening/' | absolute_url }}">
+  <meta http-equiv="refresh" content="0; url={{ '/courses/awakening/' | relative_url }}">
+  <script>location.replace('{{ '/courses/awakening/' | relative_url }}' + location.hash);</script>
+</head>
+<body>
+  <p>頁面已搬家，正在前往 <a href="{{ '/courses/awakening/' | relative_url }}">一日覺醒課</a>…</p>
+</body>
+</html>

@@ -161,9 +161,11 @@
     <section class="section section--cream ornament ornament--right" id="about">
       <div class="wrap">
         <div class="about">
-          <figure class="paper-frame reveal"{% if s.about.frame and s.about.frame != empty %} style="background-image: url('{{ s.about.frame | relative_url }}')"{% endif %}>
+          {% if s.about.frame and s.about.frame != empty %}<figure class="paper-frame reveal" style="background-image: url('{{ s.about.frame | relative_url }}')">
             <img src="{{ s.about.photo | relative_url }}" alt="{{ s.about.photo_alt | escape }}" width="380" height="480" loading="lazy">
-          </figure>
+          </figure>{% else %}<figure class="about-photo reveal">
+            <img src="{{ s.about.photo | relative_url }}" alt="{{ s.about.photo_alt | escape }}" loading="lazy">
+          </figure>{% endif %}
           <div class="about__text">
             <div class="reveal">
               <p class="eyebrow" lang="en">{{ s.about.eyebrow | escape }}</p>

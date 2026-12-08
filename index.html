@@ -34,7 +34,7 @@
   {"@context":"https://schema.org","@type":"Person","name":"漫琳 Maureen","jobTitle":"八吉祥音樂工作室創辦人","url":"{{ '/' | absolute_url }}","image":"{{ s.hero.photo | absolute_url }}","worksFor":{"@type":"Organization","name":"八吉祥音樂工作室","url":"{{ s.links.studio_url }}"}}
   </script>
 </head>
-<body id="top">
+<body id="top" class="space-{{ s.layout.spacing | default: 'normal' | escape }}">
   <a class="skip" href="#main">跳至主要內容</a>
 
   <header class="topbar">

@@ -42,7 +42,11 @@ p { margin: 0 0 1.2em; }
 /* ---------- 版面寬度 ---------- */
 .wrap { width: min(1100px, 100% - 40px); margin-inline: auto; }
 .wrap--narrow { width: min(720px, 100% - 40px); }
-.section { position: relative; padding: 88px 0; overflow: hidden; }
+/* 區塊上下間距（後台可選：緊湊／標準／寬鬆），手機會自動縮小 */
+body { --sec-y: 64px; }
+body.space-compact { --sec-y: 44px; }
+body.space-airy { --sec-y: 88px; }
+.section { position: relative; padding: var(--sec-y) 0; overflow: hidden; }
 .section--cream { background: var(--cream); }
 .section--sage { background: var(--sage); }
 .section--forest { background: var(--forest-deep); color: #e8e6dc; }
@@ -630,7 +634,7 @@ p { margin: 0 0 1.2em; }
   .only-narrow { display: inline; }
 }
 @media (max-width: 600px) {
-  .section { padding: 72px 0; }
+  .section { padding: calc(var(--sec-y) * .8) 0; }
   .ornament::before, .ornament::after { width: 88px; height: 88px; opacity: .4; }
   .btn-row .btn { flex: 1 1 100%; }
   .hero .eyebrow { font-size: .78rem; letter-spacing: .16em; }
@@ -655,7 +659,9 @@ p { margin: 0 0 1.2em; }
 }
 @media (min-width: 960px) {
   body { font-size: 17px; }
-  .section { padding: 112px 0; }
+  body { --sec-y: 80px; }
+  body.space-compact { --sec-y: 56px; }
+  body.space-airy { --sec-y: 112px; }
   .hero { padding-top: calc(var(--header-h) + 72px); }
   .hero__grid { grid-template-columns: 1.15fr 1fr; gap: 64px; }
   .hero__photo { width: min(400px, 100%); }

@@ -341,6 +341,20 @@ collections:
               - { name: copyright, label: 版權文字, widget: string }
 
           # ── 以下為網站設定（較少更動）──
+          - name: layout
+            label: 版面間距
+            widget: object
+            required: false
+            fields:
+              - name: spacing
+                label: 各主題區塊之間的距離
+                widget: select
+                required: false
+                default: normal
+                options:
+                  - { label: 緊湊（距離最小）, value: compact }
+                  - { label: 標準（預設）, value: normal }
+                  - { label: 寬鬆（留白最多，原本的樣子）, value: airy }
           - name: sections
             label: 顯示哪些區塊（取消勾選即可暫時隱藏）
             widget: object

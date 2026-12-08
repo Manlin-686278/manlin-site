@@ -176,14 +176,48 @@ p { margin: 0 0 1.2em; }
 .notice__more { color: var(--gold); }
 
 .hero__photo { margin: 0 auto; width: min(380px, 86%); position: relative; }
-.hero__photo::before {
-  content: ""; position: absolute; inset: -12px -12px 12px 12px; border: 1px solid var(--gold);
-  border-radius: 200px 200px 4px 4px; pointer-events: none; z-index: 1;
+
+/* ---------- 照片外框樣式（後台可選）：pf--arch 拱門｜oval 橢圓｜circle 雙金圈｜halo 光環｜gold 古典金角｜soft 無框 ---------- */
+.pf { position: relative; }
+.pf > img {
+  position: relative; z-index: 1; display: block; width: 100%; object-fit: cover; object-position: 50% 30%;
+  box-shadow: 0 18px 40px rgba(47, 46, 41, .14);
 }
-.hero__photo img {
-  position: relative; z-index: 1; width: 100%; aspect-ratio: 388 / 470; object-fit: cover;
-  border-radius: 200px 200px 4px 4px; box-shadow: 0 18px 40px rgba(47, 46, 41, .14);
+.pf::before, .pf::after { content: ""; position: absolute; pointer-events: none; z-index: 1; }
+/* 拱門 */
+.pf--arch > img { aspect-ratio: 388 / 470; border-radius: 999px 999px 4px 4px; }
+.pf--arch::before { inset: -12px -12px 12px 12px; border: 1px solid var(--gold); border-radius: 999px 999px 4px 4px; }
+/* 橢圓：雙層細金線 */
+.pf--oval > img { aspect-ratio: 4 / 5; border-radius: 50%; }
+.pf--oval::before {
+  inset: -12px; border: 1px solid var(--gold); border-radius: 50%;
+  box-shadow: 0 0 0 8px rgba(255, 252, 244, .7), 0 0 0 9px rgba(176, 141, 87, .4);
 }
+/* 圓形：雙金圈 */
+.pf--circle > img { aspect-ratio: 1; border-radius: 50%; }
+.pf--circle::before {
+  inset: -14px; border: 1px solid var(--gold); border-radius: 50%;
+  box-shadow: 0 0 0 8px rgba(255, 252, 244, .7), 0 0 0 9px rgba(176, 141, 87, .4);
+}
+/* 光環：圓形照片＋緩慢旋轉的虛線光環與柔光 */
+.pf--halo > img { aspect-ratio: 1; border-radius: 50%; border: 6px solid #fffaf0; box-shadow: 0 0 0 1px var(--gold-soft), 0 18px 40px rgba(47, 46, 41, .16); }
+.pf--halo::before { inset: -18px; border-radius: 50%; border: 1.5px dashed rgba(176, 141, 87, .6); animation: spin 48s linear infinite; }
+.pf--halo::after { inset: -8%; border-radius: 50%; z-index: 0; background: radial-gradient(circle, rgba(240, 214, 150, .45), transparent 68%); filter: blur(12px); }
+/* 古典金角：米白襯邊＋四角金色角花 */
+.pf--gold > img { aspect-ratio: 4 / 5; border-radius: 3px; border: 10px solid #fffaf0; box-shadow: 0 0 0 1px rgba(176, 141, 87, .55), 0 18px 40px rgba(47, 46, 41, .14); }
+.pf--gold::before { inset: -10px; border: 1px solid rgba(176, 141, 87, .45); border-radius: 4px; }
+.pf--gold::after {
+  inset: -18px; --c: var(--gold);
+  background:
+    linear-gradient(var(--c), var(--c)) left top / 34px 2px, linear-gradient(var(--c), var(--c)) left top / 2px 34px,
+    linear-gradient(var(--c), var(--c)) right top / 34px 2px, linear-gradient(var(--c), var(--c)) right top / 2px 34px,
+    linear-gradient(var(--c), var(--c)) left bottom / 34px 2px, linear-gradient(var(--c), var(--c)) left bottom / 2px 34px,
+    linear-gradient(var(--c), var(--c)) right bottom / 34px 2px, linear-gradient(var(--c), var(--c)) right bottom / 2px 34px;
+  background-repeat: no-repeat;
+}
+/* 無框：整張完整顯示，不裁切 */
+.pf--soft > img { height: auto; aspect-ratio: auto; border-radius: 18px; border: 1px solid rgba(201, 169, 110, .45); }
+@media (prefers-reduced-motion: reduce) { .pf--halo::before { animation: none; } }
 /* 聲波漣漪：照片後方緩慢擴散的金色圓圈 */
 .ripple { position: absolute; left: 50%; top: 42%; width: 120%; aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; }
 .ripple i {
@@ -319,11 +353,8 @@ p { margin: 0 0 1.2em; }
 
 /* ---------- 關於漫琳（鳶尾花紙框） ---------- */
 .about { display: grid; gap: 40px; align-items: start; }
-.about-photo { margin: 0 auto; width: min(400px, 100%); }
-.about-photo img {
-  display: block; width: 100%; height: auto; border-radius: 18px;
-  border: 1px solid rgba(201, 169, 110, .45); box-shadow: 0 18px 44px rgba(47, 46, 41, .14);
-}
+.about-photo { margin: 0 auto; width: min(380px, 88%); }
+.about-photo.pf--soft { width: min(400px, 100%); }
 .paper-frame {
   margin: 0 auto; width: min(380px, 100%); aspect-ratio: 1122 / 1402; position: relative;
   background: center / 100% 100% no-repeat;

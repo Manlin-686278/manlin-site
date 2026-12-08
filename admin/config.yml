@@ -171,6 +171,18 @@ collections:
             collapsed: false
             fields:
               - { name: photo, label: ★ 首屏老師照片（直式，約 4:5；臉放在中間偏上，左右會略為裁切）, widget: image }
+              - name: frame_style
+                label: ★ 照片外框樣式
+                widget: select
+                required: false
+                default: arch
+                options:
+                  - { label: 拱門金線（預設）, value: arch }
+                  - { label: 橢圓雙金線, value: oval }
+                  - { label: 圓形雙金圈, value: circle }
+                  - { label: 圓形旋轉光環, value: halo }
+                  - { label: 古典金角畫框, value: gold }
+                  - { label: 無框（整張完整顯示，不裁切；照片上有文字時建議用這個）, value: soft }
               - { name: photo_alt, label: 照片說明文字（例 漫琳 Maureen 老師）, widget: string }
               - { name: eyebrow, label: 英文小字, widget: string }
               - { name: title_line1, label: 大標題第一行, widget: string }
@@ -222,7 +234,19 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - { name: photo, label: ★ 老師照片（直式；有外框時會裁成橢圓形放在框內，沒有外框時整張完整顯示）, widget: image }
+              - { name: photo, label: ★ 老師照片（直式；選「無框」時整張完整顯示，其他樣式會裁切成框的形狀）, widget: image }
+              - name: frame_style
+                label: ★ 照片外框樣式（若下方有上傳「外框底圖」，會優先用底圖）
+                widget: select
+                required: false
+                default: soft
+                options:
+                  - { label: 無框（整張完整顯示，不裁切；預設）, value: soft }
+                  - { label: 古典金角畫框, value: gold }
+                  - { label: 橢圓雙金線, value: oval }
+                  - { label: 拱門金線, value: arch }
+                  - { label: 圓形雙金圈, value: circle }
+                  - { label: 圓形旋轉光環, value: halo }
               - { name: photo_alt, label: 照片說明文字, widget: string }
               - { name: frame, label: ★ 照片外框底圖（直式約 4:5，中間留空給老師照片；清空則不顯示外框，鳶尾花框檔案為 images/iris-frame.jpg）, widget: image, required: false }
               - { name: card, label: ★ 導師個人簡介圖（橫式，放在資歷下方，點圖可放大；清空即隱藏）, widget: image, required: false }

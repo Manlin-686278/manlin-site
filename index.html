@@ -106,7 +106,7 @@
             </a>
           </div>
         </div>
-        <figure class="hero__photo hero-in" style="--d:2">
+        {% assign hero_pf = s.hero.frame_style | default: "arch" %}<figure class="hero__photo pf pf--{{ hero_pf | escape }} hero-in" style="--d:2">
           <span class="ripple" aria-hidden="true"><i></i><i></i><i></i></span>
           <img src="{{ s.hero.photo | relative_url }}" alt="{{ s.hero.photo_alt | escape }}" width="388" height="470" fetchpriority="high">
         </figure>
@@ -163,7 +163,7 @@
         <div class="about">
           {% if s.about.frame and s.about.frame != empty %}<figure class="paper-frame reveal" style="background-image: url('{{ s.about.frame | relative_url }}')">
             <img src="{{ s.about.photo | relative_url }}" alt="{{ s.about.photo_alt | escape }}" width="380" height="480" loading="lazy">
-          </figure>{% else %}<figure class="about-photo reveal">
+          </figure>{% else %}{% assign about_pf = s.about.frame_style | default: "soft" %}<figure class="about-photo pf pf--{{ about_pf | escape }} reveal">
             <img src="{{ s.about.photo | relative_url }}" alt="{{ s.about.photo_alt | escape }}" loading="lazy">
           </figure>{% endif %}
           <div class="about__text">

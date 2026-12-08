@@ -1,35 +1,4 @@
 {
-  "sections": {
-    "method": true,
-    "studio": true,
-    "course": true,
-    "testimonials": true,
-    "gallery": true,
-    "register": true,
-    "explore": true,
-    "faq": true
-  },
-  "links": {
-    "line_url": "https://lin.ee/Q8XKTw6",
-    "facebook_url": "",
-    "instagram_url": "",
-    "youtube_url": "",
-    "studio_url": "https://bajixiang-studio.github.io/",
-    "email": "maureen686278@gmail.com",
-    "phone": "",
-    "address": ""
-  },
-  "meta": {
-    "title": "漫琳 Maureen｜聲音美學・心靈成長｜以樂為藥，讓祝福有聲",
-    "description": "漫琳 Maureen，八吉祥音樂工作室創辦人。以古典音樂、尼泊爾頌缽、芳香與呼吸靜心，陪伴你放慢步伐、放鬆休息，找回內在的從容。一日聲音美學課程 NT$888。",
-    "og_image": "/images/og-share.jpg"
-  },
-  "buttons": {
-    "line": "加入 LINE 諮詢",
-    "studio": "前往八吉祥音樂工作室",
-    "studio_short": "八吉祥工作室",
-    "register_float": "NT$888｜報名"
-  },
   "hero": {
     "photo": "/images/uploads/3716_0.webp",
     "photo_alt": "海邊的頌缽放鬆空間",
@@ -89,9 +58,12 @@
     ]
   },
   "about": {
-    "photo": "/images/maureen.jpg",
+    "photo": "/images/uploads/3999.webp",
     "photo_alt": "漫琳 Maureen 老師的照片",
-    "frame": "/images/iris-frame.jpg",
+    "frame": "",
+    "card": "",
+    "card_alt": "漫琳老師導師個人簡介圖：現任與身分、學歷與專業證照、專長領域",
+    "card_caption": "導師個人簡介（點圖可放大）",
     "eyebrow": "Meet Maureen",
     "heading": "漫琳老師",
     "subheading": "讓藝術成為生命的祝福",
@@ -134,10 +106,7 @@
         ]
       }
     ],
-    "note": "上述為導師提供之學經歷；不代表具台灣心理師或醫事人員執業資格。",
-    "card": "/images/profile-card.jpg",
-    "card_alt": "漫琳老師導師個人簡介圖：現任與身分、學歷與專業證照、專長領域",
-    "card_caption": "導師個人簡介（點圖可放大）"
+    "note": "上述為導師提供之學經歷；不代表具台灣心理師或醫事人員執業資格。"
   },
   "studio": {
     "eyebrow": "Eight Auspicious",
@@ -255,10 +224,41 @@
     ]
   },
   "footer": {
-    "name": "八吉祥音樂工作室",
+    "name": "漫琳｜聲音美學",
     "motto": "以樂為藥，讓祝福有聲。\n讓愛傳遞，心心相印連結；感恩大地，時時當下覺醒。",
     "motto_en": "Return to Balance · Return to Nature · Return to Your Soul",
     "disclaimer": "音樂頻率與芳香放鬆體驗屬於輔助性身心健康照護，不替代專業醫療、心理治療或藥物治療；特定音頻的醫療功效仍有待科學研究驗證。如有身心健康上的疑慮，請諮詢合格的醫師或心理師。",
     "copyright": "© 2026 漫琳 Maureen・八吉祥音樂工作室 All Rights Reserved."
+  },
+  "sections": {
+    "method": true,
+    "studio": true,
+    "course": true,
+    "testimonials": true,
+    "gallery": true,
+    "register": true,
+    "explore": true,
+    "faq": true
+  },
+  "links": {
+    "line_url": "https://lin.ee/Q8XKTw6",
+    "facebook_url": "",
+    "instagram_url": "",
+    "youtube_url": "",
+    "studio_url": "https://bajixiang-studio.github.io/",
+    "email": "maureen686278@gmail.com",
+    "phone": "",
+    "address": ""
+  },
+  "meta": {
+    "title": "漫琳 Maureen｜聲音美學・心靈成長｜以樂為藥，讓祝福有聲",
+    "description": "漫琳 Maureen，八吉祥音樂工作室創辦人。以古典音樂、尼泊爾頌缽、芳香與呼吸靜心，陪伴你放慢步伐、放鬆休息，找回內在的從容。一日聲音美學課程 NT$888。",
+    "og_image": "/images/og-share.jpg"
+  },
+  "buttons": {
+    "line": "加入 LINE 諮詢",
+    "studio": "前往八吉祥音樂工作室",
+    "studio_short": "八吉祥工作室",
+    "register_float": "NT$888｜報名"
   }
 }

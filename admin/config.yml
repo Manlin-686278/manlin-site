@@ -567,6 +567,8 @@ collections:
                   - { name: image, label: 插圖（留空則用預設的金色拱窗插圖；自己上傳建議直式約 6:7、背景透明或淺色）, widget: image, required: false }
                   - { name: title, label: 標題, widget: string }
                   - { name: text, label: 說明, widget: text }
+                  - { name: signup_url, label: 「所有課程」頁的報名連結（留空＝開啟 LINE 官方帳號；日後有線上預約／付款網址可貼這裡）, widget: string, required: false }
+                  - { name: button, label: 報名按鈕文字（留空＝「我要報名」）, widget: string, required: false }
               - { name: faq_heading, label: 常見問題標題, widget: string }
               - name: faq
                 label: 常見問題

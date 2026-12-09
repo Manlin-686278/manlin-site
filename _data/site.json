@@ -273,7 +273,8 @@
   "meta": {
     "title": "漫琳 Maureen｜聲音美學・心靈成長｜以樂為藥，讓祝福有聲",
     "description": "漫琳 Maureen，八吉祥音樂工作室創辦人。以古典音樂、尼泊爾頌缽、芳香與呼吸靜心，陪伴你放慢步伐、放鬆休息，找回內在的從容。一日聲音美學課程開放報名。",
-    "og_image": "/images/og-share.jpg"
+    "og_image": "/images/og-share.jpg",
+    "share_suffix": "?v=2"
   },
   "buttons": {
     "line": "加入 LINE 諮詢",

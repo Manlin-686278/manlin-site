@@ -664,6 +664,7 @@ collections:
               - { name: title, label: 網頁標題（瀏覽器分頁、搜尋結果、LINE 分享標題）, widget: string }
               - { name: description, label: 網站簡介（搜尋結果、LINE 分享說明，約 80 字）, widget: text }
               - { name: og_image, label: ★ LINE／Facebook 分享預覽圖（橫式約 1200×630；重要內容放中間，LINE 會裁掉上下或左右）, widget: image }
+              - { name: share_suffix, label: 首頁分享版本（目前 ?v=2；更換分享圖後改成 ?v=3、?v=4…，LINE 才會抓新圖；留空＝不加）, widget: string, required: false }
 
           - name: buttons
             label: 按鈕文字

@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{{ doc_title | escape }}</title>
   <meta name="description" content="{{ doc_desc | escape }}">
-  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {% capture page_abs %}{{ page.url | absolute_url }}{% endcapture %}{% assign share_sfx = s.meta.share_suffix | strip %}{% if page.url == '/' and share_sfx and share_sfx != empty %}{% capture page_abs %}{{ page.url | absolute_url }}{{ share_sfx }}{% endcapture %}{% endif %}
+  <link rel="canonical" href="{{ page_abs }}">
   <meta name="theme-color" content="#F7F3EA">
 
   <meta property="og:type" content="website">
@@ -13,7 +14,7 @@
   <meta property="og:site_name" content="漫琳 Maureen">
   <meta property="og:title" content="{{ doc_title | escape }}">
   <meta property="og:description" content="{{ doc_desc | escape }}">
-  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:url" content="{{ page_abs }}">
   <meta property="og:image" content="{{ og_img | absolute_url }}?v={{ ver }}">
   <meta property="og:image:alt" content="{{ s.meta.title | escape }}">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,6 +29,8 @@
   <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}?v={{ ver }}">
   {% if page.page_css %}<link rel="stylesheet" href="{{ page.page_css | relative_url }}?v={{ ver }}">{% endif %}
   <script>document.documentElement.classList.add('js')</script>
+  {% if page.url == '/' and share_sfx and share_sfx != empty %}<script>/* 首頁網址自動加上分享版本，讓 LINE 抓到最新的分享預覽圖 */
+  (function(){var s='{{ share_sfx | escape }}';if(location.pathname==='/'&&!location.search&&history.replaceState){history.replaceState(null,'','/'+s+location.hash);}})();</script>{% endif %}
 
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"漫琳 Maureen","jobTitle":"八吉祥音樂工作室創辦人","url":"{{ '/' | absolute_url }}","image":"{{ s.hero.photo | absolute_url }}","worksFor":{"@type":"Organization","name":"八吉祥音樂工作室","url":"{{ s.links.studio_url }}"}}

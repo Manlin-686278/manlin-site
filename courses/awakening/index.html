@@ -114,7 +114,11 @@ cta_href: "#register"
         <span class="aw-rule" aria-hidden="true"></span>
       </header>
       <ul class="aw-gallery">
-        {% for x in a.experiences.items %}<li class="aw-gallery__item aw-fade" style="--d:{{ forloop.index0 }}"><img src="{{ x.image | relative_url }}" alt="{{ x.image_alt | escape }}" loading="lazy" width="600" height="600"></li>
+        {% for x in a.experiences.items %}<li class="aw-gallery__item aw-fade" style="--d:{{ forloop.index0 }}">
+          <figure class="aw-gallery__img"><img src="{{ x.image | relative_url }}" alt="{{ x.image_alt | escape }}" loading="lazy" width="600" height="600"></figure>
+          <h3 class="aw-gallery__title">{{ x.title | escape }}</h3>
+          {% if x.en and x.en != empty %}<p class="aw-gallery__en" lang="en">{{ x.en | escape }}</p>{% endif %}
+        </li>
         {% endfor %}
       </ul>
     </div>

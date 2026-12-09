@@ -310,7 +310,7 @@ collections:
                   - { name: text, label: 說明（一句意境即可，細節請留在課堂上）, widget: string }
               - { name: note, label: 下方提示句（例：細節將在課程當天揭曉）, widget: string, required: false }
           - name: experiences
-            label: 6. 四大精品沉浸式體驗（網頁只顯示照片）
+            label: 6. 四大精品沉浸式體驗（網頁顯示照片＋標題）
             widget: object
             fields:
               - { name: eyebrow, label: 英文標題, widget: string }
@@ -320,8 +320,8 @@ collections:
                 widget: list
                 summary: "{{fields.title}}"
                 fields:
-                  - { name: title, label: 標題（內部辨識用，網頁不顯示）, widget: string }
-                  - { name: en, label: 英文（網頁不顯示）, widget: string, required: false }
+                  - { name: title, label: 標題（顯示在照片下方）, widget: string }
+                  - { name: en, label: 英文小字（顯示在標題下方，可留空）, widget: string, required: false }
                   - { name: text, label: 說明（網頁不顯示）, widget: text, required: false }
                   - { name: image, label: ★ 照片（會裁成直式，手機上為正方形）, widget: image }
                   - { name: image_alt, label: 圖片描述, widget: string }

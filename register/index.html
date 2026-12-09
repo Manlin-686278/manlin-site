@@ -1,0 +1,26 @@
+---
+layout: null
+permalink: /register/
+sitemap: false
+---
+{% comment %}短網址：/register/ 直接跳到一日覺醒課報名表，給 LINE 圖文選單、訊息使用{% endcomment %}
+{% assign target = '/courses/awakening/#register' | relative_url %}<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>一日覺醒課報名表｜漫琳 Maureen</title>
+<meta property="og:title" content="一日覺醒課・線上報名">
+<meta property="og:description" content="漫琳聲音美學・一日覺醒課，點開即可填寫報名表。">
+<meta property="og:image" content="{{ '/images/og-share.jpg' | absolute_url }}">
+<link rel="canonical" href="{{ target | absolute_url }}">
+<meta http-equiv="refresh" content="0; url={{ target }}">
+<script>location.replace('{{ target }}');</script>
+<style>body{font-family:serif;background:#F7F3EA;color:#2F2E29;text-align:center;padding:30vh 20px}a{color:#8E6B3A}</style>
+</head>
+<body>
+<p>正在前往報名表…</p>
+<p><a href="{{ target }}">如果沒有自動跳轉，請點這裡</a></p>
+</body>
+</html>

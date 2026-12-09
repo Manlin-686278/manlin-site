@@ -64,6 +64,12 @@
     };
     goHash();
     window.addEventListener('load', function () { goHash(); setTimeout(goHash, 400); });
+    // 上方照片陸續載入會把目標往下推：頁面高度變動時持續對齊，最多 6 秒或使用者自己滑動為止
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(function () { goHash(); });
+      ro.observe(document.body);
+      setTimeout(function () { ro.disconnect(); }, 6000);
+    }
   }
 
   // 導覽列：標示目前看到的區塊

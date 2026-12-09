@@ -848,6 +848,7 @@ body.space-airy { --sec-y: 88px; }
   .hero__photo { width: min(400px, 100%); }
   .highlights { margin-top: 80px; }
   .cards--4 { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .cards--4:has(> li:nth-child(5)) { grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 980px; margin-inline: auto; }
   .freqs { grid-template-columns: repeat(4, 1fr); gap: 22px; }
   .card { padding: 30px 24px 26px; }
   .about { grid-template-columns: 380px 1fr; gap: 64px; }

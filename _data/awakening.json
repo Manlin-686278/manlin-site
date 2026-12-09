@@ -168,7 +168,7 @@
     "eyebrow": "Reservation",
     "heading": "預約您的覺醒之旅",
     "intro": "請留下您的聯絡方式，我們將於確認後與您聯繫。標示 * 為必填欄位。",
-    "endpoint": "",
+    "endpoint": "https://script.google.com/macros/s/AKfycbz0osCMbcDDuG-ZklKutgyy0reSfdpNFvHINccvTv7vXfY8ygwGyBOi4U7maihXdzCeAA/exec",
     "goals_placeholder": "例如：想好好休息一天、想認識頌缽與香氣、想重新整理自己……",
     "no_session_label": "下一梯次（公告後優先通知我）",
     "consent": "我已閱讀並同意下方「隱私權政策」，同意漫琳聲音美學為課程聯繫與報名作業蒐集、處理及使用上述個人資料。",

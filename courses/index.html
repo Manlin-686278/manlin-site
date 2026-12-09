@@ -1,0 +1,68 @@
+---
+# 所有課程・報名入口（可放到 LINE@「預約課程」選單）。文字請到後台「所有課程頁」修改；六個課程卡片沿用「探索更多」的卡片。
+layout: default
+key: courses
+title: 所有課程
+description: 漫琳聲音美學所有課程與個人服務：一日覺醒課、七脈輪深度頌缽課、星座命盤、靈魂內在探索、卡巴拉生命樹、塔羅流年與情緒調香，線上報名與 LINE 預約。
+permalink: /courses/
+---
+{% include vars.html %}{% assign hub = site.data.courses_hub %}{% assign a = site.data.awakening %}{% for e in h.entries %}{% if e.link == '/courses/awakening/' %}{% assign aw_entry = e %}{% endif %}{% endfor %}
+{% include page-head.html %}
+
+    <section class="section hub" aria-label="課程列表">
+      <div class="wrap">
+        {% if hub.lead and hub.lead != empty %}<p class="hub__lead reveal">{{ hub.lead | escape }}</p>{% endif %}
+
+        <!-- 精選：一日覺醒課 -->
+        <article class="hub-feature reveal">
+          <a class="hub-feature__img" href="{{ '/courses/awakening/' | relative_url }}" tabindex="-1" aria-hidden="true">
+            <img src="{{ a.hero.image | relative_url }}" alt="" width="640" height="440" loading="lazy">
+          </a>
+          <div class="hub-feature__body">
+            <p class="eyebrow" lang="en">{{ hub.featured_eyebrow | escape }}</p>
+            <h2>{{ a.info.heading | default: a.hero.title | escape }}</h2>
+            <p class="hub-feature__sub">{{ a.hero.subtitle | escape }}</p>
+            {% if aw_entry.text and aw_entry.text != empty %}<p>{{ aw_entry.text | escape }}</p>{% endif %}
+            <ul class="hub-feature__meta">
+              {% for r in a.info.rows %}{% if forloop.index <= 3 %}<li><span>{{ r.label | escape }}</span>{{ r.value | escape }}</li>{% endif %}{% endfor %}
+              {% if a.info.price and a.info.price != empty %}<li><span>{{ a.info.price_label | default: '費用' | escape }}</span><strong>{{ a.info.price | escape }}</strong></li>{% endif %}
+            </ul>
+            <div class="btn-row">
+              <a class="btn btn--gold" href="{{ '/courses/awakening/#register' | relative_url }}">{{ hub.featured_button_signup | escape }}</a>
+              <a class="btn btn--outline" href="{{ '/courses/awakening/' | relative_url }}">{{ hub.featured_button_more | escape }}</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 其他課程（沿用「探索更多」卡片） -->
+        <header class="heading reveal hub__heading">
+          <p class="eyebrow" lang="en">{{ hub.list_eyebrow | escape }}</p>
+          <h2>{{ hub.list_heading | escape }}</h2>
+        </header>
+        <ul class="hub-list">
+          {% for e in s.explore.items %}{% assign su = e.signup_url | default: s.links.line_url %}{% assign bt = e.button | default: hub.button %}<li class="hub-card reveal" style="--i:{{ forloop.index0 }}">
+            {% if e.image and e.image != empty %}<div class="hub-card__img"><img src="{{ e.image | relative_url }}?v={{ ver }}" alt="" width="300" height="300" loading="lazy"></div>{% endif %}
+            <div class="hub-card__body">
+              <h3>{{ e.title | escape }}</h3>
+              <p>{{ e.text | escape }}</p>
+              {% if su and su != empty %}<a class="btn btn--gold btn--small" href="{{ su }}" target="_blank" rel="noopener">{{ bt | escape }}<span class="visually-hidden">：{{ e.title | escape }}（{{ hub.button_note | escape }}）</span></a>
+              <small class="hub-card__note">{{ hub.button_note | escape }}</small>{% endif %}
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+
+        <!-- 報名流程 -->
+        {% if hub.steps %}<div class="hub-steps reveal">
+          <header class="heading">
+            <p class="eyebrow" lang="en">{{ hub.steps_eyebrow | escape }}</p>
+            <h2>{{ hub.steps_heading | escape }}</h2>
+          </header>
+          <ol>
+            {% for st in hub.steps %}<li><span class="hub-steps__no">{{ forloop.index }}</span><h3>{{ st.title | escape }}</h3><p>{{ st.text | escape }}</p></li>
+            {% endfor %}
+          </ol>
+        </div>{% endif %}
+      </div>
+    </section>
+{% include more-entries.html %}

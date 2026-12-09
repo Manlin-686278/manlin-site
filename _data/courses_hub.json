@@ -1,0 +1,18 @@
+{
+  "lead": "找到適合自己的課程，點「我要報名」，就能在 LINE 與漫琳老師確認時段與付款方式。",
+  "featured_eyebrow": "Signature Course",
+  "featured_button_more": "了解課程內容",
+  "featured_button_signup": "我要報名",
+  "list_eyebrow": "Courses & Sessions",
+  "list_heading": "更多課程與個人服務",
+  "button": "我要報名",
+  "button_note": "開啟 LINE 預約時段",
+  "steps_eyebrow": "How to Join",
+  "steps_heading": "報名流程",
+  "steps": [
+    { "title": "選擇課程", "text": "在本頁挑選想參加的課程，點「我要報名」。" },
+    { "title": "LINE 確認時段", "text": "在 LINE 與老師確認梯次、時間與人數。" },
+    { "title": "完成付款", "text": "由工作室提供付款方式，完成後即為您保留名額。" },
+    { "title": "期待相見", "text": "上課前會再提醒時間、地點與注意事項。" }
+  ]
+}

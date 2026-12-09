@@ -290,8 +290,8 @@ collections:
                 fields:
                   - { name: title, label: 標題, widget: string }
                   - { name: en, label: 英文, widget: string }
-                  - { name: tagline, label: 小標, widget: string }
-                  - { name: text, label: 說明, widget: text }
+                  - { name: tagline, label: 小標（目前網頁不顯示）, widget: string, required: false }
+                  - { name: text, label: 說明（目前網頁不顯示）, widget: text, required: false }
                   - { name: image, label: 圖片（直式或正方形，上方會裁成拱門形）, widget: image }
                   - { name: image_alt, label: 圖片描述, widget: string }
           - name: journey
@@ -310,7 +310,7 @@ collections:
                   - { name: text, label: 說明（一句意境即可，細節請留在課堂上）, widget: string }
               - { name: note, label: 下方提示句（例：細節將在課程當天揭曉）, widget: string, required: false }
           - name: experiences
-            label: 5. 四大精品沉浸式體驗（左右交錯大圖）
+            label: 6. 四大精品沉浸式體驗（網頁只顯示照片）
             widget: object
             fields:
               - { name: eyebrow, label: 英文標題, widget: string }
@@ -320,10 +320,10 @@ collections:
                 widget: list
                 summary: "{{fields.title}}"
                 fields:
-                  - { name: title, label: 標題, widget: string }
-                  - { name: en, label: 英文, widget: string }
-                  - { name: text, label: 說明, widget: text }
-                  - { name: image, label: ★ 大圖（橫式 4:3；茶席與書寫目前是插畫，有實拍照片時請替換）, widget: image }
+                  - { name: title, label: 標題（內部辨識用，網頁不顯示）, widget: string }
+                  - { name: en, label: 英文（網頁不顯示）, widget: string, required: false }
+                  - { name: text, label: 說明（網頁不顯示）, widget: text, required: false }
+                  - { name: image, label: ★ 照片（會裁成直式，手機上為正方形）, widget: image }
                   - { name: image_alt, label: 圖片描述, widget: string }
           - name: teacher
             label: 6. 關於漫琳老師

@@ -80,7 +80,7 @@ cta_href: "#register"
       </header>
       <ol class="aw-timeline">
         {% for t in a.journey.steps %}<li class="aw-step aw-fade">
-          <time class="aw-step__time">{{ t.time | escape }}</time>
+          <span class="aw-step__time" lang="en">{{ t.time | escape }}</span>
           <span class="aw-step__dot" aria-hidden="true"></span>
           <div class="aw-step__body">
             <h3>{{ t.title | escape }}</h3>
@@ -89,6 +89,7 @@ cta_href: "#register"
         </li>
         {% endfor %}
       </ol>
+      {% if a.journey.note and a.journey.note != empty %}<p class="aw-journey__note aw-fade">{{ a.journey.note | escape }}</p>{% endif %}
     </div>
   </section>
 

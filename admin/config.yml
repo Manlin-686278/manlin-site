@@ -295,19 +295,20 @@ collections:
                   - { name: image, label: 圖片（直式或正方形，上方會裁成拱門形）, widget: image }
                   - { name: image_alt, label: 圖片描述, widget: string }
           - name: journey
-            label: 4. 一日旅程時間軸
+            label: 4. 一日旅程（為保留神秘感，建議只寫意境、不寫詳細時間與做法）
             widget: object
             fields:
               - { name: eyebrow, label: 英文標題, widget: string }
               - { name: heading, label: 中文標題, widget: string }
               - name: steps
-                label: 流程（可拖曳調整順序）
+                label: 旅程階段（可拖曳調整順序）
                 widget: list
                 summary: "{{fields.time}} {{fields.title}}"
                 fields:
-                  - { name: time, label: 時間（例 10:00－10:30）, widget: string }
+                  - { name: time, label: 左側小字（例 Morning／Noon／Afternoon／Dusk）, widget: string }
                   - { name: title, label: 標題, widget: string }
-                  - { name: text, label: 說明, widget: string }
+                  - { name: text, label: 說明（一句意境即可，細節請留在課堂上）, widget: string }
+              - { name: note, label: 下方提示句（例：細節將在課程當天揭曉）, widget: string, required: false }
           - name: experiences
             label: 5. 四大精品沉浸式體驗（左右交錯大圖）
             widget: object

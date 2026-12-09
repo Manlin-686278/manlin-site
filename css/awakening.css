@@ -125,6 +125,8 @@ html { scroll-behavior: smooth; }
 .aw-step__dot { position: absolute; left: 136px; top: 7px; width: 11px; height: 11px; translate: -50% 0; rotate: 45deg; background: var(--aw-night); border: 1px solid var(--aw-gold); box-shadow: 0 0 0 4px rgba(200, 173, 119, .12); }
 .aw-step__body h3 { font-family: var(--aw-serif); font-weight: 600; font-size: 1.12rem; letter-spacing: .14em; color: #FBF6EA; margin: 0 0 .35em; }
 .aw-step__body p { margin: 0; color: rgba(233, 228, 216, .82); line-height: 1.9; font-size: .95rem; }
+.aw-step__time:lang(en) { font-style: italic; font-size: 1.15rem; letter-spacing: .06em; }
+.aw-journey__note { text-align: center; margin: 18px auto 0; max-width: 34em; color: var(--aw-gold); font-family: var(--aw-serif); letter-spacing: .14em; line-height: 1.9; }
 @media (max-width: 560px) {
   .aw-timeline::before { left: 6px; }
   .aw-step { grid-template-columns: 1fr; padding-left: 30px; }

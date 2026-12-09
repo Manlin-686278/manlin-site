@@ -19,13 +19,14 @@ const CONFIG = {
   SEND_CONFIRMATION: true,                  // 是否寄確認信給學員
   BRAND: '漫琳 Maureen｜聲音美學・心靈成長',
   COURSE: '一日覺醒課',
-  CONTACT: '聯絡電話 0933-925-931｜LINE ID maureen686278',
+  CONTACT: '聯絡電話 0933-925-931｜LINE 諮詢 https://lin.ee/N9G8Po4',
+  STATS_SHEET: '報名統計',
 };
 
 const REG_HEADERS = ['送出時間', '狀態', '梯次', '姓名', '手機', '電子郵件', 'LINE ID', '人數', '希望獲得', '備註', '個資同意', '來源頁面'];
 const SESSION_HEADERS = ['梯次（要和網站上的梯次文字完全相同）', '名額（人）', '開放報名（是／否）'];
 
-/** 第一次使用：在 Apps Script 編輯器選這個函式按「執行」，會自動建立兩張工作表 */
+/** 第一次使用：在 Apps Script 編輯器選這個函式按「執行」，會自動建立三張工作表（報名名單、梯次名額、報名統計） */
 function setup() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let reg = ss.getSheetByName(CONFIG.REG_SHEET) || ss.insertSheet(CONFIG.REG_SHEET);
@@ -36,6 +37,45 @@ function setup() {
     ses.appendRow(['（範例）2026/1/10（六） 10:00-18:00｜台北', 12, '是']);
     ses.setFrozenRows(1);
   }
+  if (!ss.getSheetByName(CONFIG.STATS_SHEET)) buildStats_(ss);
+}
+
+/**
+ * 「報名統計」工作表：全部用公式自動計算，有人報名就會即時更新，不需要手動整理。
+ * 想重新產生（例如不小心改壞了）：刪掉這張工作表，再執行一次 setup。
+ */
+function buildStats_(ss) {
+  const st = ss.insertSheet(CONFIG.STATS_SHEET, 0);
+  const R = "'" + CONFIG.REG_SHEET + "'!";
+  const S = "'" + CONFIG.SESSION_SHEET + "'!";
+  st.getRange('A1').setValue('一日覺醒課・報名統計（自動計算，請勿在此輸入資料）');
+  st.getRange('A1').setFontSize(14).setFontWeight('bold');
+
+  const summary = [
+    ['總報名筆數', '=COUNTIF(' + R + 'D2:D,"?*")'],
+    ['正取人數', '=SUMIFS(' + R + 'H2:H,' + R + 'B2:B,"正取")'],
+    ['候補人數', '=SUMIFS(' + R + 'H2:H,' + R + 'B2:B,"候補")'],
+    ['已取消筆數', '=COUNTIF(' + R + 'B2:B,"已取消")'],
+    ['今天新報名（筆）', '=COUNTIFS(' + R + 'A2:A,">="&TODAY())'],
+    ['最近 7 天新報名（筆）', '=COUNTIFS(' + R + 'A2:A,">="&(TODAY()-6))'],
+  ];
+  st.getRange(3, 1, summary.length, 2).setValues(summary.map(function (r) { return [r[0], '']; }));
+  summary.forEach(function (r, i) { st.getRange(3 + i, 2).setFormula(r[1]); });
+  st.getRange(3, 1, summary.length, 1).setFontWeight('bold');
+
+  const top = 11;
+  st.getRange(top - 1, 1).setValue('各梯次統計').setFontWeight('bold').setFontSize(12);
+  st.getRange(top, 1, 1, 6).setValues([['梯次', '正取人數', '候補人數', '名額', '剩餘名額', '報名筆數']]).setFontWeight('bold');
+  const a = 'A' + (top + 1) + ':A';
+  st.getRange(top + 1, 1).setFormula('=IFERROR(SORT(UNIQUE(FILTER(' + R + 'C2:C,' + R + 'C2:C<>""))),"（尚無報名）")');
+  st.getRange(top + 1, 2).setFormula('=ARRAYFORMULA(IF(' + a + '="","",IFERROR(SUMIFS(' + R + 'H2:H,' + R + 'C2:C,' + a + ',' + R + 'B2:B,"正取"),0)))');
+  st.getRange(top + 1, 3).setFormula('=ARRAYFORMULA(IF(' + a + '="","",IFERROR(SUMIFS(' + R + 'H2:H,' + R + 'C2:C,' + a + ',' + R + 'B2:B,"候補"),0)))');
+  st.getRange(top + 1, 4).setFormula('=ARRAYFORMULA(IF(' + a + '="","",IFERROR(VLOOKUP(' + a + ',' + S + 'A2:B,2,FALSE),"")))');
+  st.getRange(top + 1, 5).setFormula('=ARRAYFORMULA(IF((' + a + '="")+(D' + (top + 1) + ':D=""),"",D' + (top + 1) + ':D-B' + (top + 1) + ':B))');
+  st.getRange(top + 1, 6).setFormula('=ARRAYFORMULA(IF(' + a + '="","",COUNTIFS(' + R + 'C2:C,' + a + ',' + R + 'B2:B,"<>已取消")))');
+  st.setColumnWidth(1, 300);
+  st.setFrozenRows(1);
+  return st;
 }
 
 function doGet() {

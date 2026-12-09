@@ -47,6 +47,25 @@
   }, { passive: true });
   onScroll();
 
+  // 從其他頁點進「#報名表」這類連結時，確實捲到該區塊（長頁面的圖片、字型載入後位置會變，瀏覽器有時停在最上方）
+  if (location.hash.length > 1) {
+    var userMoved = false;
+    var markMoved = function () { userMoved = true; };
+    ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, markMoved, { once: true, passive: true }); });
+    var goHash = function () {
+      if (userMoved) return;
+      var id = decodeURIComponent(location.hash.slice(1));
+      var t = document.getElementById(id);
+      if (!t) return;
+      var prev = doc.style.scrollBehavior;
+      doc.style.scrollBehavior = 'auto';
+      t.scrollIntoView({ block: 'start' });
+      doc.style.scrollBehavior = prev;
+    };
+    goHash();
+    window.addEventListener('load', function () { goHash(); setTimeout(goHash, 400); });
+  }
+
   // 導覽列：標示目前看到的區塊
   if (io && nav) {
     var links = {};

@@ -182,6 +182,7 @@ collections:
                   - { label: 聲音美學, value: /method/ }
                   - { label: 關於漫琳, value: /about/ }
                   - { label: 一日覺醒課, value: /courses/awakening/ }
+                  - { label: 所有課程, value: /courses/ }
                   - { label: 探索更多, value: /explore/ }
               - { name: icon, label: 圖示（可換成老師自己的圖，建議正方形 PNG/SVG）, widget: image }
           - { name: more_heading, label: 各小頁面下方「繼續探索」標題, widget: string }
@@ -222,6 +223,30 @@ collections:
                   - { label: 頌缽, value: bowl }
                   - { label: 愛心, value: heart }
           - { name: note, label: 下方提醒（建議保留）, widget: string }
+
+      - name: courses_hub
+        label: 所有課程頁（/courses/，可放到 LINE@「預約課程」選單）
+        file: _data/courses_hub.json
+        format: json
+        editor: { preview: false }
+        fields:
+          - { name: lead, label: 頁首說明, widget: text }
+          - { name: featured_eyebrow, label: 精選課程英文小字, widget: string }
+          - { name: featured_button_signup, label: 精選課程「報名」按鈕文字, widget: string }
+          - { name: featured_button_more, label: 精選課程「了解內容」按鈕文字, widget: string }
+          - { name: list_eyebrow, label: 課程列表英文小字, widget: string }
+          - { name: list_heading, label: 課程列表標題（卡片內容請到「網站內容 → 探索更多」修改）, widget: string }
+          - { name: button, label: 卡片報名按鈕預設文字, widget: string }
+          - { name: button_note, label: 按鈕下方小字, widget: string }
+          - { name: steps_eyebrow, label: 報名流程英文小字, widget: string }
+          - { name: steps_heading, label: 報名流程標題, widget: string }
+          - name: steps
+            label: 報名流程步驟
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: 標題, widget: string }
+              - { name: text, label: 說明, widget: string }
 
       - name: awakening
         label: 一日覺醒課（課程頁 /courses/awakening/）

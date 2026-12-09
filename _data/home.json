@@ -33,6 +33,13 @@
       "icon": "/images/icons/course.svg"
     },
     {
+      "title": "所有課程",
+      "en": "All Courses",
+      "text": "一日覺醒課與各式課程、個人服務，一頁看完並線上報名。",
+      "link": "/courses/",
+      "icon": "/images/icons/courses.svg"
+    },
+    {
       "title": "探索更多",
       "en": "Explore More",
       "text": "脈輪頌缽、星盤塔羅、生命樹與芳香指引。",

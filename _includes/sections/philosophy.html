@@ -8,6 +8,10 @@
         <p class="lead reveal">{{ s.philosophy.lead | escape | newline_to_br }}</p>
         {% if page.key != 'home' %}{% for p in s.philosophy.paragraphs %}<p class="reveal">{{ p | escape }}</p>
         {% endfor %}{% endif %}
+        {% if page.key != 'home' and s.philosophy.figures and s.philosophy.figures != empty %}<div class="figures reveal">
+          {% if s.philosophy.figures_heading and s.philosophy.figures_heading != empty %}<p class="figures__heading">{{ s.philosophy.figures_heading | escape }}</p>{% endif %}
+          <ul class="figures__list">{% for f in s.philosophy.figures %}<li><img src="{{ f.image | relative_url }}?v={{ ver }}" alt="{{ f.name | escape }}" width="200" height="200" loading="lazy"><b>{{ f.name | escape }}</b><span>{{ f.text | escape }}</span></li>{% endfor %}</ul>
+        </div>{% endif %}
         <blockquote class="quote reveal">
           <p>{{ s.philosophy.quote | escape | newline_to_br }}</p>
           <footer>{{ s.philosophy.quote_sign | escape }}</footer>

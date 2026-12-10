@@ -7,7 +7,7 @@
         </header>
         {% for p in mi.paragraphs %}<p class="mission__p reveal">{{ p | escape }}</p>
         {% endfor %}
-        {% if mi.pillars and mi.pillars != empty %}<ul class="mission__pillars reveal">{% for x in mi.pillars %}<li><span class="mission__col" aria-hidden="true"></span>{{ x | escape }}</li>{% endfor %}</ul>{% endif %}
+        {% if mi.pillars and mi.pillars != empty %}<ul class="mission__pillars reveal">{% for x in mi.pillars %}<li>{% if x.icon and x.icon != empty %}<img class="mission__icon" src="{{ x.icon | relative_url }}?v={{ ver }}" alt="" width="120" height="120" loading="lazy">{% else %}<span class="mission__col" aria-hidden="true"></span>{% endif %}{{ x.text | escape }}</li>{% endfor %}</ul>{% endif %}
         {% if mi.motto and mi.motto != empty %}<p class="mission__motto reveal">{{ mi.motto | escape }}</p>{% endif %}
         {% if mi.motto_en and mi.motto_en != empty %}<p class="mission__en reveal" lang="en">{{ mi.motto_en | escape }}</p>{% endif %}
         {% include sec-more.html link="/philosophy/" %}

@@ -9,42 +9,42 @@
       "en": "Ancient Greek Wisdom",
       "text": "追尋古希臘的療癒智慧，古老身心涵養理念的當代復興。",
       "link": "/philosophy/",
-      "icon": "/images/senses/sight.svg"
+      "icon": "/images/greek/nav-philosophy.jpg"
     },
     {
       "title": "五感療癒系統",
       "en": "Five-Sense Wellness",
       "text": "聽覺、嗅覺、味覺、觸覺、視覺，五感交融的生活美學。",
       "link": "/method/",
-      "icon": "/images/senses/hearing.svg"
+      "icon": "/images/greek/nav-method.jpg"
     },
     {
       "title": "關於漫琳",
       "en": "Meet Maureen",
       "text": "聲音美學家・古希臘愛琴海五感療癒系統創始人，長笛演奏與樂團指揮雙碩士。",
       "link": "/about/",
-      "icon": "/images/icons/about.svg"
+      "icon": "/images/greek/nav-about.jpg"
     },
     {
       "title": "一日課程",
       "en": "One Day Workshop",
       "text": "給自己一天，重新聽見內在的聲音，零基礎也歡迎。",
       "link": "/courses/awakening/",
-      "icon": "/images/icons/course.svg"
+      "icon": "/images/greek/nav-course.jpg"
     },
     {
       "title": "所有課程",
       "en": "All Courses",
       "text": "一日覺醒課與各式課程、個人服務，一頁看完並線上報名。",
       "link": "/courses/",
-      "icon": "/images/icons/courses.svg"
+      "icon": "/images/greek/nav-courses.jpg"
     },
     {
       "title": "探索更多",
       "en": "Explore More",
       "text": "脈輪頌缽、星盤塔羅、生命樹與芳香指引。",
       "link": "/explore/",
-      "icon": "/images/icons/explore.svg"
+      "icon": "/images/greek/nav-explore.jpg"
     }
   ],
   "more_heading": "繼續探索",
@@ -53,5 +53,6 @@
   "consult_button": "免費諮詢・最新課程活動",
   "consult_url": "",
   "shop_label": "漫琳嚴選好物",
-  "shop_url": "https://lin.ee/umhJeul"
+  "shop_url": "https://lin.ee/umhJeul",
+  "consult_icon": "/images/greek/nav-consult.jpg"
 }

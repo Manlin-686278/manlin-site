@@ -25,7 +25,25 @@
       "漫琳所倡導的，是古希臘療癒智慧的當代復興與創新：「古希臘愛琴海五感療癒系統」是漫琳以古希臘文化為靈感所創立的生活美學，並非古希臘原有的醫療體系，也不取代任何醫療。"
     ],
     "quote": "讓聲音滋養心靈，\n讓五感喚醒生命，\n讓美成為一種生活方式。",
-    "quote_sign": "Awaken Your Senses, Harmonize Your Soul."
+    "quote_sign": "Awaken Your Senses, Harmonize Your Soul.",
+    "figures_heading": "古希臘眾神與身心美學",
+    "figures": [
+      {
+        "image": "/images/greek/god-apollo.jpg",
+        "name": "阿波羅 Apollo",
+        "text": "音樂、詩歌與光明之神，象徵藝術與和諧。"
+      },
+      {
+        "image": "/images/greek/god-asclepius.jpg",
+        "name": "阿斯克勒庇俄斯 Asclepius",
+        "text": "聖所文化中，沐浴、休養、音樂與精神生活並重。"
+      },
+      {
+        "image": "/images/greek/god-athena.jpg",
+        "name": "雅典娜 Athena",
+        "text": "智慧與工藝女神，象徵理性、美感與創造。"
+      }
+    ]
   },
   "method": {
     "eyebrow": "Aegean Five-Sense Wellness System",
@@ -33,31 +51,31 @@
     "intro": "漫琳以古希臘文化為靈感，結合多年音樂藝術與身心靈領域的經驗，創立「古希臘愛琴海五感療癒系統」。透過五感的交融，讓每一次體驗都成為一場回歸自我、親近自然、重新感受生命的旅程。",
     "values": [
       {
-        "image": "/images/senses/hearing.svg",
+        "image": "/images/greek/sense-hearing.jpg",
         "title": "聽覺｜音樂與聲音美學",
         "en": "Hearing",
         "text": "結合古典音樂、頌缽、樂器共鳴與自然之聲，引導身心放鬆與內在覺察。"
       },
       {
-        "image": "/images/senses/smell.svg",
+        "image": "/images/greek/sense-smell.jpg",
         "title": "嗅覺｜植物精油與芳香美學",
         "en": "Scent",
         "text": "透過天然植物香氛，營造舒適、寧靜且富有儀式感的生活空間。"
       },
       {
-        "image": "/images/senses/taste.svg",
+        "image": "/images/greek/sense-taste.jpg",
         "title": "味覺｜地中海飲食美學",
         "en": "Taste",
         "text": "以橄欖油、天然蔬果、香草與地中海美食，感受自然飲食與生活的豐盛。"
       },
       {
-        "image": "/images/senses/touch.svg",
+        "image": "/images/greek/sense-touch.jpg",
         "title": "觸覺｜溫泉與水元素美學",
         "en": "Touch",
         "text": "結合溫泉、芳香沐浴與水元素放鬆體驗，感受身體的舒展與安適。"
       },
       {
-        "image": "/images/senses/sight.svg",
+        "image": "/images/greek/sense-sight.jpg",
         "title": "視覺｜希臘藝術與自然美學",
         "en": "Sight",
         "text": "融入愛琴海的藍白色彩、古典建築、自然光影與藝術空間，喚醒對美的感知。"
@@ -89,13 +107,15 @@
           "全方位身心靈講師",
           "300A3區珍愛獅子會會員",
           "德申台北第一分會會員"
-        ]
+        ],
+        "icon": "/images/greek/about-roles.png"
       },
       {
         "title": "學歷",
         "items": [
           "長笛演奏 + 樂團指揮雙碩士"
-        ]
+        ],
+        "icon": "/images/greek/about-education.png"
       },
       {
         "title": "專業證照",
@@ -105,7 +125,8 @@
           "英國 TQUK 心理諮詢師證照",
           "美國 NAHA 高級芳療師證照",
           "韓國精油調香師證照"
-        ]
+        ],
+        "icon": "/images/greek/about-certs.png"
       },
       {
         "title": "專長領域",
@@ -114,7 +135,8 @@
           "塔羅占卜及國際認證課",
           "芳香頌缽音療及國際認證課",
           "個別心理諮詢與情緒芳療"
-        ]
+        ],
+        "icon": "/images/greek/about-fields.png"
       }
     ],
     "note": "上述為導師提供之學經歷；不代表具台灣心理師或醫事人員執業資格。"
@@ -128,9 +150,18 @@
       "透過課程、講座、五感體驗與國際文化交流，期盼讓更多人重新認識生命的美好，活出內在平靜、優雅、自信且充滿喜悅的人生。"
     ],
     "pillars": [
-      "復興古老智慧",
-      "開啟五感美學",
-      "滋養現代生命"
+      {
+        "text": "復興古老智慧",
+        "icon": "/images/greek/mission-column.png"
+      },
+      {
+        "text": "開啟五感美學",
+        "icon": "/images/greek/mission-lotus.png"
+      },
+      {
+        "text": "滋養現代生命",
+        "icon": "/images/greek/mission-olive.png"
+      }
     ],
     "motto": "讓聲音滋養心靈，讓五感喚醒生命，讓美成為一種生活方式。",
     "motto_en": "Awaken Your Senses, Harmonize Your Soul."

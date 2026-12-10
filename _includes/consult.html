@@ -1,5 +1,6 @@
     <section class="consult" aria-label="諮詢">
       <div class="wrap wrap--narrow consult__inner reveal">
+        {% if h.consult_icon and h.consult_icon != empty %}<img class="consult__icon" src="{{ h.consult_icon | relative_url }}?v={{ ver }}" alt="" width="84" height="84" loading="lazy">{% endif %}
         {% if h.consult_heading and h.consult_heading != empty %}<p class="consult__heading">{{ h.consult_heading | escape }}</p>{% endif %}
         {% if h.consult_text and h.consult_text != empty %}<p class="consult__text">{{ h.consult_text | escape }}</p>{% endif %}
         <a class="btn btn--pill" href="{{ consult_href }}"{% if s.links.line_url and s.links.line_url != empty %} target="_blank" rel="noopener"{% endif %}>

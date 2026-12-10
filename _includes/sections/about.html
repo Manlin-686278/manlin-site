@@ -17,7 +17,7 @@
             </div>
             {% if page.key != 'home' %}<div class="creds">
               {% for g in s.about.groups %}<div class="creds__group reveal" style="--i:{{ forloop.index0 }}">
-                <h3>{{ g.title | escape }}</h3>
+                <h3>{% if g.icon and g.icon != empty %}<img class="creds__icon" src="{{ g.icon | relative_url }}?v={{ ver }}" alt="" width="56" height="56" loading="lazy">{% endif %}{{ g.title | escape }}</h3>
                 <ul>{% for item in g.items %}<li>{{ item | escape }}</li>{% endfor %}</ul>
               </div>
               {% endfor %}

@@ -59,7 +59,7 @@ permalink: /courses/
             <h2>{{ hub.steps_heading | escape }}</h2>
           </header>
           <ol>
-            {% for st in hub.steps %}<li><span class="hub-steps__no">{{ forloop.index }}</span><h3>{{ st.title | escape }}</h3><p>{{ st.text | escape }}</p></li>
+            {% for st in hub.steps %}<li>{% if st.icon and st.icon != empty %}<span class="hub-steps__art"><img src="{{ st.icon | relative_url }}?v={{ ver }}" alt="" width="96" height="96" loading="lazy"><span class="hub-steps__no">{{ forloop.index }}</span></span>{% else %}<span class="hub-steps__no">{{ forloop.index }}</span>{% endif %}<h3>{{ st.title | escape }}</h3><p>{{ st.text | escape }}</p></li>
             {% endfor %}
           </ol>
         </div>{% endif %}

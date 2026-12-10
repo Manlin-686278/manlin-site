@@ -186,6 +186,7 @@ collections:
                   - { label: 探索更多, value: /explore/ }
               - { name: icon, label: 圖示（可換成老師自己的圖，建議正方形 PNG/SVG）, widget: image }
           - { name: more_heading, label: 各小頁面下方「繼續探索」標題, widget: string }
+          - { name: consult_icon, label: 免費諮詢區圖示, widget: image, required: false }
           - { name: consult_heading, label: 免費諮詢區標題, widget: string }
           - { name: consult_text, label: 免費諮詢區說明, widget: string }
           - { name: consult_button, label: 免費諮詢按鈕文字, widget: string }
@@ -246,6 +247,7 @@ collections:
             widget: list
             summary: "{{fields.title}}"
             fields:
+              - { name: icon, label: 圖示, widget: image, required: false }
               - { name: title, label: 標題, widget: string }
               - { name: text, label: 說明, widget: string }
 
@@ -482,9 +484,19 @@ collections:
                 field: { name: paragraph, label: 段落, widget: text }
               - { name: quote, label: 金句（按 Enter 換行）, widget: text }
               - { name: quote_sign, label: 金句下方小字, widget: string }
+              - { name: figures_heading, label: 古希臘眾神區標題（只在理念頁顯示）, widget: string, required: false }
+              - name: figures
+                label: 古希臘眾神圖卡
+                widget: list
+                required: false
+                summary: "{{fields.name}}"
+                fields:
+                  - { name: image, label: 圖片（正方形）, widget: image }
+                  - { name: name, label: 名稱, widget: string }
+                  - { name: text, label: 說明, widget: string }
 
           - name: method
-            label: 3. 聲音美學的四種陪伴
+            label: 3. 古希臘愛琴海五感療癒系統
             widget: object
             collapsed: true
             fields:
@@ -534,6 +546,7 @@ collections:
                 widget: list
                 summary: "{{fields.title}}"
                 fields:
+                  - { name: icon, label: 分組圖示, widget: image, required: false }
                   - { name: title, label: 分組名稱, widget: string }
                   - name: items
                     label: 條目（請照證書原文填寫）
@@ -549,7 +562,12 @@ collections:
               - { name: eyebrow, label: 英文小字, widget: string }
               - { name: heading, label: 標題, widget: string }
               - { name: paragraphs, label: 段落, widget: list, field: { name: p, label: 段落, widget: text } }
-              - { name: pillars, label: 三根希臘柱下的文字（建議 3 項）, widget: list, field: { name: item, label: 文字, widget: string } }
+              - name: pillars
+                label: 三個圓形圖示與文字（建議 3 項）
+                widget: list
+                fields:
+                  - { name: icon, label: 圖示, widget: image, required: false }
+                  - { name: text, label: 文字, widget: string }
               - { name: motto, label: 中文標語, widget: string }
               - { name: motto_en, label: 英文標語, widget: string }
 

@@ -13,19 +13,23 @@
   "steps": [
     {
       "title": "選擇課程",
-      "text": "在本頁挑選想參加的課程，點「我要報名」。"
+      "text": "在本頁挑選想參加的課程，點「我要報名」。",
+      "icon": "/images/greek/step-1.jpg"
     },
     {
       "title": "線上填表",
-      "text": "留下姓名、聯絡方式與希望的時段。"
+      "text": "留下姓名、聯絡方式與希望的時段。",
+      "icon": "/images/greek/step-2.jpg"
     },
     {
       "title": "確認與付款",
-      "text": "老師會與您聯繫確認時段，完成付款後即為您保留名額。"
+      "text": "老師會與您聯繫確認時段，完成付款後即為您保留名額。",
+      "icon": "/images/greek/step-3.jpg"
     },
     {
       "title": "期待相見",
-      "text": "上課前會再提醒時間、地點與注意事項。"
+      "text": "上課前會再提醒時間、地點與注意事項。",
+      "icon": "/images/greek/step-4.jpg"
     }
   ]
 }

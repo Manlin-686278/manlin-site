@@ -9,7 +9,7 @@
         <ul class="cards cards--4">
           {% for e in s.explore.items %}{% assign ex_img = e.image %}{% if ex_img == nil or ex_img == empty %}{% if forloop.index <= 4 %}{% capture ex_img %}/images/explore/explore-{{ forloop.index }}.svg{% endcapture %}{% endif %}{% endif %}<li class="card card--explore reveal tilt" style="--i:{{ forloop.index0 }}">
             {% if ex_img and ex_img != empty %}<div class="card__arch" aria-hidden="true">
-              <img src="{{ ex_img | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" alt="" width="300" height="350" loading="lazy">
+              <img{% include focus.html f=e.image_focus %} src="{{ ex_img | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" alt="" width="300" height="350" loading="lazy">
             </div>{% endif %}
             <h3>{% if e.slug and e.slug != empty %}<a class="card__link" href="{{ '/courses/' | relative_url }}{{ e.slug }}/">{{ e.title | escape }}</a>{% else %}{{ e.title | escape }}{% endif %}</h3>
             <p>{{ e.text | escape }}</p>

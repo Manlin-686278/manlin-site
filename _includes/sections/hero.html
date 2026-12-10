@@ -21,7 +21,7 @@
         </div>
         {% assign hero_pf = s.hero.frame_style | default: "arch" %}<figure class="hero__photo pf pf--{{ hero_pf | escape }} hero-in" style="--d:2">
           <span class="ripple" aria-hidden="true"><i></i><i></i><i></i></span>
-          <img src="{{ s.hero.photo | relative_url }}" alt="{{ s.hero.photo_alt | escape }}" width="388" height="470" fetchpriority="high">
+          <img{% include focus.html f=s.hero.photo_focus %} src="{{ s.hero.photo | relative_url }}" alt="{{ s.hero.photo_alt | escape }}" width="388" height="470" fetchpriority="high">
         </figure>
       </div>
       {% if s.hero.highlights and s.hero.highlights != empty %}<ul class="wrap highlights hero-in" style="--d:6">

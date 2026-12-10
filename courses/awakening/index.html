@@ -14,7 +14,7 @@ cta_href: "#register"
 
   <!-- 1. 主視覺 -->
   <section class="aw-hero" aria-labelledby="aw-title">
-    <img class="aw-hero__bg" src="{{ a.hero.image | relative_url }}" alt="" fetchpriority="high">
+    <img{% include focus.html f=a.hero.image_focus %} class="aw-hero__bg" src="{{ a.hero.image | relative_url }}" alt="" fetchpriority="high">
     <div class="aw-hero__veil" aria-hidden="true"></div>
     <img class="aw-hero__column aw-hero__column--l" src="{{ '/images/awakening/column.svg' | relative_url }}" alt="" aria-hidden="true">
     <img class="aw-hero__column aw-hero__column--r" src="{{ '/images/awakening/column.svg' | relative_url }}" alt="" aria-hidden="true">
@@ -56,7 +56,7 @@ cta_href: "#register"
       </header>
       <ol class="aw-cards">
         {% for x in a.core.items %}<li class="aw-card aw-fade" style="--d:{{ forloop.index0 }}">
-          <figure class="aw-card__img"><img src="{{ x.image | relative_url }}" alt="{{ x.image_alt | escape }}" loading="lazy" width="600" height="700"></figure>
+          <figure class="aw-card__img"><img{% include focus.html f=x.image_focus %} src="{{ x.image | relative_url }}" alt="{{ x.image_alt | escape }}" loading="lazy" width="600" height="700"></figure>
           <div class="aw-card__body">
             <span class="aw-card__no" lang="en">0{{ forloop.index }}</span>
             <h3>{{ x.title | escape }}</h3>
@@ -95,7 +95,7 @@ cta_href: "#register"
   <!-- 5. 適合對象 -->
   <section class="aw-sec aw-sec--earth" id="for-you">
     <div class="aw-wrap aw-for">
-      <figure class="aw-for__img aw-fade"><img src="{{ a.audience.image | relative_url }}" alt="{{ a.audience.image_alt | escape }}" loading="lazy" width="700" height="800"></figure>
+      <figure class="aw-for__img aw-fade"><img{% include focus.html f=a.audience.image_focus %} src="{{ a.audience.image | relative_url }}" alt="{{ a.audience.image_alt | escape }}" loading="lazy" width="700" height="800"></figure>
       <div class="aw-for__text aw-fade">
         <p class="aw-eyebrow" lang="en">{{ a.audience.eyebrow | escape }}</p>
         <h2 class="aw-h2 aw-h2--left">{{ a.audience.heading | escape }}</h2>
@@ -115,7 +115,7 @@ cta_href: "#register"
       </header>
       <ul class="aw-gallery">
         {% for x in a.experiences.items %}<li class="aw-gallery__item aw-fade" style="--d:{{ forloop.index0 }}">
-          <figure class="aw-gallery__img"><img src="{{ x.image | relative_url }}" alt="{{ x.image_alt | escape }}" loading="lazy" width="600" height="600"></figure>
+          <figure class="aw-gallery__img"><img{% include focus.html f=x.image_focus %} src="{{ x.image | relative_url }}" alt="{{ x.image_alt | escape }}" loading="lazy" width="600" height="600"></figure>
           <h3 class="aw-gallery__title">{{ x.title | escape }}</h3>
           {% if x.en and x.en != empty %}<p class="aw-gallery__en" lang="en">{{ x.en | escape }}</p>{% endif %}
         </li>
@@ -127,7 +127,7 @@ cta_href: "#register"
   <!-- 7. 關於㻴琳老師 -->
   <section class="aw-sec aw-sec--marble" id="maureen">
     <div class="aw-wrap aw-teacher">
-      <figure class="aw-teacher__photo aw-fade"><img src="{{ a.teacher.photo | relative_url }}" alt="{{ a.teacher.photo_alt | escape }}" loading="lazy" width="600" height="750"></figure>
+      <figure class="aw-teacher__photo aw-fade"><img{% include focus.html f=a.teacher.photo_focus %} src="{{ a.teacher.photo | relative_url }}" alt="{{ a.teacher.photo_alt | escape }}" loading="lazy" width="600" height="750"></figure>
       <div class="aw-teacher__text aw-fade">
         <p class="aw-eyebrow" lang="en">{{ a.teacher.eyebrow | escape }}</p>
         <h2 class="aw-h2 aw-h2--left">{{ a.teacher.heading | escape }}</h2>
@@ -253,7 +253,7 @@ cta_href: "#register"
 
   <!-- 10. 品牌結尾與聯絡 -->
   <section class="aw-closing" id="contact">
-    <img class="aw-closing__bg" src="{{ a.closing.image | relative_url }}" alt="" loading="lazy">
+    <img{% include focus.html f=a.closing.image_focus %} class="aw-closing__bg" src="{{ a.closing.image | relative_url }}" alt="" loading="lazy">
     <div class="aw-closing__veil" aria-hidden="true"></div>
     <div class="aw-wrap aw-narrow aw-center aw-closing__inner">
       <p class="aw-closing__poem aw-fade">{{ a.closing.poem | escape | newline_to_br }}</p>

@@ -148,6 +148,7 @@ collections:
             summary: "{{fields.alt}}"
             fields:
               - { name: image, label: 相片, widget: image }
+              - { name: image_focus, label: 　↳ 人物位置（照片被裁切時要保留哪一部分；留空＝置中）, widget: select, required: false, options: [{ label: "置中", value: "50% 50%" }, { label: "偏上（保留頭部）", value: "50% 15%" }, { label: "偏下", value: "50% 85%" }, { label: "偏左", value: "15% 50%" }, { label: "偏右", value: "85% 50%" }, { label: "左上", value: "15% 15%" }, { label: "右上", value: "85% 15%" }] }
               - { name: alt, label: 相片描述（給搜尋引擎與視障朋友，例 頌缽課程上課情形）, widget: string }
               - { name: caption, label: 相片下方說明（可留空）, widget: string, required: false }
           - { name: eyebrow, label: 英文小字, widget: string }
@@ -264,6 +265,7 @@ collections:
             widget: object
             fields:
               - { name: image, label: ★ 背景大圖（橫式，建議 1600px 寬；會加上深藍色漸層讓字清楚）, widget: image }
+              - { name: image_focus, label: 　↳ 人物位置（照片被裁切時要保留哪一部分；留空＝置中）, widget: select, required: false, options: [{ label: "置中", value: "50% 50%" }, { label: "偏上（保留頭部）", value: "50% 15%" }, { label: "偏下", value: "50% 85%" }, { label: "偏左", value: "15% 50%" }, { label: "偏右", value: "85% 50%" }, { label: "左上", value: "15% 15%" }, { label: "右上", value: "85% 15%" }] }
               - { name: image_alt, label: 圖片描述, widget: string }
               - { name: eyebrow, label: 英文小標, widget: string }
               - { name: title, label: 主標題, widget: string }
@@ -296,6 +298,7 @@ collections:
                   - { name: tagline, label: 小標（目前網頁不顯示）, widget: string, required: false }
                   - { name: text, label: 說明（目前網頁不顯示）, widget: text, required: false }
                   - { name: image, label: 圖片（建議橫式 4:3 或 3:2，人物完整顯示；直式圖會保留上半部、裁掉下方）, widget: image }
+                  - { name: image_focus, label: 　↳ 人物位置（照片被裁切時要保留哪一部分；留空＝置中）, widget: select, required: false, options: [{ label: "置中", value: "50% 50%" }, { label: "偏上（保留頭部）", value: "50% 15%" }, { label: "偏下", value: "50% 85%" }, { label: "偏左", value: "15% 50%" }, { label: "偏右", value: "85% 50%" }, { label: "左上", value: "15% 15%" }, { label: "右上", value: "85% 15%" }] }
                   - { name: image_alt, label: 圖片描述, widget: string }
           - name: journey
             label: 4. 一日旅程（為保留神秘感，建議只寫意境、不寫詳細時間與做法）
@@ -327,6 +330,7 @@ collections:
                   - { name: en, label: 英文小字（顯示在標題下方，可留空）, widget: string, required: false }
                   - { name: text, label: 說明（網頁不顯示）, widget: text, required: false }
                   - { name: image, label: ★ 照片（會裁成直式，手機上為正方形）, widget: image }
+                  - { name: image_focus, label: 　↳ 人物位置（照片被裁切時要保留哪一部分；留空＝置中）, widget: select, required: false, options: [{ label: "置中", value: "50% 50%" }, { label: "偏上（保留頭部）", value: "50% 15%" }, { label: "偏下", value: "50% 85%" }, { label: "偏左", value: "15% 50%" }, { label: "偏右", value: "85% 50%" }, { label: "左上", value: "15% 15%" }, { label: "右上", value: "85% 15%" }] }
                   - { name: image_alt, label: 圖片描述, widget: string }
           - name: teacher
             label: 6. 關於㻴琳老師
@@ -335,6 +339,7 @@ collections:
               - { name: eyebrow, label: 英文標題, widget: string }
               - { name: heading, label: 中文標題, widget: string }
               - { name: photo, label: ★ 老師本人照片（直式 4:5，請用本人照片）, widget: image }
+              - { name: photo_focus, label: 　↳ 人物位置（照片被裁切時要保留哪一部分；留空＝置中）, widget: select, required: false, options: [{ label: "置中", value: "50% 50%" }, { label: "偏上（保留頭部）", value: "50% 15%" }, { label: "偏下", value: "50% 85%" }, { label: "偏左", value: "15% 50%" }, { label: "偏右", value: "85% 50%" }, { label: "左上", value: "15% 15%" }, { label: "右上", value: "85% 15%" }] }
               - { name: photo_alt, label: 照片描述, widget: string }
               - { name: name, label: 姓名, widget: string }
               - { name: title, label: 頭銜, widget: string }
@@ -350,6 +355,7 @@ collections:
               - { name: eyebrow, label: 英文標題, widget: string }
               - { name: heading, label: 中文標題, widget: string }
               - { name: image, label: ★ 圖片（直式 4:5）, widget: image }
+              - { name: image_focus, label: 　↳ 人物位置（照片被裁切時要保留哪一部分；留空＝置中）, widget: select, required: false, options: [{ label: "置中", value: "50% 50%" }, { label: "偏上（保留頭部）", value: "50% 15%" }, { label: "偏下", value: "50% 85%" }, { label: "偏左", value: "15% 50%" }, { label: "偏右", value: "85% 50%" }, { label: "左上", value: "15% 15%" }, { label: "右上", value: "85% 15%" }] }
               - { name: image_alt, label: 圖片描述, widget: string }
               - { name: items, label: 適合的人, widget: list, field: { name: item, label: 項目, widget: string } }
               - { name: closing, label: 結語, widget: text }
@@ -392,6 +398,7 @@ collections:
             widget: object
             fields:
               - { name: image, label: ★ 背景圖（橫式）, widget: image }
+              - { name: image_focus, label: 　↳ 人物位置（照片被裁切時要保留哪一部分；留空＝置中）, widget: select, required: false, options: [{ label: "置中", value: "50% 50%" }, { label: "偏上（保留頭部）", value: "50% 15%" }, { label: "偏下", value: "50% 85%" }, { label: "偏左", value: "15% 50%" }, { label: "偏右", value: "85% 50%" }, { label: "左上", value: "15% 15%" }, { label: "右上", value: "85% 15%" }] }
               - { name: image_alt, label: 圖片描述, widget: string }
               - { name: poem, label: 結尾文案, widget: text }
               - { name: brand, label: 品牌名稱, widget: string }
@@ -445,6 +452,7 @@ collections:
             collapsed: false
             fields:
               - { name: photo, label: ★ 首屏老師照片（直式，約 4:5；臉放在中間偏上，左右會略為裁切）, widget: image }
+              - { name: photo_focus, label: 　↳ 人物位置（照片被裁切時要保留哪一部分；留空＝置中）, widget: select, required: false, options: [{ label: "置中", value: "50% 50%" }, { label: "偏上（保留頭部）", value: "50% 15%" }, { label: "偏下", value: "50% 85%" }, { label: "偏左", value: "15% 50%" }, { label: "偏右", value: "85% 50%" }, { label: "左上", value: "15% 15%" }, { label: "右上", value: "85% 15%" }] }
               - name: frame_style
                 label: ★ 照片外框樣式
                 widget: select
@@ -519,6 +527,7 @@ collections:
             collapsed: true
             fields:
               - { name: photo, label: ★ 老師照片（「關於㻴琳」頁面用；直式；選「無框」時整張完整顯示，其他樣式會裁切成框的形狀）, widget: image }
+              - { name: photo_focus, label: 　↳ 人物位置（照片被裁切時要保留哪一部分；留空＝置中）, widget: select, required: false, options: [{ label: "置中", value: "50% 50%" }, { label: "偏上（保留頭部）", value: "50% 15%" }, { label: "偏下", value: "50% 85%" }, { label: "偏左", value: "15% 50%" }, { label: "偏右", value: "85% 50%" }, { label: "左上", value: "15% 15%" }, { label: "右上", value: "85% 15%" }] }
               - { name: home_photo, label: ★ 首頁簡介用的照片（選填；想和「關於㻴琳」頁面用不同的圖時才放，留空就用上面那張）, widget: image, required: false }
               - name: frame_style
                 label: ★ 照片外框樣式（若下方有上傳「外框底圖」，會優先用底圖）
@@ -623,6 +632,7 @@ collections:
                 fields:
                   - { name: slug, label: 網址代稱（英文，例如 chakra；決定介紹頁網址 /courses/代稱/，請勿任意更改；新增卡片時留空＝沒有介紹頁）, widget: string, required: false }
                   - { name: image, label: 插圖（留空則用預設的金色拱窗插圖；自己上傳建議直式約 6:7、背景透明或淺色）, widget: image, required: false }
+                  - { name: image_focus, label: 　↳ 人物位置（照片被裁切時要保留哪一部分；留空＝置中）, widget: select, required: false, options: [{ label: "置中", value: "50% 50%" }, { label: "偏上（保留頭部）", value: "50% 15%" }, { label: "偏下", value: "50% 85%" }, { label: "偏左", value: "15% 50%" }, { label: "偏右", value: "85% 50%" }, { label: "左上", value: "15% 15%" }, { label: "右上", value: "85% 15%" }] }
                   - { name: title, label: 標題, widget: string }
                   - { name: en, label: 英文小標（介紹頁顯示）, widget: string, required: false }
                   - { name: text, label: 卡片說明（簡短一句）, widget: text }

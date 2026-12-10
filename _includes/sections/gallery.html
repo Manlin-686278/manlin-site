@@ -9,7 +9,7 @@
         <ul class="gallery">
           {% for g in gal.items %}<li class="reveal" style="--i:{{ forloop.index0 }}">
             <button type="button" class="gallery__item" data-full="{{ g.image | relative_url }}" data-caption="{{ g.caption | escape }}" aria-label="放大照片：{{ g.alt | escape }}">
-              <img src="{{ g.image | relative_url }}" alt="{{ g.alt | escape }}" loading="lazy">
+              <img{% include focus.html f=g.image_focus %} src="{{ g.image | relative_url }}" alt="{{ g.alt | escape }}" loading="lazy">
             </button>
             {% if g.caption and g.caption != empty %}<p>{{ g.caption | escape }}</p>{% endif %}
           </li>

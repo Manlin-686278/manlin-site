@@ -3,9 +3,9 @@
       <div class="wrap">
         <div class="about">
           {% if s.about.frame and s.about.frame != empty %}<figure class="paper-frame reveal" style="background-image: url('{{ s.about.frame | relative_url }}')">
-            <img src="{{ about_img | relative_url }}" alt="{{ s.about.photo_alt | escape }}" width="380" height="480" loading="lazy">
+            <img{% include focus.html f=s.about.photo_focus %} src="{{ about_img | relative_url }}" alt="{{ s.about.photo_alt | escape }}" width="380" height="480" loading="lazy">
           </figure>{% else %}{% assign about_pf = s.about.frame_style | default: "soft" %}<figure class="about-photo pf pf--{{ about_pf | escape }} reveal">
-            <img src="{{ about_img | relative_url }}" alt="{{ s.about.photo_alt | escape }}" loading="lazy">
+            <img{% include focus.html f=s.about.photo_focus %} src="{{ about_img | relative_url }}" alt="{{ s.about.photo_alt | escape }}" loading="lazy">
           </figure>{% endif %}
           <div class="about__text">
             <div class="reveal">

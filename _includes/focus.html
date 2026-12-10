@@ -1,0 +1,1 @@
+{% comment %}照片「人物位置」：後台選了偏上／偏左…時，照片被框裁切時保留那一部分。用法：<img{% include focus.html f=x.image_focus %} src=…>{% endcomment %}{% if include.f and include.f != empty %} style="object-position: {{ include.f }}"{% endif %}

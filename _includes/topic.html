@@ -12,7 +12,7 @@
             <a class="btn btn--outline" href="#topic-detail">{{ s.explore.topic_includes_heading | default: '課程內容' | escape }}</a>
           </div>{% endif %}
         </div>
-        {% if t.image and t.image != empty %}<figure class="topic-hero__img"><img src="{{ t.image | relative_url }}?v={{ ver }}" alt="{{ t.title | escape }}" width="520" height="520"></figure>{% endif %}
+        {% if t.image and t.image != empty %}<figure class="topic-hero__img"><img{% include focus.html f=t.image_focus %} src="{{ t.image | relative_url }}?v={{ ver }}" alt="{{ t.title | escape }}" width="520" height="520"></figure>{% endif %}
       </div>
     </section>
 
@@ -124,7 +124,7 @@
       </div>
     </section>
 
-    {% capture other_topics %}{% for e in s.explore.items %}{% if e.slug and e.slug != empty and e.slug != page.topic %}<li><a href="{{ '/courses/' | relative_url }}{{ e.slug }}/">{% if e.image and e.image != empty %}<img src="{{ e.image | relative_url }}?v={{ ver }}" alt="" width="120" height="120" loading="lazy">{% endif %}<span>{{ e.title | escape }}</span></a></li>{% endif %}{% endfor %}{% endcapture %}
+    {% capture other_topics %}{% for e in s.explore.items %}{% if e.slug and e.slug != empty and e.slug != page.topic %}<li><a href="{{ '/courses/' | relative_url }}{{ e.slug }}/">{% if e.image and e.image != empty %}<img{% include focus.html f=e.image_focus %} src="{{ e.image | relative_url }}?v={{ ver }}" alt="" width="120" height="120" loading="lazy">{% endif %}<span>{{ e.title | escape }}</span></a></li>{% endif %}{% endfor %}{% endcapture %}
     {% assign other_topics = other_topics | strip %}{% if other_topics != empty %}<section class="section section--sage topic-more" aria-label="其他課程">
       <div class="wrap">
         <header class="heading reveal"><p class="eyebrow" lang="en">{{ s.explore.eyebrow | escape }}</p><h2>{{ s.explore.heading | escape }}</h2></header>

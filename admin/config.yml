@@ -295,7 +295,7 @@ collections:
                   - { name: en, label: 英文, widget: string }
                   - { name: tagline, label: 小標（目前網頁不顯示）, widget: string, required: false }
                   - { name: text, label: 說明（目前網頁不顯示）, widget: text, required: false }
-                  - { name: image, label: 圖片（直式或正方形，上方會裁成拱門形）, widget: image }
+                  - { name: image, label: 圖片（建議橫式 4:3 或 3:2，人物完整顯示；直式圖會保留上半部、裁掉下方）, widget: image }
                   - { name: image_alt, label: 圖片描述, widget: string }
           - name: journey
             label: 4. 一日旅程（為保留神秘感，建議只寫意境、不寫詳細時間與做法）

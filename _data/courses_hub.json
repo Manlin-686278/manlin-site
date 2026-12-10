@@ -1,5 +1,5 @@
 {
-  "lead": "一日覺醒課可直接線上填寫報名表；其他課程點「我要報名」，在 LINE 與漫琳老師確認時段與付款方式。",
+  "lead": "每一堂課都可以直接線上填寫報名表，我們收到後會與您聯繫，確認時段與付款方式。",
   "featured_eyebrow": "Signature Course",
   "featured_button_more": "了解課程內容",
   "featured_button_signup": "填寫報名表",
@@ -7,12 +7,25 @@
   "list_heading": "更多課程與個人服務",
   "button": "我要報名",
   "button_note": "開啟 LINE 預約時段",
+  "button_note_form": "線上填寫報名表",
   "steps_eyebrow": "How to Join",
   "steps_heading": "報名流程",
   "steps": [
-    { "title": "選擇課程", "text": "在本頁挑選想參加的課程，點「我要報名」。" },
-    { "title": "LINE 確認時段", "text": "在 LINE 與老師確認梯次、時間與人數。" },
-    { "title": "完成付款", "text": "由工作室提供付款方式，完成後即為您保留名額。" },
-    { "title": "期待相見", "text": "上課前會再提醒時間、地點與注意事項。" }
+    {
+      "title": "選擇課程",
+      "text": "在本頁挑選想參加的課程，點「我要報名」。"
+    },
+    {
+      "title": "線上填表",
+      "text": "留下姓名、聯絡方式與希望的時段。"
+    },
+    {
+      "title": "確認與付款",
+      "text": "老師會與您聯繫確認時段，完成付款後即為您保留名額。"
+    },
+    {
+      "title": "期待相見",
+      "text": "上課前會再提醒時間、地點與注意事項。"
+    }
   ]
 }

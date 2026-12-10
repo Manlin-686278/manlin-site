@@ -1,4 +1,4 @@
-{% comment %}六個課程主題的介紹頁（/courses/chakra/ 等）。內容在後台「網站文字與設定 → 7. 探索更多 → 卡片」修改，頁面檔案的 topic 要和卡片的「網址代稱」相同。{% endcomment %}{% for e in s.explore.items %}{% if e.slug == page.topic %}{% assign t = e %}{% endif %}{% endfor %}{% assign su = t.signup_url | default: s.links.line_url %}{% assign bt = t.button | default: site.data.courses_hub.button %}
+{% comment %}六個課程主題的介紹頁（/courses/chakra/ 等）。內容在後台「網站文字與設定 → 7. 探索更多 → 卡片」修改，頁面檔案的 topic 要和卡片的「網址代稱」相同。{% endcomment %}{% for e in s.explore.items %}{% if e.slug == page.topic %}{% assign t = e %}{% endif %}{% endfor %}{% assign su = t.signup_url | default: '#register' %}{% assign bt = t.button | default: site.data.courses_hub.button %}
     <section class="topic-hero" aria-label="{{ t.title | escape }}">
       <div class="motes motes--gold" data-motes="5" aria-hidden="true"></div>
       <div class="wrap topic-hero__inner">
@@ -8,7 +8,7 @@
           <h1>{{ t.title | escape }}</h1>
           <p class="topic-hero__lead">{{ t.text | escape }}</p>
           {% if su and su != empty %}<div class="btn-row">
-            <a class="btn btn--gold" href="{{ su }}" target="_blank" rel="noopener">{{ bt | escape }}</a>
+            <a class="btn btn--gold" href="{{ su }}"{% if su != '#register' %} target="_blank" rel="noopener"{% endif %}>{{ bt | escape }}</a>
             <a class="btn btn--outline" href="#topic-detail">{{ s.explore.topic_includes_heading | default: '課程內容' | escape }}</a>
           </div>{% endif %}
         </div>
@@ -37,12 +37,88 @@
           <ul>{{ info_rows }}</ul>
         </div>{% endif %}
 
-        <div class="topic__signup reveal">
-          {% if t.note and t.note != empty %}<p class="topic__note">{{ t.note | escape }}</p>{% endif %}
-          {% if su and su != empty %}<a class="btn btn--gold" href="{{ su }}" target="_blank" rel="noopener">{{ bt | escape }}</a>{% endif %}
-          {% if s.explore.topic_signup_note and s.explore.topic_signup_note != empty %}<p class="topic__how">{{ s.explore.topic_signup_note | escape }}</p>{% endif %}
-          <a class="topic__back" href="{{ '/courses/' | relative_url }}">← 看所有課程</a>
+      </div>
+    </section>
+
+    <!-- 線上報名表（送到和一日覺醒課同一份 Google 試算表；「課程」欄會記錄是哪一堂） -->
+    {% assign af = site.data.awakening.form %}{% assign mail_to = site.data.awakening.closing.email | default: s.links.email %}
+    <section class="aw topic-form" id="register">
+      <div class="aw-wrap aw-narrow">
+        <header class="aw-head aw-fade">
+          <p class="aw-eyebrow" lang="en">Reservation</p>
+          <h2 class="aw-h2">{{ s.explore.topic_form_heading | default: '預約報名' | escape }}｜{{ t.title | escape }}</h2>
+          <span class="aw-rule" aria-hidden="true"></span>
+          {% if s.explore.topic_signup_note and s.explore.topic_signup_note != empty %}<p class="aw-small">{{ s.explore.topic_signup_note | escape }}</p>{% endif %}
+        </header>
+        <form class="aw-form aw-fade" id="aw-form" novalidate data-kind="topic"
+          data-endpoint="{{ af.endpoint | escape }}"
+          data-mailto="{{ mail_to | escape }}"
+          data-course="{{ t.title | escape }}"
+          data-success-title="{{ s.explore.topic_success_title | default: af.success_title | escape }}"
+          data-success-text="{{ s.explore.topic_success_text | escape }}"
+          data-waitlist-text="{{ af.waitlist_text | escape }}">
+          <input type="hidden" name="session" value="{{ t.title | escape }}">
+          <div class="aw-field">
+            <label for="f-name">姓名 <b aria-hidden="true">*</b></label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="40">
+            <p class="aw-err" id="e-name"></p>
+          </div>
+          <div class="aw-grid2">
+            <div class="aw-field">
+              <label for="f-phone">手機號碼 <b aria-hidden="true">*</b></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" placeholder="0912-345-678">
+              <p class="aw-err" id="e-phone"></p>
+            </div>
+            <div class="aw-field">
+              <label for="f-email">電子郵件 <b aria-hidden="true">*</b></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120">
+              <p class="aw-err" id="e-email"></p>
+            </div>
+          </div>
+          <div class="aw-grid2">
+            <div class="aw-field">
+              <label for="f-line">LINE ID <small>（選填）</small></label>
+              <input id="f-line" name="line_id" type="text" maxlength="40">
+            </div>
+            <div class="aw-field">
+              <label for="f-people">人數 <b aria-hidden="true">*</b></label>
+              <select id="f-people" name="people" required>
+                <option value="1">1 位</option><option value="2">2 位</option><option value="3">3 位</option><option value="4">4 位</option>
+              </select>
+            </div>
+          </div>
+          <div class="aw-field">
+            <label for="f-pref">希望的日期與時段 <small>（選填，例如：平日晚上、週六下午）</small></label>
+            <input id="f-pref" name="pref" type="text" maxlength="80">
+          </div>
+          <div class="aw-field">
+            <label for="f-goal">想探索的主題或問題 <small>（選填）</small></label>
+            <textarea id="f-goal" name="goal" rows="3" maxlength="500"></textarea>
+          </div>
+          <div class="aw-field">
+            <label for="f-note">其他備註 <small>（選填）</small></label>
+            <textarea id="f-note" name="note" rows="2" maxlength="500"{% if t.note and t.note != empty %} placeholder="{{ t.note | escape }}"{% endif %}></textarea>
+            {% if t.note and t.note != empty %}<p class="aw-small topic-form__hint">{{ t.note | escape }}</p>{% endif %}
+          </div>
+          <div class="aw-hp" aria-hidden="true">
+            <label for="f-web">請勿填寫此欄</label>
+            <input id="f-web" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="aw-field aw-consent">
+            <label><input type="checkbox" name="consent" id="f-consent" required> <span>{{ af.consent | escape }} <a href="{{ '/courses/awakening/#policies' | relative_url }}" target="_blank" rel="noopener">查看隱私權政策</a></span></label>
+            <p class="aw-err" id="e-consent"></p>
+          </div>
+          <button class="aw-btn aw-btn--gold aw-btn--lg aw-btn--block" type="submit">{{ af.button | default: '送出預約' | escape }}</button>
+          <p class="aw-form__status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="aw-done" id="aw-done" hidden tabindex="-1">
+          <img src="{{ '/images/shop/flower-of-life.svg' | relative_url }}" alt="" width="72" height="72">
+          <h3 class="aw-done__title"></h3>
+          <p class="aw-done__text"></p>
+          <p class="aw-done__extra"></p>
+          {% if s.links.line_url and s.links.line_url != empty %}<a class="aw-btn aw-btn--ghost-dark" href="{{ s.links.line_url }}" target="_blank" rel="noopener">{{ site.data.awakening.closing.button_line | default: '免費諮詢' | escape }}</a>{% endif %}
         </div>
+        <p class="topic-form__back"><a class="topic__back" href="{{ '/courses/' | relative_url }}">← 看所有課程</a></p>
 
         {% if s.explore.topic_disclaimer and s.explore.topic_disclaimer != empty %}<p class="topic__disclaimer">{{ s.explore.topic_disclaimer | escape }}</p>{% endif %}
       </div>

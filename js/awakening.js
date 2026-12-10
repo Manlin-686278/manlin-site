@@ -84,6 +84,12 @@
     data.session_full = opt && opt.getAttribute('data-full') === '1' ? '1' : '';
     data.consent = form.elements.consent.checked ? '同意' : '';
     data.course = form.getAttribute('data-course') || '一日覺醒課';
+    // 主題課程（七脈輪、星盤…）：希望時段併入備註，方便在試算表一起看
+    if (form.getAttribute('data-kind') === 'topic') {
+      data.kind = 'topic';
+      var pref = form.elements.pref ? (form.elements.pref.value || '').trim() : '';
+      if (pref) data.note = '希望時段：' + pref + (data.note ? '｜' + data.note : '');
+    }
     data.page = location.href.split('#')[0];
     return data;
   }
@@ -107,7 +113,7 @@
     var to = form.getAttribute('data-mailto');
     var lines = [
       '課程：' + data.course,
-      '梯次：' + data.session,
+      data.kind === 'topic' ? null : '梯次：' + data.session,
       '姓名：' + data.name,
       '手機：' + data.phone,
       '電子郵件：' + data.email,
@@ -118,7 +124,7 @@
       '個人資料蒐集與使用：同意'
     ];
     var href = 'mailto:' + to + '?subject=' + encodeURIComponent('【報名】' + data.course + '｜' + data.name) +
-      '&body=' + encodeURIComponent(lines.join('\n'));
+      '&body=' + encodeURIComponent(lines.filter(function (x) { return x !== null; }).join('\n'));
     window.location.href = href;
     finish('已為您開啟電子郵件，請確認內容後按下「傳送」，即完成預約。若沒有自動開啟，也歡迎直接透過 LINE 或電話與我們聯繫。');
   }

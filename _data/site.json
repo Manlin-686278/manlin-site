@@ -397,7 +397,10 @@
     "topic_for_heading": "適合這樣的你",
     "topic_includes_heading": "課程內容",
     "topic_info_heading": "課程資訊",
-    "topic_signup_note": "點「我要報名」會開啟 LINE，與漫琳老師確認時段、費用與付款方式。",
+    "topic_signup_note": "填寫下方報名表，我們會在收到後與您聯繫，確認時段、費用與付款方式。",
+    "topic_form_heading": "預約報名",
+    "topic_success_title": "感謝您為自己留下一段美好的時光。",
+    "topic_success_text": "已收到您的預約，我們將盡快與您聯繫，確認時段、費用與付款方式。",
     "topic_disclaimer": "本課程為藝術、放鬆與自我探索體驗，不提供醫療診斷或治療，也不作為投資、法律等重大決策的依據。",
     "faq_heading": "常見問題",
     "faq": [

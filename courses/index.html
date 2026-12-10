@@ -40,13 +40,13 @@ permalink: /courses/
           <h2>{{ hub.list_heading | escape }}</h2>
         </header>
         <ul class="hub-list">
-          {% for e in s.explore.items %}{% assign su = e.signup_url | default: s.links.line_url %}{% assign bt = e.button | default: hub.button %}<li class="hub-card reveal" style="--i:{{ forloop.index0 }}">
+          {% for e in s.explore.items %}{% assign su = e.signup_url | default: s.links.line_url %}{% assign su_ext = true %}{% if e.signup_url == nil or e.signup_url == empty %}{% if e.slug and e.slug != empty %}{% capture su %}{{ '/courses/' | relative_url }}{{ e.slug }}/#register{% endcapture %}{% assign su_ext = false %}{% endif %}{% endif %}{% assign bt = e.button | default: hub.button %}<li class="hub-card reveal" style="--i:{{ forloop.index0 }}">
             {% if e.image and e.image != empty %}<div class="hub-card__img">{% if e.slug and e.slug != empty %}<a href="{{ '/courses/' | relative_url }}{{ e.slug }}/" tabindex="-1" aria-hidden="true">{% endif %}<img src="{{ e.image | relative_url }}?v={{ ver }}" alt="" width="300" height="300" loading="lazy">{% if e.slug and e.slug != empty %}</a>{% endif %}</div>{% endif %}
             <div class="hub-card__body">
               <h3>{{ e.title | escape }}</h3>
               <p>{{ e.text | escape }}</p>
-              {% if su and su != empty %}<a class="btn btn--gold btn--small" href="{{ su }}" target="_blank" rel="noopener">{{ bt | escape }}<span class="visually-hidden">：{{ e.title | escape }}（{{ hub.button_note | escape }}）</span></a>
-              <small class="hub-card__note">{{ hub.button_note | escape }}</small>{% endif %}
+              {% if su and su != empty %}<a class="btn btn--gold btn--small" href="{{ su }}"{% if su_ext %} target="_blank" rel="noopener"{% endif %}>{{ bt | escape }}<span class="visually-hidden">：{{ e.title | escape }}</span></a>
+              <small class="hub-card__note">{% if su_ext %}{{ hub.button_note | escape }}{% else %}{{ hub.button_note_form | default: '線上填寫報名表' | escape }}{% endif %}</small>{% endif %}
               {% if e.slug and e.slug != empty %}<a class="card__more" href="{{ '/courses/' | relative_url }}{{ e.slug }}/">{{ s.explore.more_button | default: '了解更多' | escape }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><span class="visually-hidden">：{{ e.title | escape }}</span></a>{% endif %}
             </div>
           </li>

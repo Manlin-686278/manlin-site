@@ -237,7 +237,8 @@ collections:
           - { name: list_eyebrow, label: 課程列表英文小字, widget: string }
           - { name: list_heading, label: 課程列表標題（卡片內容請到「網站內容 → 探索更多」修改）, widget: string }
           - { name: button, label: 卡片報名按鈕預設文字, widget: string }
-          - { name: button_note, label: 按鈕下方小字, widget: string }
+          - { name: button_note, label: 按鈕下方小字（報名連結是 LINE 時）, widget: string }
+          - { name: button_note_form, label: 按鈕下方小字（線上報名表時）, widget: string, required: false }
           - { name: steps_eyebrow, label: 報名流程英文小字, widget: string }
           - { name: steps_heading, label: 報名流程標題, widget: string }
           - name: steps
@@ -607,13 +608,16 @@ collections:
                       - { name: label, label: 項目, widget: string }
                       - { name: value, label: 內容, widget: string, required: false }
                   - { name: note, label: 介紹頁・報名提醒（例如需準備的資料，可留空）, widget: string, required: false }
-                  - { name: signup_url, label: 報名連結（留空＝開啟 LINE 官方帳號；日後有線上預約／付款網址可貼這裡）, widget: string, required: false }
+                  - { name: signup_url, label: 報名連結（留空＝使用介紹頁的線上報名表，資料進 Google 試算表；日後有其他預約／付款網址可貼這裡）, widget: string, required: false }
                   - { name: button, label: 報名按鈕文字（留空＝「我要報名」）, widget: string, required: false }
               - { name: more_button, label: 卡片「了解更多」按鈕文字, widget: string, required: false }
               - { name: topic_for_heading, label: 介紹頁小標・適合這樣的你, widget: string, required: false }
               - { name: topic_includes_heading, label: 介紹頁小標・課程內容, widget: string, required: false }
               - { name: topic_info_heading, label: 介紹頁小標・課程資訊, widget: string, required: false }
-              - { name: topic_signup_note, label: 介紹頁・報名按鈕下方說明, widget: string, required: false }
+              - { name: topic_signup_note, label: 介紹頁・報名表上方說明, widget: string, required: false }
+              - { name: topic_form_heading, label: 介紹頁・報名表標題（後面會自動加上課程名稱）, widget: string, required: false }
+              - { name: topic_success_title, label: 介紹頁・送出成功標題, widget: string, required: false }
+              - { name: topic_success_text, label: 介紹頁・送出成功說明, widget: text, required: false }
               - { name: topic_disclaimer, label: 介紹頁・最下方聲明, widget: text, required: false }
               - { name: faq_heading, label: 常見問題標題, widget: string }
               - name: faq

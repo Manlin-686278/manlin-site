@@ -23,7 +23,7 @@ const CONFIG = {
   STATS_SHEET: '報名統計',
 };
 
-const REG_HEADERS = ['送出時間', '狀態', '梯次', '姓名', '手機', '電子郵件', 'LINE ID', '人數', '希望獲得', '備註', '個資同意', '來源頁面'];
+const REG_HEADERS = ['送出時間', '狀態', '梯次', '姓名', '手機', '電子郵件', 'LINE ID', '人數', '希望獲得', '備註', '個資同意', '來源頁面', '課程'];
 const SESSION_HEADERS = ['梯次（要和網站上的梯次文字完全相同）', '名額（人）', '開放報名（是／否）'];
 
 /** 第一次使用：在 Apps Script 編輯器選這個函式按「執行」，會自動建立三張工作表（報名名單、梯次名額、報名統計） */
@@ -75,9 +75,9 @@ function buildStats_(ss) {
   st.getRange(top + 1, 6).setFormula('=ARRAYFORMULA(IF(' + a + '="","",COUNTIFS(' + R + 'C2:C,' + a + ',' + R + 'B2:B,"<>已取消")))');
   // 右側：報名者名單（最新在上），自動從「報名名單」帶入
   st.getRange('H2').setValue('報名者名單（最新在上）').setFontWeight('bold').setFontSize(12);
-  st.getRange('H3').setFormula('=QUERY(' + R + 'A1:H,"select C,B,D,E,H,A where D is not null order by A desc ' +
-    "label C '梯次',B '狀態',D '姓名',E '手機',H '人數',A '報名時間'" + '",1)');
-  st.getRange('H3:M3').setFontWeight('bold');
+  st.getRange('H3').setFormula('=QUERY(' + R + 'A1:J,"select C,B,D,E,H,A,J where D is not null order by A desc ' +
+    "label C '梯次',B '狀態',D '姓名',E '手機',H '人數',A '報名時間',J '備註'" + '",1)');
+  st.getRange('H3:N3').setFontWeight('bold');
   st.setColumnWidth(8, 220);
   st.setColumnWidth(1, 300);
   st.setFrozenRows(1);
@@ -105,6 +105,8 @@ function doPost(e) {
     note: clean_(p.note, 500),
     consent: p.consent === '同意',
     page: clean_(p.page, 200),
+    course: clean_(p.course, 60) || CONFIG.COURSE,
+    topic: p.kind === 'topic',   // 六個主題課程（七脈輪、星盤…）的報名
   };
 
   // 伺服器端驗證
@@ -127,11 +129,14 @@ function doPost(e) {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     if (!ss.getSheetByName(CONFIG.REG_SHEET)) setup();
     const reg = ss.getSheetByName(CONFIG.REG_SHEET);
+    if (reg.getRange(1, REG_HEADERS.length).getValue() === '') reg.getRange(1, REG_HEADERS.length).setValue('課程');   // 舊版試算表補上「課程」欄
     const rows = reg.getLastRow() > 1 ? reg.getRange(2, 1, reg.getLastRow() - 1, REG_HEADERS.length).getValues() : [];
 
-    // 同一梯次、同一支手機已報名過 → 不重複存檔
+    // 同一梯次、同一支手機已報名過 → 不重複存檔（主題課程可以重複預約，只擋 3 天內的重複送出）
+    const since = Date.now() - 3 * 24 * 60 * 60 * 1000;
     const dup = rows.some(function (r) {
-      return String(r[2]) === d.session && String(r[4]).replace(/\D/g, '') === digits.replace(/\D/g, '') && String(r[1]) !== '已取消';
+      return String(r[2]) === d.session && String(r[4]).replace(/\D/g, '') === digits.replace(/\D/g, '') && String(r[1]) !== '已取消' &&
+        (!d.topic || (r[0] instanceof Date && r[0].getTime() > since));
     });
     if (dup) return json_({ ok: true, status: 'duplicate' });
 
@@ -146,7 +151,7 @@ function doPost(e) {
     }
 
     reg.appendRow([new Date(), status, d.session, safe_(d.name), "'" + d.phone, safe_(d.email), safe_(d.line_id),
-      d.people, safe_(d.goal), safe_(d.note), '同意', d.page]);
+      d.people, safe_(d.goal), safe_(d.note), '同意', d.page, d.course]);
 
     notify_(d, status);
     return json_({ ok: true, status: status === '候補' ? 'waitlist' : 'confirmed' });
@@ -180,23 +185,23 @@ function notify_(d, status) {
       waiting ? '您選擇的梯次目前已額滿，已為您登記候補，有名額時將優先通知您。'
               : '我們已收到您的預約，將盡快與您聯繫，確認繳費與上課細節。',
       '',
-      '課程：' + CONFIG.COURSE,
-      '梯次：' + d.session,
+      '課程：' + d.course,
+      d.topic ? null : '梯次：' + d.session,
       '人數：' + d.people + ' 位',
       '',
-      '漫琳聲音美學期待與您相遇，共同展開一場屬於自己的覺醒之旅。',
+      d.topic ? '漫琳聲音美學期待與您相遇。' : '漫琳聲音美學期待與您相遇，共同展開一場屬於自己的覺醒之旅。',
       '',
       CONFIG.BRAND,
       CONFIG.CONTACT,
       '（此信由系統自動寄出；如有問題，直接回覆這封信即可）',
-    ].join('\n');
-    MailApp.sendEmail({ to: d.email, subject: '【' + CONFIG.COURSE + '】' + (waiting ? '候補登記' : '預約確認') + '｜' + CONFIG.BRAND,
+    ].filter(function (x) { return x !== null; }).join('\n');
+    MailApp.sendEmail({ to: d.email, subject: '【' + d.course + '】' + (waiting ? '候補登記' : '預約確認') + '｜' + CONFIG.BRAND,
       body: body, name: '漫琳聲音美學', replyTo: CONFIG.ADMIN_EMAIL });
   }
   if (CONFIG.ADMIN_EMAIL) {
-    MailApp.sendEmail({ to: CONFIG.ADMIN_EMAIL, subject: '【新報名・' + status + '】' + d.session + '｜' + d.name,
+    MailApp.sendEmail({ to: CONFIG.ADMIN_EMAIL, subject: '【新報名・' + status + '】' + (d.topic ? d.course : d.session) + '｜' + d.name,
       body: ['姓名：' + d.name, '手機：' + d.phone, 'Email：' + d.email, 'LINE ID：' + (d.line_id || '—'),
-        '梯次：' + d.session, '人數：' + d.people, '希望獲得：' + (d.goal || '—'), '備註：' + (d.note || '—')].join('\n'),
+        '課程：' + d.course, '梯次：' + d.session, '人數：' + d.people, '希望獲得：' + (d.goal || '—'), '備註：' + (d.note || '—')].join('\n'),
       replyTo: d.email });
   }
 }

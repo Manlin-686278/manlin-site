@@ -4,17 +4,17 @@
    ========================================================= */
 :root {
   /* 希臘風配色：大理石白＋金＋愛琴海藍 */
-  --forest: #2A5C93;     /* 愛琴海藍：主要按鈕 */
-  --forest-deep: #15335C;/* 深海藍：課程區、頁尾 */
-  --ink: #1B2A44;        /* 標題（深藍墨色） */
-  --text: #3B4457;       /* 內文 */
+  --forest: #1F5EA8;     /* 聖托里尼藍：主要按鈕 */
+  --forest-deep: #0F2F5C;/* 深愛琴海藍：課程區、頁尾 */
+  --ink: #13396A;        /* 標題（愛琴海藍） */
+  --text: #34405A;       /* 內文 */
   --muted: #646D80;      /* 次要文字 */
   --gold-ink: #85642F;   /* 淺底上的金色小字（較深，比較好讀） */
   --gold: #B48E4E;       /* 金色細線、英文小標 */
   --gold-soft: #E2CD9C;
-  --cream: #FCFBF8;      /* 大理石白底 */
-  --beige: #EDF2F8;      /* 首屏：淡天藍白 */
-  --sage: #F2F5F9;       /* 淡藍灰白底 */
+  --cream: #FFFFFF;      /* 純白底（希臘白牆） */
+  --beige: #DCEAF7;      /* 首屏：晴空藍 */
+  --sage: #EAF2FA;       /* 淡海藍底 */
   --card: #FFFFFF;
   --line-green: #06C755;
   --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
@@ -205,11 +205,11 @@ body.space-airy { --sec-y: 88px; }
   box-shadow: 0 0 0 8px rgba(255, 252, 244, .7), 0 0 0 9px rgba(176, 141, 87, .4);
 }
 /* 光環：圓形照片＋緩慢旋轉的虛線光環與柔光 */
-.pf--halo > img { aspect-ratio: 1; border-radius: 50%; border: 6px solid #fffaf0; box-shadow: 0 0 0 1px var(--gold-soft), 0 18px 40px rgba(18, 38, 66, .16); }
+.pf--halo > img { aspect-ratio: 1; border-radius: 50%; border: 6px solid #FFFFFF; box-shadow: 0 0 0 1px var(--gold-soft), 0 18px 40px rgba(18, 38, 66, .16); }
 .pf--halo::before { inset: -18px; border-radius: 50%; border: 1.5px dashed rgba(176, 141, 87, .6); animation: spin 48s linear infinite; }
 .pf--halo::after { inset: -8%; border-radius: 50%; z-index: 0; background: radial-gradient(circle, rgba(240, 214, 150, .45), transparent 68%); filter: blur(12px); }
 /* 古典金角：米白襯邊＋四角金色角花 */
-.pf--gold > img { aspect-ratio: 4 / 5; border-radius: 3px; border: 10px solid #fffaf0; box-shadow: 0 0 0 1px rgba(176, 141, 87, .55), 0 18px 40px rgba(18, 38, 66, .14); }
+.pf--gold > img { aspect-ratio: 4 / 5; border-radius: 3px; border: 10px solid #FFFFFF; box-shadow: 0 0 0 1px rgba(176, 141, 87, .55), 0 18px 40px rgba(18, 38, 66, .14); }
 .pf--gold::before { inset: -10px; border: 1px solid rgba(176, 141, 87, .45); border-radius: 4px; }
 .pf--gold::after {
   inset: -18px; --c: var(--gold);
@@ -279,7 +279,7 @@ body.space-airy { --sec-y: 88px; }
 .card p { margin: 0; font-size: .93rem; color: var(--text); line-height: 1.85; }
 
 /* 四種陪伴：立體圓章插圖 */
-.card--art { text-align: center; padding-top: 30px; background: linear-gradient(180deg, #fffdf8, var(--card) 60%); }
+.card--art { text-align: center; padding-top: 30px; background: linear-gradient(180deg, #F4F8FD, var(--card) 55%); }
 .card__art { position: relative; width: min(170px, 78%); margin: 0 auto 20px; transform: translateZ(40px); }
 .card__art img {
   position: relative; z-index: 1; width: 100%; height: auto;
@@ -298,7 +298,7 @@ body.space-airy { --sec-y: 88px; }
 .card--art .card__no { font-size: 1.5rem; margin-bottom: .4em; }
 
 /* 探索更多：金色拱窗插圖 */
-.card--explore { text-align: center; padding-top: 26px; background: linear-gradient(180deg, #fffdf8, var(--card) 60%); }
+.card--explore { text-align: center; padding-top: 26px; background: linear-gradient(180deg, #F4F8FD, var(--card) 55%); }
 .card__arch { position: relative; width: min(150px, 72%); margin: 0 auto 18px; }
 .card__arch::before { /* 拱窗後方的柔光 */
   content: ""; position: absolute; inset: 8% -12% -4%; border-radius: 50% 50% 20% 20%;
@@ -318,17 +318,17 @@ body.space-airy { --sec-y: 88px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 /* 深色夜空底，讓金色圖卡發光 */
 .section--night {
-  color: #d9d5c5;
+  color: #DCE5F0;
   background:
     radial-gradient(ellipse 70% 45% at 50% 0%, rgba(214, 180, 110, .2), transparent 70%),
-    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(120, 150, 130, .18), transparent 70%),
-    linear-gradient(180deg, #1d2826 0%, #243230 55%, #1e2a27 100%);
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(80, 140, 210, .2), transparent 70%),
+    linear-gradient(180deg, #0D2A52 0%, #123766 55%, #0D2A52 100%);
 }
 .section--night .wrap { position: relative; z-index: 1; }
 .section--night .heading h2 { color: #fbf6e8; }
 .section--night .heading .eyebrow { color: var(--gold-soft); }
 .section--night .center-text { color: #cfd8e3; }
-.section--night .small-note, .section--night .studio__note { color: #a9a697; }
+.section--night .small-note, .section--night .studio__note { color: #A9B8CC; }
 .section--night .btn--outline { color: var(--gold-soft); border-color: var(--gold-soft); }
 .section--night .btn--outline:hover { background: var(--gold-soft); color: var(--forest-deep); }
 .section--night .emblem { box-shadow: 0 0 0 6px rgba(220, 203, 166, .12), 0 0 40px rgba(240, 210, 140, .35); }
@@ -364,7 +364,7 @@ body.space-airy { --sec-y: 88px; }
 .studio__note { color: var(--muted); font-size: .9rem; margin-top: 28px; }
 
 /* 頻率跑馬燈 */
-.marquee { overflow: hidden; background: linear-gradient(90deg, #ece2c8, #f7f0dd, #ece2c8); border-block: 1px solid var(--gold-soft); padding: 14px 0; }
+.marquee { overflow: hidden; background: linear-gradient(90deg, #D6E6F6, #F4F8FD, #D6E6F6); border-block: 1px solid var(--gold-soft); padding: 14px 0; }
 .marquee__track { display: flex; width: max-content; align-items: center; gap: 28px; animation: marquee 48s linear infinite; }
 .marquee span { font-family: var(--latin); color: var(--gold); font-size: 1.2rem; letter-spacing: .1em; white-space: nowrap; }
 .marquee b { font-family: var(--serif); color: var(--ink); font-weight: 600; font-size: 1rem; margin-left: .5em; letter-spacing: .2em; }
@@ -712,7 +712,7 @@ body.space-airy { --sec-y: 88px; }
 @media (min-width: 760px) { .shop-list { grid-template-columns: repeat(3, 1fr); gap: 22px; } }
 
 /* ---------- 諮詢按鈕區 ---------- */
-.consult { background: linear-gradient(180deg, var(--cream), #efe6d2); padding: 56px 0; text-align: center; border-top: 1px solid rgba(201, 169, 110, .25); }
+.consult { background: linear-gradient(180deg, var(--cream), #DCEAF7); padding: 56px 0; text-align: center; border-top: 1px solid rgba(201, 169, 110, .25); }
 .consult__heading { font-family: var(--serif); font-size: clamp(1.15rem, 4.6vw, 1.45rem); color: var(--ink); letter-spacing: .14em; margin: 0 0 .4em; }
 .consult__text { color: var(--muted); margin: 0 auto 1.4em; max-width: 520px; }
 .btn--pill {
@@ -753,7 +753,7 @@ body.space-airy { --sec-y: 88px; }
 .footer__nav a:hover { color: var(--gold-soft); }
 
 /* ---------- 品牌理念：四大面向 ---------- */
-.section--dawn { background: linear-gradient(180deg, #f8f1e4 0%, #f3ead8 55%, #e6ecf2 100%); }
+.section--dawn { background: linear-gradient(180deg, #FFFFFF 0%, #EAF2FA 55%, #D6E6F6 100%); }
 .heading__lotus { width: 64px; height: 40px; color: var(--gold); margin: 0 auto 8px; display: block; }
 .pillars__text { text-align: center; font-family: var(--serif); color: var(--muted); font-size: .95rem; line-height: 2.1; letter-spacing: .08em; max-width: 600px; margin: 0 auto 28px; }
 .pillars { position: relative; width: min(440px, 100%); aspect-ratio: 1; margin: 0 auto 20px; }
@@ -902,19 +902,15 @@ body.space-airy { --sec-y: 88px; }
 }
 @media (min-width: 1100px) { .hub-list { grid-template-columns: repeat(3, 1fr); } .hub-card { grid-template-columns: 1fr; text-align: center; } .hub-card__img { width: 150px; margin: 0 auto; } }
 
-/* ---------- 卡片「了解更多」 ---------- */
-.card__more {
-  display: inline-flex; align-items: center; gap: .45em; margin-top: auto; padding: .5em 1.2em; font-size: .88rem; letter-spacing: .14em;
-  color: var(--forest); text-decoration: none; border: 1px solid rgba(176, 141, 87, .55); border-radius: 999px; background: rgba(255, 255, 255, .7);
-  transition: background-color .35s, color .35s, border-color .35s;
-}
-.card__more svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: translate .35s var(--ease); }
-.card__more:hover, .card__more:focus-visible { background: var(--forest); color: #fff; border-color: var(--forest); }
-.card__more:hover svg { translate: 3px 0; }
-.card--explore { display: flex; flex-direction: column; align-items: center; }
-.card--explore p { margin-bottom: 16px; }
-.hub-card .card__more { margin-top: 10px; }
-
+/* ---------- 探索卡片：整張卡片可點，進入課程介紹頁 ---------- */
+.card--explore { position: relative; cursor: pointer; }
+.card__link { color: inherit; text-decoration: none; }
+.card__link::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.card__link:focus-visible { outline: none; }
+.card--explore:has(.card__link:focus-visible) { outline: 2px solid var(--forest); outline-offset: 3px; }
+.card--explore:hover h3 { color: var(--forest); }
+.hub-card__link { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; transition: color .3s, border-color .3s; }
+.hub-card__link:hover { color: var(--forest); border-color: var(--gold); }
 /* ---------- 課程介紹頁（/courses/chakra/ 等） ---------- */
 .topic-hero { position: relative; overflow: hidden; background: var(--beige); padding: calc(var(--header-h) + 34px) 0 48px; }
 .topic-hero__inner { position: relative; display: grid; gap: 28px; align-items: center; }
@@ -950,3 +946,38 @@ body.space-airy { --sec-y: 88px; }
   .topic__grid { grid-template-columns: 1fr 1fr; }
   .topic-more__list { grid-template-columns: repeat(5, 1fr); }
 }
+
+/* =========================================================
+   希臘風點綴：回紋（Greek key）金邊、藍白拱窗
+   ========================================================= */
+:root {
+  --meander: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 13h24V1H6v8h12V5h-8' fill='none' stroke='%23B48E4E' stroke-width='1.3'/%3E%3C/svg%3E");
+  --meander-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 13h24V1H6v8h12V5h-8' fill='none' stroke='%23E2CD9C' stroke-width='1.3'/%3E%3C/svg%3E");
+}
+/* 頁首：白底＋藍色細線 */
+.topbar { background: rgba(255, 255, 255, .92); border-bottom: 1px solid rgba(31, 94, 168, .22); }
+.topbar.is-scrolled { background: rgba(255, 255, 255, .97); }
+/* 首屏與頁首區塊：晴空藍漸層；內頁頁首下緣加金色回紋帶（首頁首屏已有聲波金線，不重複） */
+.hero, .page-head, .topic-hero { background: linear-gradient(180deg, #CFE2F5 0%, #E4EFFA 55%, #F7FAFE 100%); }
+.page-head::after, .topic-hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; width: auto; transform: none; height: 14px; z-index: 2;
+  background: var(--meander) repeat-x 0 0 / 28px 14px; opacity: .85;
+}
+/* 深藍區塊與頁尾：上緣淺金回紋 */
+.section--forest, .section--night, .footer { position: relative; }
+.section--forest::before, .section--night::after, .footer::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 14px; pointer-events: none;
+  background: var(--meander-light) repeat-x 0 0 / 28px 14px; opacity: .55;
+}
+/* 區塊標題：愛琴海藍，下方金色菱形線 */
+.heading h2 { color: var(--ink); }
+/* 卡片：白底、上緣藍色細邊、拱窗照片 */
+.card { border-top: 3px solid var(--forest); }
+.card--explore .card__arch img { border-radius: 999px 999px 4px 4px; }
+.hub-card, .topic__box, .topic__info { border-top: 3px solid var(--forest); }
+.hub-card__img { border-radius: 999px 999px 4px 4px; }
+/* 次要按鈕：藍框 */
+.btn--outline { color: var(--forest); border-color: var(--forest); }
+.btn--outline:hover { background: var(--forest); color: #fff; }
+/* 白色區塊之間的分隔：淡藍 */
+.section--cream + .section--cream { border-top: 1px solid rgba(31, 94, 168, .1); }

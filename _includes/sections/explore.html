@@ -11,13 +11,12 @@
             {% if ex_img and ex_img != empty %}<div class="card__arch" aria-hidden="true">
               <img src="{{ ex_img | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" alt="" width="300" height="350" loading="lazy">
             </div>{% endif %}
-            <h3>{{ e.title | escape }}</h3>
+            <h3>{% if e.slug and e.slug != empty %}<a class="card__link" href="{{ '/courses/' | relative_url }}{{ e.slug }}/">{{ e.title | escape }}</a>{% else %}{{ e.title | escape }}{% endif %}</h3>
             <p>{{ e.text | escape }}</p>
-            {% if e.slug and e.slug != empty %}<a class="card__more" href="{{ '/courses/' | relative_url }}{{ e.slug }}/">{{ s.explore.more_button | default: '了解更多' | escape }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><span class="visually-hidden">：{{ e.title | escape }}</span></a>{% endif %}
           </li>
           {% endfor %}
         </ul>{% endif %}
-        {% include sec-more.html link="/explore/" external=s.links.studio_url %}
+        {% include sec-more.html link="/courses/" %}
         {% if s.sections.faq and page.key != 'home' %}<div class="faq reveal">
           <h2 class="faq__title">{{ s.explore.faq_heading | escape }}</h2>
           {% for f in s.explore.faq %}<details>

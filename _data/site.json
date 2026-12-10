@@ -1,8 +1,8 @@
 {
   "hero": {
-    "photo": "/images/uploads/maureen-logo-lyre.jpg",
+    "photo": "/images/uploads/5645.webp",
     "frame_style": "soft",
-    "photo_alt": "漫琳｜聲音美學 Maureen 品牌標誌：金色里拉琴與月桂",
+    "photo_alt": "漫琳｜聲音美學 Maureen：愛琴海畔的頌缽與金色里拉琴",
     "eyebrow": "Sound Aesthetics · Aegean Five-Sense Wellness",
     "title_line1": "漫琳｜聲音美學",
     "title_line2": "愛琴海五感療癒",
@@ -65,8 +65,8 @@
     ]
   },
   "about": {
-    "photo": "/images/uploads/3999.webp",
-    "home_photo": "/images/uploads/4585.webp",
+    "photo": "/images/uploads/5617_0.webp",
+    "home_photo": "/images/uploads/5617_0.webp",
     "frame_style": "soft",
     "photo_alt": "漫琳 Maureen 老師的照片",
     "frame": "",
@@ -249,7 +249,9 @@
             "value": ""
           }
         ],
-        "note": ""
+        "note": "",
+        "signup_url": "",
+        "button": ""
       },
       {
         "slug": "astrology",
@@ -282,7 +284,9 @@
             "value": ""
           }
         ],
-        "note": "預約時請準備：出生年月日、出生時間、出生地。"
+        "note": "預約時請準備：出生年月日、出生時間、出生地。",
+        "signup_url": "",
+        "button": ""
       },
       {
         "slug": "soul",
@@ -315,7 +319,9 @@
             "value": ""
           }
         ],
-        "note": ""
+        "note": "",
+        "signup_url": "",
+        "button": ""
       },
       {
         "slug": "kabbalah",
@@ -348,7 +354,9 @@
             "value": ""
           }
         ],
-        "note": ""
+        "note": "",
+        "signup_url": "",
+        "button": ""
       },
       {
         "slug": "tarot",
@@ -381,7 +389,9 @@
             "value": ""
           }
         ],
-        "note": ""
+        "note": "",
+        "signup_url": "",
+        "button": ""
       },
       {
         "slug": "aroma",
@@ -414,7 +424,9 @@
             "value": ""
           }
         ],
-        "note": ""
+        "note": "",
+        "signup_url": "",
+        "button": ""
       }
     ],
     "more_button": "了解更多・線上報名",

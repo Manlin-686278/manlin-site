@@ -1,6 +1,6 @@
 {
   "hero": {
-    "photo": "/images/uploads/logo-yaolin-lyre.jpg",
+    "photo": "/images/uploads/5645_final_clean.webp",
     "frame_style": "soft",
     "photo_alt": "㻴琳｜聲音美學 Maureen 品牌標誌：金色里拉琴與月桂",
     "eyebrow": "Sound Aesthetics · Aegean Five-Sense Wellness",
@@ -97,6 +97,7 @@
     "intro": "㻴琳（Maureen）老師擁有長笛演奏與樂團指揮雙碩士學歷，以及二十餘年的音樂教育經驗。長期深耕音樂藝術、芳香療法、心理諮詢相關領域與心靈成長，致力於探索聲音、自然與人類內在生命之間的連結。她相信，音樂不僅是一門表演藝術，更是一種滋養心靈、感受生命與探索自我的媒介。透過音樂、頌缽、芳香與五感體驗，讓藝術走出表演殿堂，成為現代人日常生活中溫暖而優雅的陪伴。",
     "groups": [
       {
+        "icon": "/images/greek/about-roles.png",
         "title": "現任身分",
         "items": [
           "古希臘愛琴海五感療癒系統創始人",
@@ -107,17 +108,17 @@
           "全方位身心靈講師",
           "300A3區珍愛獅子會會員",
           "德申台北第一分會會員"
-        ],
-        "icon": "/images/greek/about-roles.png"
+        ]
       },
       {
+        "icon": "/images/greek/about-education.png",
         "title": "學歷",
         "items": [
           "長笛演奏 + 樂團指揮雙碩士"
-        ],
-        "icon": "/images/greek/about-education.png"
+        ]
       },
       {
+        "icon": "/images/greek/about-certs.png",
         "title": "專業證照",
         "items": [
           "國際尼泊爾頌缽師證照",
@@ -125,18 +126,17 @@
           "英國 TQUK 心理諮詢師證照",
           "美國 NAHA 高級芳療師證照",
           "韓國精油調香師證照"
-        ],
-        "icon": "/images/greek/about-certs.png"
+        ]
       },
       {
+        "icon": "/images/greek/about-fields.png",
         "title": "專長領域",
         "items": [
           "芳華太極能量芳療系統創始人",
           "塔羅占卜及國際認證課",
           "芳香頌缽音療及國際認證課",
           "個別心理諮詢與情緒芳療"
-        ],
-        "icon": "/images/greek/about-fields.png"
+        ]
       }
     ],
     "note": "上述為導師提供之學經歷；不代表具台灣心理師或醫事人員執業資格。"
@@ -151,16 +151,16 @@
     ],
     "pillars": [
       {
-        "text": "復興古老智慧",
-        "icon": "/images/greek/mission-column.png"
+        "icon": "/images/greek/mission-column.png",
+        "text": "復興古老智慧"
       },
       {
-        "text": "開啟五感美學",
-        "icon": "/images/greek/mission-lotus.png"
+        "icon": "/images/greek/mission-lotus.png",
+        "text": "開啟五感美學"
       },
       {
-        "text": "滋養現代生命",
-        "icon": "/images/greek/mission-olive.png"
+        "icon": "/images/greek/mission-olive.png",
+        "text": "滋養現代生命"
       }
     ],
     "motto": "讓聲音滋養心靈，讓五感喚醒生命，讓美成為一種生活方式。",
@@ -504,8 +504,8 @@
     "gallery": true,
     "register": true,
     "explore": true,
-    "faq": true,
-    "mission": true
+    "mission": true,
+    "faq": true
   },
   "links": {
     "line_url": "https://lin.ee/N9G8Po4",

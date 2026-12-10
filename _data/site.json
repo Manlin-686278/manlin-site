@@ -1,8 +1,8 @@
 {
   "hero": {
-    "photo": "/images/uploads/5645.webp",
+    "photo": "/images/uploads/logo-yaolin-lyre.jpg",
     "frame_style": "soft",
-    "photo_alt": "㻴琳｜聲音美學 Maureen：愛琴海畔的頌缽與金色里拉琴",
+    "photo_alt": "㻴琳｜聲音美學 Maureen 品牌標誌：金色里拉琴與月桂",
     "eyebrow": "Sound Aesthetics · Aegean Five-Sense Wellness",
     "title_line1": "㻴琳｜聲音美學",
     "title_line2": "愛琴海五感療癒",
@@ -486,6 +486,7 @@
     ]
   },
   "footer": {
+    "logo": "/images/uploads/logo-yaolin-lyre.jpg",
     "name": "㻴琳 Maureen｜聲音美學",
     "motto": "古希臘愛琴海五感療癒系統創始人\n復興古老智慧・開啟五感美學・滋養現代生命",
     "motto_en": "Awaken Your Senses, Harmonize Your Soul.",
@@ -519,8 +520,8 @@
   "meta": {
     "title": "㻴琳 Maureen｜聲音美學・愛琴海五感療癒",
     "description": "㻴琳 Maureen，聲音美學家、古希臘愛琴海五感療癒系統創始人。以音樂藝術為根基，融合頌缽、芳香、地中海飲食、溫泉與希臘藝術五感美學，復興古老智慧，開啟五感美學，滋養現代生命。",
-    "og_image": "/images/og-share.jpg",
-    "share_suffix": "?v=3"
+    "og_image": "/images/og-share-yaolin.jpg",
+    "share_suffix": "?v=4"
   },
   "buttons": {
     "line": "加入 LINE 諮詢",

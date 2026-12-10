@@ -80,6 +80,7 @@
 
   <footer class="footer">
     <div class="wrap wrap--narrow">
+      {% if s.footer.logo and s.footer.logo != empty %}<img class="footer__logo" src="{{ s.footer.logo | relative_url }}" alt="{{ s.footer.name | escape }}" width="420" height="236" loading="lazy">{% endif %}
       <p class="footer__name">{{ s.footer.name | escape }}</p>
       <p class="footer__motto">{{ s.footer.motto | escape | newline_to_br }}</p>
       <p class="footer__en" lang="en">{{ s.footer.motto_en | escape }}</p>

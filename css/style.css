@@ -1063,3 +1063,5 @@ body.space-airy { --sec-y: 88px; }
 .figures__list b { font-family: var(--serif); font-weight: 600; color: var(--ink); font-size: .95rem; letter-spacing: .06em; }
 .figures__list span { font-size: .86rem; color: var(--muted); line-height: 1.7; }
 @media (max-width: 600px) { .figures__list { grid-template-columns: 1fr; gap: 26px; } .figures__list img { max-width: 160px; } }
+/* 頁尾：品牌 Logo */
+.footer__logo { display: block; width: min(380px, 82%); height: auto; margin: 0 auto 18px; border-radius: 12px; box-shadow: 0 0 0 1px rgba(226, 205, 156, .35), 0 14px 30px rgba(0, 0, 0, .3); }

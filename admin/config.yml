@@ -663,6 +663,7 @@ collections:
             widget: object
             collapsed: true
             fields:
+              - { name: logo, label: 頁尾 Logo 圖（橫式；留空則不顯示）, widget: image, required: false }
               - { name: name, label: 名稱, widget: string }
               - { name: motto, label: 中文標語（按 Enter 換行）, widget: text }
               - { name: motto_en, label: 英文標語, widget: string }

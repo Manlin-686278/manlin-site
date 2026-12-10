@@ -5,23 +5,23 @@
   "button": "了解更多",
   "entries": [
     {
-      "title": "品牌理念",
-      "en": "Our Philosophy",
-      "text": "以樂為藥，讓祝福有聲。認識漫琳的聲音美學與四大面向。",
+      "title": "古希臘理念",
+      "en": "Ancient Greek Wisdom",
+      "text": "追尋古希臘的療癒智慧，古老身心涵養理念的當代復興。",
       "link": "/philosophy/",
-      "icon": "/images/icons/philosophy.svg"
+      "icon": "/images/senses/sight.svg"
     },
     {
-      "title": "聲音美學",
-      "en": "Sound & Wellbeing",
-      "text": "古典音樂、頌缽與芳香，四種溫柔的陪伴。",
+      "title": "五感療癒系統",
+      "en": "Five-Sense Wellness",
+      "text": "聽覺、嗅覺、味覺、觸覺、視覺，五感交融的生活美學。",
       "link": "/method/",
-      "icon": "/images/icons/method.svg"
+      "icon": "/images/senses/hearing.svg"
     },
     {
       "title": "關於漫琳",
       "en": "Meet Maureen",
-      "text": "長笛演奏與樂團指揮雙碩士，二十餘年音樂教育經驗。",
+      "text": "聲音美學家・古希臘愛琴海五感療癒系統創始人，長笛演奏與樂團指揮雙碩士。",
       "link": "/about/",
       "icon": "/images/icons/about.svg"
     },
@@ -48,9 +48,9 @@
     }
   ],
   "more_heading": "繼續探索",
-  "consult_heading": "想多了解頌缽與聲音美學？",
-  "consult_text": "歡迎加入 LINE 與漫琳聊聊，也能收到最新的頌缽活動消息。",
-  "consult_button": "免費諮詢・更多頌缽活動",
+  "consult_heading": "想多了解聲音美學與五感療癒？",
+  "consult_text": "歡迎加入 LINE 與漫琳聊聊，也能收到最新的課程、講座與五感體驗消息。",
+  "consult_button": "免費諮詢・最新課程活動",
   "consult_url": "",
   "shop_label": "漫琳嚴選好物",
   "shop_url": "https://lin.ee/umhJeul"

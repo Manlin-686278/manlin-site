@@ -125,17 +125,15 @@ body.space-airy { --sec-y: 88px; }
 .topbar__inner { height: 100%; width: min(1180px, 100% - 28px); margin-inline: auto; display: flex; align-items: center; gap: 14px; }
 .brand { text-decoration: none; display: flex; align-items: center; gap: 10px; margin-right: auto; cursor: pointer; }
 .brand__text { display: flex; flex-direction: column; line-height: 1.25; }
-/* 品牌圖示：金色圓章＋蓮花＋聲波，聲波由內向外輪流亮起 */
+
 .mark { width: 58px; height: 58px; flex: none; overflow: visible; filter: drop-shadow(0 2px 3px rgba(125, 95, 48, .3)) drop-shadow(0 6px 10px rgba(125, 95, 48, .12)); transition: transform .6s var(--ease), width .35s var(--ease), height .35s var(--ease); }
 .topbar.is-scrolled .mark { width: 48px; height: 48px; }
-.mark__ring { transform-origin: 24px 24px; animation: spin 24s linear infinite; }
-.mark__waves path { opacity: .15; animation: markWave 2.8s ease-in-out infinite; }
-.mark__waves .w2 { animation-delay: .35s; }
-.mark__waves .w3 { animation-delay: .7s; }
-@keyframes markWave { 0%, 100% { opacity: .15; } 35% { opacity: 1; } 70% { opacity: .15; } }
-.mark__lotus { transform-origin: 24px 34px; animation: markBreathe 5.6s ease-in-out infinite; }
-@keyframes markBreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-.mark__spark { transform-origin: 33.5px 13.5px; animation: markSpark 3.6s ease-in-out infinite; }
+/* 品牌圖示：金色里拉琴＋月桂；琴弦輕輕閃動、月桂緩慢呼吸 */
+.mark__laurel { transform-origin: 24px 40px; animation: markBreathe 6s ease-in-out infinite; }
+@keyframes markBreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.mark__strings { animation: markWave 2.8s ease-in-out infinite; }
+@keyframes markWave { 0%, 100% { opacity: .55; } 40% { opacity: 1; } }
+.mark__spark { transform-origin: 33.4px 8.6px; animation: markSpark 3.6s ease-in-out infinite; }
 @keyframes markSpark { 0%, 100% { opacity: .2; transform: scale(.5); } 50% { opacity: 1; transform: scale(1.4); } }
 .brand__name, .topbar .btn--outline { white-space: nowrap; }
 @media (max-width: 600px) {
@@ -148,8 +146,8 @@ body.space-airy { --sec-y: 88px; }
 }
 @media (max-width: 420px) { .brand__sub { display: none; } }
 .brand:hover .mark { transform: rotate(-8deg) scale(1.08); }
-.brand:hover .mark__ring { animation-duration: 6s; }
-.brand:hover .mark__waves path { animation-duration: 1.4s; }
+.brand:hover .mark__laurel { animation-duration: 2.4s; }
+.brand:hover .mark__strings { animation-duration: 1.2s; }
 .brand__name { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; color: var(--ink); letter-spacing: .14em; }
 .brand__name span { font-family: var(--latin); font-size: 1.15em; letter-spacing: .06em; }
 .brand__sub { font-size: .66rem; letter-spacing: .24em; color: var(--muted); text-transform: uppercase; }
@@ -570,7 +568,7 @@ body.space-airy { --sec-y: 88px; }
 .js .heading.reveal .eyebrow::after { transform-origin: 0 50%; }
 .js .heading.reveal.is-in .eyebrow::before, .js .heading.reveal.is-in .eyebrow::after { transform: scaleX(1); }
 .js .heading.reveal.is-in h2::after { animation: diamond 1.6s var(--ease) .4s both; }
-@keyframes diamond { from { opacity: 0; transform: rotate(-180deg) scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes diamond { from { opacity: 0; transform: scaleX(.2); } to { opacity: 1; transform: none; } }
 
 /* 滑鼠移動時的立體傾斜與反光（由 main.js 加上 .glare） */
 .tilt { transform-style: preserve-3d; will-change: transform; }
@@ -985,3 +983,39 @@ body.space-airy { --sec-y: 88px; }
 #explore .sec-more { margin-top: 44px; }
 #explore .btn--more { background: var(--forest); color: #fff; border-color: var(--forest); padding: .95em 2.8em; font-size: 1.02rem; box-shadow: 0 12px 28px rgba(31, 94, 168, .25); }
 #explore .btn--more:hover { background: var(--gold); border-color: var(--gold); }
+/* =========================================================
+   品牌重新定位：古希臘愛琴海五感療癒
+   ========================================================= */
+/* 標題下方：金色月桂分隔線（取代原本的菱形） */
+.heading h2::after, .register h2::after {
+  content: ""; width: 120px; height: 18px; margin: 14px auto 0;
+  background: url("../images/laurel-divider.svg") center / contain no-repeat;
+}
+/* 首屏：老師的 Logo 橫幅 */
+.hero__photo:has(img[src*="maureen-logo"]) { width: min(560px, 100%); }
+.hero__photo img[src*="maureen-logo"] { border-radius: 14px; border: 1px solid rgba(201, 169, 110, .6); box-shadow: 0 24px 50px rgba(15, 47, 92, .28), 0 0 0 8px rgba(255, 255, 255, .7); }
+.hero__photo:has(img[src*="maureen-logo"]) .ripple { display: none; }
+.hero h1 .shimmer { white-space: nowrap; }
+/* 五感療癒系統：五張卡片一排 */
+#method .cards--4:has(> li:nth-child(5)) { max-width: none; }
+@media (min-width: 1100px) { #method .cards--4:has(> li:nth-child(5)) { grid-template-columns: repeat(5, 1fr); gap: 18px; } }
+#method .card__art img { border-radius: 50%; }
+#method .card__halo { border-color: rgba(31, 94, 168, .35); }
+#method .card h3 { font-size: 1.02rem; line-height: 1.6; letter-spacing: .06em; }
+#method .card p { font-size: .92rem; }
+/* 品牌使命（深藍底） */
+.mission { text-align: center; color: #DCE5F0; }
+.heading--light h2 { color: #fff; }
+.mission__p { font-family: var(--serif); line-height: 2.1; letter-spacing: .06em; color: #DCE5F0; }
+.mission__pillars { list-style: none; margin: 40px auto 34px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 640px; }
+.mission__pillars li { display: flex; flex-direction: column; align-items: center; gap: 12px; font-family: var(--serif); color: #fff; letter-spacing: .16em; font-size: 1.02rem; }
+.mission__col { /* 希臘柱 */
+  width: 34px; height: 64px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 64'%3E%3Cg fill='none' stroke='%23E2CD9C' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M2 5h30M4 9h26M3 5q-2-4 3-4M31 5q2-4-3-4M7 12v44M12 12v44M17 12v44M22 12v44M27 12v44M4 56h26M2 60h30M1 63h32'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+.mission__motto { font-family: var(--serif); color: var(--gold-soft); font-size: clamp(1.02rem, 3.6vw, 1.2rem); letter-spacing: .12em; line-height: 2; margin-bottom: .4em; }
+.mission__en { font-family: var(--latin); font-style: italic; color: #fff; font-size: 1.15rem; letter-spacing: .08em; }
+.mission .btn--more { background: transparent; color: var(--gold-soft); border-color: var(--gold-soft); }
+.mission .btn--more:hover { background: var(--gold-soft); color: var(--forest-deep); }
+@media (max-width: 600px) { .mission__pillars li { font-size: .9rem; letter-spacing: .1em; } }.nav a { white-space: nowrap; }
+.brand__sub { white-space: nowrap; }

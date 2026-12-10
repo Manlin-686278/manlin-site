@@ -541,6 +541,18 @@ collections:
                     field: { name: item, label: 條目, widget: string }
               - { name: note, label: 資歷下方說明（建議保留）, widget: text }
 
+          - name: mission
+            label: 4-1. 品牌使命（深藍底區塊）
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: 英文小字, widget: string }
+              - { name: heading, label: 標題, widget: string }
+              - { name: paragraphs, label: 段落, widget: list, field: { name: p, label: 段落, widget: text } }
+              - { name: pillars, label: 三根希臘柱下的文字（建議 3 項）, widget: list, field: { name: item, label: 文字, widget: string } }
+              - { name: motto, label: 中文標語, widget: string }
+              - { name: motto_en, label: 英文標語, widget: string }
+
           - name: studio
             label: 5. 八吉祥・八種生命祝福
             widget: object
@@ -665,6 +677,7 @@ collections:
               - { name: gallery, label: 活動剪影（有相片時才顯示）, widget: boolean, default: true }
               - { name: register, label: 報名區＋右下角報名按鈕, widget: boolean, default: true }
               - { name: explore, label: 探索更多, widget: boolean, default: true }
+              - { name: mission, label: 品牌使命, widget: boolean, default: true }
               - { name: faq, label: 常見問題, widget: boolean, default: true }
 
           - name: links

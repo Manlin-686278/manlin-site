@@ -1,0 +1,15 @@
+    {% assign mi = s.mission %}{% if s.sections.mission and mi %}<!-- 品牌使命 -->
+    <section class="section section--forest mission" id="mission">
+      <div class="wrap wrap--narrow">
+        <header class="heading heading--light reveal">
+          <p class="eyebrow eyebrow--light" lang="en">{{ mi.eyebrow | escape }}</p>
+          <h2>{{ mi.heading | escape }}</h2>
+        </header>
+        {% for p in mi.paragraphs %}<p class="mission__p reveal">{{ p | escape }}</p>
+        {% endfor %}
+        {% if mi.pillars and mi.pillars != empty %}<ul class="mission__pillars reveal">{% for x in mi.pillars %}<li><span class="mission__col" aria-hidden="true"></span>{{ x | escape }}</li>{% endfor %}</ul>{% endif %}
+        {% if mi.motto and mi.motto != empty %}<p class="mission__motto reveal">{{ mi.motto | escape }}</p>{% endif %}
+        {% if mi.motto_en and mi.motto_en != empty %}<p class="mission__en reveal" lang="en">{{ mi.motto_en | escape }}</p>{% endif %}
+        {% include sec-more.html link="/philosophy/" %}
+      </div>
+    </section>{% endif %}

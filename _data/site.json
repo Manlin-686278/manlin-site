@@ -1,6 +1,7 @@
 {
   "hero": {
     "photo": "/images/uploads/5645_final_clean.webp",
+    "photo_focus": "",
     "frame_style": "soft",
     "photo_alt": "㻴琳｜聲音美學 Maureen 品牌標誌：金色里拉琴與月桂",
     "eyebrow": "Sound Aesthetics · Aegean Five-Sense Wellness",
@@ -84,6 +85,7 @@
   },
   "about": {
     "photo": "/images/uploads/5617_0.webp",
+    "photo_focus": "",
     "home_photo": "/images/uploads/5617_0.webp",
     "frame_style": "soft",
     "photo_alt": "㻴琳 Maureen 老師的照片",
@@ -250,7 +252,8 @@
     "items": [
       {
         "slug": "chakra",
-        "image": "/images/uploads/溫暖靜謐的頌缽冥想時光-3.webp",
+        "image": "/images/uploads/暖金光下的藍紋音療水療時光.webp",
+        "image_focus": "",
         "title": "七脈輪深度頌缽課",
         "en": "Seven Chakras · Singing Bowl",
         "text": "以頌缽聲音陪伴七個脈輪的覺察，在深層聆聽中安靜下來。",
@@ -286,7 +289,8 @@
       },
       {
         "slug": "astrology",
-        "image": "/images/uploads/ChatGPT 圖像 2026年12月9日 上午09_44_05-1.webp",
+        "image": "/images/uploads/希臘海岸星象靜物畫.webp",
+        "image_focus": "",
         "title": "星座命盤運勢解析",
         "en": "Astrology Chart Reading",
         "text": "從個人星盤認識自己的特質與節奏，看見當下的生命課題。",
@@ -321,7 +325,8 @@
       },
       {
         "slug": "soul",
-        "image": "/images/uploads/ChatGPT 圖像 2026年12月9日 上午09_44_11-2.webp",
+        "image": "/images/uploads/聖托里尼陽光下的心靈閱讀.webp",
+        "image_focus": "",
         "title": "靈魂內在深度探索",
         "en": "Inner Soul Exploration",
         "text": "在安全的陪伴中向內探索，聆聽內心深處真正的聲音。",
@@ -356,7 +361,8 @@
       },
       {
         "slug": "kabbalah",
-        "image": "/images/uploads/ChatGPT 圖像 2026年12月9日 上午09_44_16-3.webp",
+        "image": "/images/uploads/金色生命之樹與地中海陽光-2.webp",
+        "image_focus": "",
         "title": "卡巴拉生命樹探索",
         "en": "Kabbalah · Tree of Life",
         "text": "以生命樹的智慧為地圖，梳理生命各個面向的平衡。",
@@ -391,7 +397,8 @@
       },
       {
         "slug": "tarot",
-        "image": "/images/uploads/ChatGPT 圖像 2026年12月9日 上午09_44_22-4.webp",
+        "image": "/images/uploads/地中海陽光下的星月太陽塔羅牌.webp",
+        "image_focus": "",
         "title": "塔羅占卜流年運勢",
         "en": "Tarot · Year Ahead",
         "text": "透過塔羅牌面的象徵，看見流年方向，帶著覺察做選擇。",
@@ -426,7 +433,8 @@
       },
       {
         "slug": "aroma",
-        "image": "/images/uploads/暖光頌缽與薰衣草靜物-1.webp",
+        "image": "/images/uploads/地中海陽光下的香氛靜物 亚洲欧美.webp",
+        "image_focus": "",
         "title": "情緒調香芳香指引",
         "en": "Emotional Aroma Blending",
         "text": "依當下的心情挑選植物香氣，調出一瓶屬於自己的香氛。",

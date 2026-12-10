@@ -31,7 +31,7 @@
         "en": "The Sound of Life",
         "tagline": "聆聽生命・舒緩壓力",
         "text": "在層層疊疊的聲音裡，讓身體先於思緒安靜下來，重新聽見屬於自己的節奏。",
-        "image": "/images/uploads/4097_0.webp",
+        "image": "/images/uploads/6070_0.webp",
         "image_alt": "一排金色頌缽與溫暖燭光"
       },
       {
@@ -39,7 +39,7 @@
         "en": "The Scent of Soul",
         "tagline": "香遇自己・安頓情緒",
         "text": "以植物的香氣作為引路，與當下的心情相遇，為自己帶回一份專屬的香氣祝福。",
-        "image": "/images/uploads/暖光頌缽與薰衣草靜物-1.webp",
+        "image": "/images/uploads/6068_0.webp",
         "image_alt": "精油瓶、薰衣草與頌缽的暖光靜物"
       },
       {
@@ -47,7 +47,7 @@
         "en": "Journey Within",
         "tagline": "回到當下・遇見自己",
         "text": "在溫柔的引導中回到呼吸與當下，練習接納此刻真實的自己。",
-        "image": "/images/uploads/溫暖靜謐的頌缽冥想時光-3.webp",
+        "image": "/images/uploads/6067_0.webp",
         "image_alt": "溫暖靜謐的頌缽冥想時光"
       },
       {
@@ -55,7 +55,7 @@
         "en": "The Harmony of Being",
         "tagline": "身心整合・回歸和諧",
         "text": "透過音樂與身體的溫和連結，讓內在的每一個面向，慢慢回到和諧。",
-        "image": "/images/uploads/4096_0.webp",
+        "image": "/images/uploads/6069_0.webp",
         "image_alt": "圓桌上排列的多個頌缽"
       }
     ]
@@ -64,10 +64,26 @@
     "eyebrow": "Your One-Day Retreat",
     "heading": "給自己一天，重新與生命相遇。",
     "steps": [
-      { "time": "Morning", "title": "晨・聆聽", "text": "以一段迎賓的儀式揭開序幕，在聲音裡，讓自己慢慢靜下來。" },
-      { "time": "Noon", "title": "午・香遇", "text": "與植物的香氣相遇，再用一段不趕時間的午間，好好照顧自己。" },
-      { "time": "Afternoon", "title": "午後・對話", "text": "在靜心與優雅的片刻之間，與內在對話，讓身心回到平衡。" },
-      { "time": "Dusk", "title": "黃昏・祝福", "text": "在聲音的包圍中深深休息，最後，為未來的自己留下一份祝福。" }
+      {
+        "time": "Morning",
+        "title": "晨・聆聽",
+        "text": "以一段迎賓的儀式揭開序幕，在聲音裡，讓自己慢慢靜下來。"
+      },
+      {
+        "time": "Noon",
+        "title": "午・香遇",
+        "text": "與植物的香氣相遇，再用一段不趕時間的午間，好好照顧自己。"
+      },
+      {
+        "time": "Afternoon",
+        "title": "午後・對話",
+        "text": "在靜心與優雅的片刻之間，與內在對話，讓身心回到平衡。"
+      },
+      {
+        "time": "Dusk",
+        "title": "黃昏・祝福",
+        "text": "在聲音的包圍中深深休息，最後，為未來的自己留下一份祝福。"
+      }
     ],
     "note": "每一個章節的安排與驚喜，將在課程當天為您一一揭曉。"
   },
@@ -108,7 +124,7 @@
   "teacher": {
     "eyebrow": "Meet Maureen",
     "heading": "讓聲音成為祝福，讓美成為生活。",
-    "photo": "/images/uploads/4585.webp",
+    "photo": "/images/uploads/5617_0.webp",
     "photo_alt": "㻴琳 Maureen 老師手捧頌缽",
     "name": "㻴琳 Maureen",
     "title": "聲音美學與心靈成長導師",
@@ -144,12 +160,30 @@
     "eyebrow": "The One-Day Awakening Retreat",
     "heading": "㻴琳聲音美學・一日覺醒課",
     "rows": [
-      { "label": "課程時間", "value": "10:00－18:00" },
-      { "label": "課程形式", "value": "一日沉浸式五感體驗" },
-      { "label": "課程人數", "value": "8－12 人精緻小班" },
-      { "label": "授課導師", "value": "㻴琳 Maureen" },
-      { "label": "課程日期", "value": "依各梯次公告" },
-      { "label": "上課地點", "value": "依各梯次公告" }
+      {
+        "label": "課程時間",
+        "value": "10:00－18:00"
+      },
+      {
+        "label": "課程形式",
+        "value": "一日沉浸式五感體驗"
+      },
+      {
+        "label": "課程人數",
+        "value": "8－12 人精緻小班"
+      },
+      {
+        "label": "授課導師",
+        "value": "㻴琳 Maureen"
+      },
+      {
+        "label": "課程日期",
+        "value": "依各梯次公告"
+      },
+      {
+        "label": "上課地點",
+        "value": "依各梯次公告"
+      }
     ],
     "price_label": "品牌體驗禮遇",
     "price": "NT$888／人",
@@ -165,10 +199,10 @@
     "button": "立即預約我的覺醒之旅"
   },
   "form": {
+    "endpoint": "https://script.google.com/macros/s/AKfycbz0osCMbcDDuG-ZklKutgyy0reSfdpNFvHINccvTv7vXfY8ygwGyBOi4U7maihXdzCeAA/exec",
     "eyebrow": "Reservation",
     "heading": "預約您的覺醒之旅",
     "intro": "請留下您的聯絡方式，我們將於確認後與您聯繫。標示 * 為必填欄位。",
-    "endpoint": "https://script.google.com/macros/s/AKfycbz0osCMbcDDuG-ZklKutgyy0reSfdpNFvHINccvTv7vXfY8ygwGyBOi4U7maihXdzCeAA/exec",
     "goals_placeholder": "例如：想好好休息一天、想認識頌缽與香氣、想重新整理自己……",
     "no_session_label": "下一梯次（公告後優先通知我）",
     "consent": "我已閱讀並同意下方「隱私權政策」，同意㻴琳聲音美學為課程聯繫與報名作業蒐集、處理及使用上述個人資料。",

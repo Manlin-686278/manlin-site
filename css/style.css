@@ -981,3 +981,7 @@ body.space-airy { --sec-y: 88px; }
 .btn--outline:hover { background: var(--forest); color: #fff; }
 /* 白色區塊之間的分隔：淡藍 */
 .section--cream + .section--cream { border-top: 1px solid rgba(31, 94, 168, .1); }
+/* 「遇見更高的自己」下方：了解更多・線上報名（較醒目的藍色按鈕） */
+#explore .sec-more { margin-top: 44px; }
+#explore .btn--more { background: var(--forest); color: #fff; border-color: var(--forest); padding: .95em 2.8em; font-size: 1.02rem; box-shadow: 0 12px 28px rgba(31, 94, 168, .25); }
+#explore .btn--more:hover { background: var(--gold); border-color: var(--gold); }

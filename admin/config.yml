@@ -610,7 +610,7 @@ collections:
                   - { name: note, label: 介紹頁・報名提醒（例如需準備的資料，可留空）, widget: string, required: false }
                   - { name: signup_url, label: 報名連結（留空＝使用介紹頁的線上報名表，資料進 Google 試算表；日後有其他預約／付款網址可貼這裡）, widget: string, required: false }
                   - { name: button, label: 報名按鈕文字（留空＝「我要報名」）, widget: string, required: false }
-              - { name: more_button, label: 卡片「了解更多」按鈕文字, widget: string, required: false }
+              - { name: more_button, label: 六張卡片下方「了解更多」按鈕文字（連到所有課程與報名）, widget: string, required: false }
               - { name: topic_for_heading, label: 介紹頁小標・適合這樣的你, widget: string, required: false }
               - { name: topic_includes_heading, label: 介紹頁小標・課程內容, widget: string, required: false }
               - { name: topic_info_heading, label: 介紹頁小標・課程資訊, widget: string, required: false }

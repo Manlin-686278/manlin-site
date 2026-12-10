@@ -1,6 +1,6 @@
 {
   "eyebrow": "Welcome",
-  "heading": "從這裡開始認識漫琳",
+  "heading": "從這裡開始認識㻴琳",
   "intro": "選一個你有興趣的主題，點進去慢慢看。",
   "button": "了解更多",
   "entries": [
@@ -19,7 +19,7 @@
       "icon": "/images/greek/nav-method.jpg"
     },
     {
-      "title": "關於漫琳",
+      "title": "關於㻴琳",
       "en": "Meet Maureen",
       "text": "聲音美學家・古希臘愛琴海五感療癒系統創始人，長笛演奏與樂團指揮雙碩士。",
       "link": "/about/",
@@ -49,10 +49,10 @@
   ],
   "more_heading": "繼續探索",
   "consult_heading": "想多了解聲音美學與五感療癒？",
-  "consult_text": "歡迎加入 LINE 與漫琳聊聊，也能收到最新的課程、講座與五感體驗消息。",
+  "consult_text": "歡迎加入 LINE 與㻴琳聊聊，也能收到最新的課程、講座與五感體驗消息。",
   "consult_button": "免費諮詢・最新課程活動",
   "consult_url": "",
-  "shop_label": "漫琳嚴選好物",
+  "shop_label": "㻴琳嚴選好物",
   "shop_url": "https://lin.ee/umhJeul",
   "consult_icon": "/images/greek/nav-consult.jpg"
 }

@@ -17,7 +17,7 @@ const CONFIG = {
   SESSION_SHEET: '梯次名額',
   ADMIN_EMAIL: 'maureen686278@gmail.com',   // 有新報名時通知這個信箱
   SEND_CONFIRMATION: true,                  // 是否寄確認信給學員
-  BRAND: '漫琳 Maureen｜聲音美學・心靈成長',
+  BRAND: '㻴琳 Maureen｜聲音美學・心靈成長',
   COURSE: '一日覺醒課',
   CONTACT: '聯絡電話 0933-925-931｜LINE 諮詢 https://lin.ee/N9G8Po4',
   STATS_SHEET: '報名統計',
@@ -189,14 +189,14 @@ function notify_(d, status) {
       d.topic ? null : '梯次：' + d.session,
       '人數：' + d.people + ' 位',
       '',
-      d.topic ? '漫琳聲音美學期待與您相遇。' : '漫琳聲音美學期待與您相遇，共同展開一場屬於自己的覺醒之旅。',
+      d.topic ? '㻴琳聲音美學期待與您相遇。' : '㻴琳聲音美學期待與您相遇，共同展開一場屬於自己的覺醒之旅。',
       '',
       CONFIG.BRAND,
       CONFIG.CONTACT,
       '（此信由系統自動寄出；如有問題，直接回覆這封信即可）',
     ].filter(function (x) { return x !== null; }).join('\n');
     MailApp.sendEmail({ to: d.email, subject: '【' + d.course + '】' + (waiting ? '候補登記' : '預約確認') + '｜' + CONFIG.BRAND,
-      body: body, name: '漫琳聲音美學', replyTo: CONFIG.ADMIN_EMAIL });
+      body: body, name: '㻴琳聲音美學', replyTo: CONFIG.ADMIN_EMAIL });
   }
   if (CONFIG.ADMIN_EMAIL) {
     MailApp.sendEmail({ to: CONFIG.ADMIN_EMAIL, subject: '【新報名・' + status + '】' + (d.topic ? d.course : d.session) + '｜' + d.name,

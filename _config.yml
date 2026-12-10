@@ -1,7 +1,7 @@
 # GitHub Pages 會用 Jekyll 自動把 _data/site.json 的文字填進 index.html。
 # 這個檔案一般不需要改。
 lang: zh-Hant-TW
-title: 漫琳 Maureen
+title: 㻴琳 Maureen
 # url 與 baseurl 不用填：GitHub Pages 會自動判斷（github.io 預覽網址或自訂網域都適用）。
 
 plugins:

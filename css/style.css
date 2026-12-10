@@ -1,5 +1,5 @@
 /* =========================================================
-   漫琳 Maureen 個人網站樣式
+   㻴琳 Maureen 個人網站樣式
    配色都在下面 :root 裡，改一個值整站一起變。
    ========================================================= */
 :root {
@@ -369,7 +369,7 @@ body.space-airy { --sec-y: 88px; }
 .marquee i { font-style: normal; color: var(--gold-soft); font-size: .6rem; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
-/* ---------- 關於漫琳（鳶尾花紙框） ---------- */
+/* ---------- 關於㻴琳（鳶尾花紙框） ---------- */
 .about { display: grid; gap: 40px; align-items: start; }
 .about-photo { margin: 0 auto; width: min(380px, 88%); }
 .about-photo.pf--soft { width: min(400px, 100%); }
@@ -688,7 +688,7 @@ body.space-airy { --sec-y: 88px; }
 .btn--more svg { width: 18px; height: 18px; fill: currentColor; }
 .btn--more:hover { background: var(--gold); color: #fff; gap: .8em; }
 
-/* ---------- 讓頻率無所不在（漫琳嚴選好物） ---------- */
+/* ---------- 讓頻率無所不在（㻴琳嚴選好物） ---------- */
 .shop-list { list-style: none; margin: 8px auto 0; padding: 0; display: grid; gap: 18px; grid-template-columns: 1fr; max-width: 1000px; }
 .shop-card {
   display: flex; flex-direction: column; align-items: center; height: 100%; text-align: center; text-decoration: none; color: var(--text);

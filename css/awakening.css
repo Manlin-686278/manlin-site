@@ -158,7 +158,7 @@ html { scroll-behavior: smooth; }
 @media (min-width: 900px) { .aw-gallery { grid-template-columns: repeat(4, 1fr); } .aw-gallery__img { aspect-ratio: 3 / 4; } .aw-gallery__item:nth-child(even) { translate: 0 36px; } .aw-gallery { padding-bottom: 36px; } }
 @media (prefers-reduced-motion: reduce) { .aw-gallery__item img { transition: none; } }
 
-/* ---------- 6. 關於漫琳 ---------- */
+/* ---------- 6. 關於㻴琳 ---------- */
 .aw-teacher { display: grid; gap: 40px; align-items: center; }
 .aw-teacher__photo { margin: 0 auto; width: min(420px, 100%); aspect-ratio: 4 / 5; overflow: hidden; border-radius: 999px 999px 4px 4px; box-shadow: 0 0 0 1px rgba(200, 173, 119, .6), 0 0 0 12px #FDFBF6, 0 0 0 13px rgba(200, 173, 119, .4), 0 30px 60px rgba(41, 77, 112, .15); }
 .aw-teacher__name { font-family: var(--aw-serif); font-size: 1.5rem; letter-spacing: .2em; color: var(--aw-aegean); margin: .4em 0 .1em; }

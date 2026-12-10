@@ -180,7 +180,7 @@ collections:
                 options:
                   - { label: 品牌理念, value: /philosophy/ }
                   - { label: 聲音美學, value: /method/ }
-                  - { label: 關於漫琳, value: /about/ }
+                  - { label: 關於㻴琳, value: /about/ }
                   - { label: 一日覺醒課, value: /courses/awakening/ }
                   - { label: 所有課程, value: /courses/ }
                   - { label: 探索更多, value: /explore/ }
@@ -329,7 +329,7 @@ collections:
                   - { name: image, label: ★ 照片（會裁成直式，手機上為正方形）, widget: image }
                   - { name: image_alt, label: 圖片描述, widget: string }
           - name: teacher
-            label: 6. 關於漫琳老師
+            label: 6. 關於㻴琳老師
             widget: object
             fields:
               - { name: eyebrow, label: 英文標題, widget: string }
@@ -400,7 +400,7 @@ collections:
               - { name: line_id, label: LINE ID, widget: string, required: false }
               - { name: email, label: Email, widget: string, required: false }
               - { name: button_book, label: 預約按鈕文字, widget: string }
-              - { name: button_line, label: LINE 按鈕文字（連結使用「漫琳網站 → 連結」的 LINE 網址）, widget: string }
+              - { name: button_line, label: LINE 按鈕文字（連結使用「㻴琳網站 → 連結」的 LINE 網址）, widget: string }
               - { name: button_email, label: Email 按鈕文字, widget: string }
           - name: policies
             label: 頁尾說明
@@ -411,7 +411,7 @@ collections:
               - { name: safety, label: 課程安全說明（建議保留）, widget: text }
 
       - name: shop
-        label: 讓頻率無所不在（漫琳嚴選好物）
+        label: 讓頻率無所不在（㻴琳嚴選好物）
         file: _data/shop.json
         format: json
         editor: { preview: false }
@@ -434,7 +434,7 @@ collections:
           - { name: note, label: 按鈕下方小字（可留空）, widget: string, required: false }
 
       - name: site
-        label: 漫琳網站（各區塊文字）
+        label: 㻴琳網站（各區塊文字）
         file: _data/site.json
         format: json
         editor: { preview: false }
@@ -457,7 +457,7 @@ collections:
                   - { label: 圓形旋轉光環, value: halo }
                   - { label: 古典金角畫框, value: gold }
                   - { label: 無框（整張完整顯示，不裁切；照片上有文字時建議用這個）, value: soft }
-              - { name: photo_alt, label: 照片說明文字（例 漫琳 Maureen 老師）, widget: string }
+              - { name: photo_alt, label: 照片說明文字（例 㻴琳 Maureen 老師）, widget: string }
               - { name: eyebrow, label: 英文小字, widget: string }
               - { name: title_line1, label: 大標題第一行, widget: string }
               - { name: title_line2, label: 大標題第二行, widget: string }
@@ -514,12 +514,12 @@ collections:
                   - { name: text, label: 一句話說明, widget: text }
 
           - name: about
-            label: 4. 關於漫琳（第二張老師照片、簡介圖在這裡）
+            label: 4. 關於㻴琳（第二張老師照片、簡介圖在這裡）
             widget: object
             collapsed: true
             fields:
-              - { name: photo, label: ★ 老師照片（「關於漫琳」頁面用；直式；選「無框」時整張完整顯示，其他樣式會裁切成框的形狀）, widget: image }
-              - { name: home_photo, label: ★ 首頁簡介用的照片（選填；想和「關於漫琳」頁面用不同的圖時才放，留空就用上面那張）, widget: image, required: false }
+              - { name: photo, label: ★ 老師照片（「關於㻴琳」頁面用；直式；選「無框」時整張完整顯示，其他樣式會裁切成框的形狀）, widget: image }
+              - { name: home_photo, label: ★ 首頁簡介用的照片（選填；想和「關於㻴琳」頁面用不同的圖時才放，留空就用上面那張）, widget: image, required: false }
               - name: frame_style
                 label: ★ 照片外框樣式（若下方有上傳「外框底圖」，會優先用底圖）
                 widget: select

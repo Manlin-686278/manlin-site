@@ -590,11 +590,31 @@ collections:
                 widget: list
                 summary: "{{fields.title}}"
                 fields:
+                  - { name: slug, label: 網址代稱（英文，例如 chakra；決定介紹頁網址 /courses/代稱/，請勿任意更改；新增卡片時留空＝沒有介紹頁）, widget: string, required: false }
                   - { name: image, label: 插圖（留空則用預設的金色拱窗插圖；自己上傳建議直式約 6:7、背景透明或淺色）, widget: image, required: false }
                   - { name: title, label: 標題, widget: string }
-                  - { name: text, label: 說明, widget: text }
-                  - { name: signup_url, label: 「所有課程」頁的報名連結（留空＝開啟 LINE 官方帳號；日後有線上預約／付款網址可貼這裡）, widget: string, required: false }
+                  - { name: en, label: 英文小標（介紹頁顯示）, widget: string, required: false }
+                  - { name: text, label: 卡片說明（簡短一句）, widget: text }
+                  - { name: intro, label: 介紹頁・課程介紹（一段文字）, widget: text, required: false }
+                  - { name: for_you, label: 介紹頁・適合這樣的你, widget: list, field: { name: item, label: 項目, widget: string }, required: false }
+                  - { name: includes, label: 介紹頁・課程內容, widget: list, field: { name: item, label: 項目, widget: string }, required: false }
+                  - name: info
+                    label: 介紹頁・課程資訊（值留空就不顯示，例如還沒決定費用）
+                    widget: list
+                    required: false
+                    summary: "{{fields.label}}：{{fields.value}}"
+                    fields:
+                      - { name: label, label: 項目, widget: string }
+                      - { name: value, label: 內容, widget: string, required: false }
+                  - { name: note, label: 介紹頁・報名提醒（例如需準備的資料，可留空）, widget: string, required: false }
+                  - { name: signup_url, label: 報名連結（留空＝開啟 LINE 官方帳號；日後有線上預約／付款網址可貼這裡）, widget: string, required: false }
                   - { name: button, label: 報名按鈕文字（留空＝「我要報名」）, widget: string, required: false }
+              - { name: more_button, label: 卡片「了解更多」按鈕文字, widget: string, required: false }
+              - { name: topic_for_heading, label: 介紹頁小標・適合這樣的你, widget: string, required: false }
+              - { name: topic_includes_heading, label: 介紹頁小標・課程內容, widget: string, required: false }
+              - { name: topic_info_heading, label: 介紹頁小標・課程資訊, widget: string, required: false }
+              - { name: topic_signup_note, label: 介紹頁・報名按鈕下方說明, widget: string, required: false }
+              - { name: topic_disclaimer, label: 介紹頁・最下方聲明, widget: text, required: false }
               - { name: faq_heading, label: 常見問題標題, widget: string }
               - name: faq
                 label: 常見問題

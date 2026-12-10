@@ -73,6 +73,12 @@ function buildStats_(ss) {
   st.getRange(top + 1, 4).setFormula('=ARRAYFORMULA(IF(' + a + '="","",IFERROR(VLOOKUP(' + a + ',' + S + 'A2:B,2,FALSE),"")))');
   st.getRange(top + 1, 5).setFormula('=ARRAYFORMULA(IF((' + a + '="")+(D' + (top + 1) + ':D=""),"",D' + (top + 1) + ':D-B' + (top + 1) + ':B))');
   st.getRange(top + 1, 6).setFormula('=ARRAYFORMULA(IF(' + a + '="","",COUNTIFS(' + R + 'C2:C,' + a + ',' + R + 'B2:B,"<>已取消")))');
+  // 右側：報名者名單（最新在上），自動從「報名名單」帶入
+  st.getRange('H2').setValue('報名者名單（最新在上）').setFontWeight('bold').setFontSize(12);
+  st.getRange('H3').setFormula('=QUERY(' + R + 'A1:H,"select C,B,D,E,H,A where D is not null order by A desc ' +
+    "label C '梯次',B '狀態',D '姓名',E '手機',H '人數',A '報名時間'" + '",1)');
+  st.getRange('H3:M3').setFontWeight('bold');
+  st.setColumnWidth(8, 220);
   st.setColumnWidth(1, 300);
   st.setFrozenRows(1);
   return st;

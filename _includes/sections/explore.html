@@ -13,6 +13,7 @@
             </div>{% endif %}
             <h3>{{ e.title | escape }}</h3>
             <p>{{ e.text | escape }}</p>
+            {% if e.slug and e.slug != empty %}<a class="card__more" href="{{ '/courses/' | relative_url }}{{ e.slug }}/">{{ s.explore.more_button | default: '了解更多' | escape }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><span class="visually-hidden">：{{ e.title | escape }}</span></a>{% endif %}
           </li>
           {% endfor %}
         </ul>{% endif %}

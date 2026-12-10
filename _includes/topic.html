@@ -1,0 +1,57 @@
+{% comment %}六個課程主題的介紹頁（/courses/chakra/ 等）。內容在後台「網站文字與設定 → 7. 探索更多 → 卡片」修改，頁面檔案的 topic 要和卡片的「網址代稱」相同。{% endcomment %}{% for e in s.explore.items %}{% if e.slug == page.topic %}{% assign t = e %}{% endif %}{% endfor %}{% assign su = t.signup_url | default: s.links.line_url %}{% assign bt = t.button | default: site.data.courses_hub.button %}
+    <section class="topic-hero" aria-label="{{ t.title | escape }}">
+      <div class="motes motes--gold" data-motes="5" aria-hidden="true"></div>
+      <div class="wrap topic-hero__inner">
+        <div class="topic-hero__text">
+          <nav class="crumbs crumbs--left" aria-label="目前位置"><a href="{{ '/' | relative_url }}">首頁</a><span aria-hidden="true">›</span><a href="{{ '/courses/' | relative_url }}">所有課程</a><span aria-hidden="true">›</span><span aria-current="page">{{ t.title | escape }}</span></nav>
+          {% if t.en and t.en != empty %}<p class="eyebrow" lang="en">{{ t.en | escape }}</p>{% endif %}
+          <h1>{{ t.title | escape }}</h1>
+          <p class="topic-hero__lead">{{ t.text | escape }}</p>
+          {% if su and su != empty %}<div class="btn-row">
+            <a class="btn btn--gold" href="{{ su }}" target="_blank" rel="noopener">{{ bt | escape }}</a>
+            <a class="btn btn--outline" href="#topic-detail">{{ s.explore.topic_includes_heading | default: '課程內容' | escape }}</a>
+          </div>{% endif %}
+        </div>
+        {% if t.image and t.image != empty %}<figure class="topic-hero__img"><img src="{{ t.image | relative_url }}?v={{ ver }}" alt="{{ t.title | escape }}" width="520" height="520"></figure>{% endif %}
+      </div>
+    </section>
+
+    <section class="section topic" id="topic-detail">
+      <div class="wrap wrap--narrow">
+        {% if t.intro and t.intro != empty %}<p class="topic__intro reveal">{{ t.intro | escape }}</p>{% endif %}
+
+        <div class="topic__grid">
+          {% if t.for_you and t.for_you != empty %}<div class="topic__box reveal">
+            <h2>{{ s.explore.topic_for_heading | default: '適合這樣的你' | escape }}</h2>
+            <ul class="topic__list">{% for x in t.for_you %}<li>{{ x | escape }}</li>{% endfor %}</ul>
+          </div>{% endif %}
+          {% if t.includes and t.includes != empty %}<div class="topic__box reveal">
+            <h2>{{ s.explore.topic_includes_heading | default: '課程內容' | escape }}</h2>
+            <ol class="topic__steps">{% for x in t.includes %}<li>{{ x | escape }}</li>{% endfor %}</ol>
+          </div>{% endif %}
+        </div>
+
+        {% capture info_rows %}{% for r in t.info %}{% if r.value and r.value != empty %}<li><span>{{ r.label | escape }}</span>{{ r.value | escape }}</li>{% endif %}{% endfor %}{% endcapture %}{% assign info_rows = info_rows | strip %}
+        {% if info_rows != empty %}<div class="topic__info reveal">
+          <h2>{{ s.explore.topic_info_heading | default: '課程資訊' | escape }}</h2>
+          <ul>{{ info_rows }}</ul>
+        </div>{% endif %}
+
+        <div class="topic__signup reveal">
+          {% if t.note and t.note != empty %}<p class="topic__note">{{ t.note | escape }}</p>{% endif %}
+          {% if su and su != empty %}<a class="btn btn--gold" href="{{ su }}" target="_blank" rel="noopener">{{ bt | escape }}</a>{% endif %}
+          {% if s.explore.topic_signup_note and s.explore.topic_signup_note != empty %}<p class="topic__how">{{ s.explore.topic_signup_note | escape }}</p>{% endif %}
+          <a class="topic__back" href="{{ '/courses/' | relative_url }}">← 看所有課程</a>
+        </div>
+
+        {% if s.explore.topic_disclaimer and s.explore.topic_disclaimer != empty %}<p class="topic__disclaimer">{{ s.explore.topic_disclaimer | escape }}</p>{% endif %}
+      </div>
+    </section>
+
+    {% capture other_topics %}{% for e in s.explore.items %}{% if e.slug and e.slug != empty and e.slug != page.topic %}<li><a href="{{ '/courses/' | relative_url }}{{ e.slug }}/">{% if e.image and e.image != empty %}<img src="{{ e.image | relative_url }}?v={{ ver }}" alt="" width="120" height="120" loading="lazy">{% endif %}<span>{{ e.title | escape }}</span></a></li>{% endif %}{% endfor %}{% endcapture %}
+    {% assign other_topics = other_topics | strip %}{% if other_topics != empty %}<section class="section section--sage topic-more" aria-label="其他課程">
+      <div class="wrap">
+        <header class="heading reveal"><p class="eyebrow" lang="en">{{ s.explore.eyebrow | escape }}</p><h2>{{ s.explore.heading | escape }}</h2></header>
+        <ul class="topic-more__list">{{ other_topics }}</ul>
+      </div>
+    </section>{% endif %}

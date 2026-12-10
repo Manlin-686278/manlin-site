@@ -1065,3 +1065,7 @@ body.space-airy { --sec-y: 88px; }
 @media (max-width: 600px) { .figures__list { grid-template-columns: 1fr; gap: 26px; } .figures__list img { max-width: 160px; } }
 /* 頁尾：品牌 Logo */
 .footer__logo { display: block; width: min(380px, 82%); height: auto; margin: 0 auto 18px; border-radius: 12px; box-shadow: 0 0 0 1px rgba(226, 205, 156, .35), 0 14px 30px rgba(0, 0, 0, .3); }
+/* 頁尾連結：希臘風金色線條圖示 */
+.social__ico { width: 56px; height: 56px; padding: 9px; border: 1px solid rgba(220, 203, 166, .5); border-radius: 50%; background: rgba(255, 255, 255, .04); transition: background-color .3s, border-color .3s, transform .4s var(--ease); }
+.social a:hover .social__ico, .social a:focus-visible .social__ico { background-color: rgba(226, 205, 156, .16); border-color: var(--gold-soft); transform: translateY(-3px); }
+.social { gap: 18px; }

@@ -286,3 +286,6 @@ html.js .aw-step.aw-fade.is-in { transform: none; }
 .aw-gallery--wide .aw-gallery__img, .aw-gallery--wide .aw-gallery__item:nth-child(odd) .aw-gallery__img { aspect-ratio: 16 / 10; border-radius: 50% 50% 0 0 / 18% 18% 0 0; }
 .aw-gallery--wide .aw-gallery__item:nth-child(even) { translate: none; }
 @media (min-width: 700px) { .aw-gallery.aw-gallery--wide { grid-template-columns: 1fr 1fr; padding-bottom: 0; } .aw-gallery--wide .aw-gallery__img { aspect-ratio: 16 / 10; } }
+
+/* 標題換行：各行長度平均，避免最後一個字單獨掉到下一行 */
+.aw-h2, .aw-hero__title, .aw h3 { text-wrap: balance; }

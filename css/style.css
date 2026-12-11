@@ -1095,3 +1095,5 @@ body.space-airy { --sec-y: 88px; }
 .class-sessions em[data-status="已額滿"], .class-sessions em[data-status="已結束"] { background: #eee; color: #888; }
 .class-photos .aw-gallery { margin-top: 0; }
 .hub-card__date { display: block; font-size: .82rem; color: var(--gold); letter-spacing: .06em; margin: -6px 0 10px; }
+/* 標題換行：各行長度平均，避免最後一個字單獨掉到下一行 */
+h1, h2, h3 { text-wrap: balance; }

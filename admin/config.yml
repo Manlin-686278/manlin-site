@@ -45,7 +45,7 @@ collections:
             widget: string
             required: false
           - name: more
-            label: ★ 進階課程（新增一筆＝多一張課程卡片；沒有資料時網站不顯示這一區）
+            label: 進階課程（目前網站不顯示，請改到『探索更多 → 卡片』新增課程）
             widget: list
             required: false
             summary: "{{fields.level}}｜{{fields.name}}｜{{fields.price}}"

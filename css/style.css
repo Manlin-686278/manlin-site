@@ -1113,7 +1113,9 @@ h1, h2, h3 { text-wrap: balance; }
   .studio-btn { border-color: rgba(19, 57, 106, .5); color: var(--ink); }
   .studio-btn:hover { background: var(--ink); color: #fff; }
 }
-@media (min-width: 1081px) and (max-width: 1480px) { .studio-btn { display: none; } }
+/* 「前往八吉祥」按鈕：小一點 */
+@media (min-width: 1081px) { .topbar .studio-btn { min-height: 32px; padding: .2em .9em; font-size: .78rem; letter-spacing: .08em; } }
+@media (min-width: 1081px) and (max-width: 1080px) { .studio-btn { display: none; } }
 @media (min-width: 1081px) and (max-width: 1640px) { .brand__sub { display: none; } }
 /* 手機選單：圖示放在文字左邊 */
 @media (max-width: 1080px) {

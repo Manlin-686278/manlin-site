@@ -281,3 +281,8 @@ html.js .aw-step.aw-fade.is-in { transform: none; }
 .aw-policies.aw-faq { background: transparent; padding: 0; border-top: 1px solid rgba(156, 127, 74, .3); }
 .aw-faq summary { font-size: 1.02rem; }
 .aw-hero__title--long { font-size: clamp(1.9rem, 8.4vw, 4.2rem); letter-spacing: .16em; padding-left: .16em; }
+/* 頌缽師培訓班：實作照片用橫式大圖（橫式照片人物不被裁切） */
+.aw-gallery--wide { max-width: 980px; grid-template-columns: 1fr; padding-bottom: 0; }
+.aw-gallery--wide .aw-gallery__img, .aw-gallery--wide .aw-gallery__item:nth-child(odd) .aw-gallery__img { aspect-ratio: 16 / 10; border-radius: 50% 50% 0 0 / 18% 18% 0 0; }
+.aw-gallery--wide .aw-gallery__item:nth-child(even) { translate: none; }
+@media (min-width: 700px) { .aw-gallery.aw-gallery--wide { grid-template-columns: 1fr 1fr; padding-bottom: 0; } .aw-gallery--wide .aw-gallery__img { aspect-ratio: 16 / 10; } }

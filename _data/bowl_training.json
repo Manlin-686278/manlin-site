@@ -1,15 +1,15 @@
 {
-  "seo_title": "㻴琳聲音美學｜一日頌缽師培訓班｜頌缽技法・聲音浴帶領・實作演練",
-  "seo_description": "由㻴琳 Maureen 老師親自帶領的一日頌缽師培訓班：認識頌缽與音色、敲擊與磨缽技法、一對一頌缽放鬆練習、團體聲音浴帶領，精緻小班、全程實作。",
+  "seo_title": "㻴琳聲音美學｜一日頌缽師培訓班｜頌缽技法・一對一頌缽放鬆・實作演練",
+  "seo_description": "由㻴琳 Maureen 老師親自帶領的一日頌缽師培訓班：認識頌缽與音色、敲擊與磨缽技法、一對一頌缽放鬆練習、使用安全與帶領禮儀，精緻小班、全程實作。",
   "hero": {
     "image": "/images/uploads/4550.webp",
     "image_alt": "㻴琳老師在環狀排列的頌缽中央帶領練習",
     "eyebrow": "Maureen · Singing Bowl Practitioner Training",
     "title": "一日頌缽師培訓班",
     "title_en": "One-Day Singing Bowl Practitioner Training",
-    "subtitle": "從聆聽一只缽開始，到為他人帶領一場聲音浴",
+    "subtitle": "從聆聽一只缽開始，到為身旁的人帶來一段頌缽放鬆",
     "slogan": "以樂為藥，讓祝福有聲。",
-    "copy": "頌缽的聲音很簡單，\n一敲、一磨，就能讓空間安靜下來。\n\n但要讓聲音成為一份溫柔的陪伴，\n需要懂得聆聽、懂得節奏，也懂得尊重身旁的人。\n\n用一整天的時間，\n從認識頌缽、練習技法，到親手帶領一場聲音浴，\n讓頌缽成為您照顧自己、陪伴他人的一門手藝。",
+    "copy": "頌缽的聲音很簡單，\n一敲、一磨，就能讓空間安靜下來。\n\n但要讓聲音成為一份溫柔的陪伴，\n需要懂得聆聽、懂得節奏，也懂得尊重身旁的人。\n\n用一整天的時間，\n從認識頌缽、練習技法，到親手為身旁的人帶來一段頌缽放鬆，\n讓頌缽成為您照顧自己、陪伴他人的一門手藝。",
     "button_primary": "報名頌缽師培訓",
     "button_secondary": "看一日課程流程"
   },
@@ -29,27 +29,27 @@
       {
         "title": "認識頌缽與音色",
         "en": "Know Your Bowls",
-        "image": "/images/uploads/暖光頌缽與薰衣草靜物-1.webp",
-        "image_alt": "暖光下的頌缽、缽棒與薰衣草"
+        "image": "/images/uploads/3716_0.webp",
+        "image_alt": "海邊白紗上排列的金色頌缽"
       },
       {
         "title": "敲擊與磨缽技法",
         "en": "Striking & Singing",
-        "image": "/images/uploads/溫暖靜謐的頌缽冥想時光-3.webp",
-        "image_alt": "手持頌缽與缽棒的練習時光",
-        "image_focus": "50% 30%"
+        "image": "/images/uploads/暖光頌缽與薰衣草靜物-1.webp",
+        "image_alt": "暖光下的頌缽、缽棒與薰衣草"
       },
       {
         "title": "一對一頌缽放鬆",
         "en": "Personal Sound Session",
-        "image": "/images/uploads/3720_0.webp",
-        "image_alt": "老師示範在躺臥學員身旁使用頌缽"
+        "image": "/images/uploads/溫暖靜謐的頌缽冥想時光-3.webp",
+        "image_alt": "手持頌缽在躺臥者身旁的一對一練習",
+        "image_focus": "50% 30%"
       },
       {
-        "title": "團體聲音浴帶領",
-        "en": "Leading a Sound Bath",
-        "image": "/images/uploads/頌缽療癒：體驗、學習與團體培訓-4.webp",
-        "image_alt": "學員圍坐聆聽老師帶領頌缽"
+        "title": "安全與帶領禮儀",
+        "en": "Care & Ethics",
+        "image": "/images/uploads/暖光頌缽芳療靜物-2.webp",
+        "image_alt": "暖光下的頌缽靜物"
       }
     ]
   },
@@ -74,8 +74,8 @@
       },
       {
         "time": "Dusk",
-        "title": "黃昏・帶領",
-        "text": "親手帶領一場小型聲音浴，完成結業。"
+        "title": "黃昏・結業",
+        "text": "整理使用安全與帶領禮儀，完成結業。"
       }
     ],
     "note": "課程細節將在當天為您一一說明。"
@@ -90,7 +90,6 @@
       "已有頌缽，卻不確定自己用的方法對不對的您",
       "想為家人、朋友帶來一段安靜放鬆時光的您",
       "瑜伽、芳療、身心靈工作者，想在課程中加入頌缽的您",
-      "想學會帶領小型聲音浴或頌缽靜心活動的您",
       "對聲音、音樂與生活美學有興趣的您"
     ],
     "closing": "不需要音樂或頌缽基礎，零基礎也能跟上。\n只需要一雙願意聆聽的耳朵。"
@@ -102,26 +101,14 @@
       {
         "title": "兩兩一組輪流練習",
         "en": "Partner Practice",
-        "image": "/images/uploads/3721_0.webp",
-        "image_alt": "學員在躺臥夥伴身旁練習使用頌缽"
+        "image": "/images/uploads/3720_0.webp",
+        "image_alt": "老師在躺臥的學員身旁示範使用頌缽"
       },
       {
-        "title": "老師逐一調整手勢",
+        "title": "老師在旁逐一調整",
         "en": "Personal Guidance",
-        "image": "/images/uploads/4551.webp",
-        "image_alt": "老師與學員面對面練習頌缽"
-      },
-      {
-        "title": "小組帶領聲音浴",
-        "en": "Group Sound Bath",
-        "image": "/images/uploads/3719_0.webp",
-        "image_alt": "學員圍坐、老師帶領的團體頌缽練習"
-      },
-      {
-        "title": "體驗被聲音包圍",
-        "en": "Receive the Sound",
-        "image": "/images/uploads/3715_0.webp",
-        "image_alt": "優雅空間中的團體頌缽聲音浴"
+        "image": "/images/uploads/3721_0.webp",
+        "image_alt": "老師坐在躺臥者身旁，以多個頌缽練習"
       }
     ]
   },
@@ -137,7 +124,7 @@
     },
     {
       "q": "上完一天的課，就可以帶領別人嗎？",
-      "a": "課程結束時，您可以為家人、朋友帶領一段簡單的頌缽放鬆或小型聲音浴。想要更熟練，建議持續練習，或繼續參加進階課程。"
+      "a": "課程結束時，您可以為家人、朋友帶來一段簡單的一對一頌缽放鬆。想要更熟練，建議持續練習，或繼續參加進階課程。"
     },
     {
       "q": "結業證明是什麼？",
@@ -199,7 +186,7 @@
     "includes": [
       "四大培訓模組完整教學",
       "課程當天練習用頌缽",
-      "一對一與團體帶領實作演練",
+      "一對一頌缽放鬆實作演練",
       "培訓專屬學習手冊",
       "㻴琳聲音美學課程結業證明"
     ],

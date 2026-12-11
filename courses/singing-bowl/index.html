@@ -113,7 +113,7 @@ cta_href: "#register"
         <h2 class="aw-h2">{{ a.experiences.heading | escape }}</h2>
         <span class="aw-rule" aria-hidden="true"></span>
       </header>
-      <ul class="aw-gallery">
+      <ul class="aw-gallery aw-gallery--wide">
         {% for x in a.experiences.items %}<li class="aw-gallery__item aw-fade" style="--d:{{ forloop.index0 }}">
           <figure class="aw-gallery__img"><img{% include focus.html f=x.image_focus %} src="{{ x.image | relative_url }}" alt="{{ x.image_alt | escape }}" loading="lazy" width="600" height="600"></figure>
           <h3 class="aw-gallery__title">{{ x.title | escape }}</h3>

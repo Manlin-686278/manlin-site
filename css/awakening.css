@@ -289,3 +289,5 @@ html.js .aw-step.aw-fade.is-in { transform: none; }
 
 /* 標題換行：各行長度平均，避免最後一個字單獨掉到下一行 */
 .aw-h2, .aw-hero__title, .aw h3 { text-wrap: balance; }
+/* 「關於老師」標題：電腦上維持一行 */
+@media (min-width: 900px) { .aw-teacher__text .aw-h2 { font-size: clamp(1.5rem, 2.55vw, 2.2rem); letter-spacing: .06em; } }

@@ -26,16 +26,23 @@
       "icon": "/images/greek/nav-about.jpg"
     },
     {
-      "title": "一日課程",
+      "title": "一日覺醒課",
       "en": "One Day Workshop",
       "text": "給自己一天，重新聽見內在的聲音，零基礎也歡迎。",
       "link": "/courses/awakening/",
       "icon": "/images/greek/nav-course.jpg"
     },
     {
+      "title": "頌缽師培訓",
+      "en": "Singing Bowl Training",
+      "text": "一日頌缽師培訓班：從聆聽一只缽開始，學會為他人帶領一場聲音浴。",
+      "link": "/courses/singing-bowl/",
+      "icon": "/images/greek/sense-hearing.jpg"
+    },
+    {
       "title": "所有課程",
       "en": "All Courses",
-      "text": "一日覺醒課與各式課程、個人服務，一頁看完並線上報名。",
+      "text": "一日覺醒課、頌缽師培訓與各式課程、個人服務，一頁看完並線上報名。",
       "link": "/courses/",
       "icon": "/images/greek/nav-courses.jpg"
     },

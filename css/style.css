@@ -1071,3 +1071,11 @@ body.space-airy { --sec-y: 88px; }
 .social__ico { width: 56px; height: 56px; padding: 9px; border: 1px solid rgba(220, 203, 166, .5); border-radius: 50%; background: rgba(255, 255, 255, .04); transition: background-color .3s, border-color .3s, transform .4s var(--ease); }
 .social a:hover .social__ico, .social a:focus-visible .social__ico { background-color: rgba(226, 205, 156, .16); border-color: var(--gold-soft); transform: translateY(-3px); }
 .social { gap: 18px; }
+/* 選單多了「頌缽師培訓」：桌機頂列放寬、字距收緊，避免右側按鈕被擠出畫面 */
+@media (min-width: 1081px) {
+  .topbar__inner { width: min(1340px, 100% - 28px); }
+  .nav a { padding: .4em .5em; font-size: .9rem; }
+  .nav a::after { left: .5em; right: .5em; }
+}
+@media (min-width: 1081px) and (max-width: 1360px) { .brand__sub { display: none; } }
+@media (min-width: 1081px) and (max-width: 1240px) { .studio-btn { display: none; } }

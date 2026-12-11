@@ -663,6 +663,7 @@ collections:
               - { name: tagline, label: 標語, widget: string }
               - { name: lead, label: 說明（按 Enter 換行）, widget: text }
               - { name: course_button, label: 課程按鈕文字, widget: string }
+              - { name: training_button, label: 頌缽師培訓按鈕文字（留空＝不顯示這顆按鈕）, widget: string, required: false }
               - name: highlights
                 label: 首屏下方亮點（建議 3 項，照資歷原文）
                 widget: list

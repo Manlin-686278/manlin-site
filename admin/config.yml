@@ -5,7 +5,9 @@ backend:
   repo: maureen686278/maureen686278.github.io
   branch: main
   commit_messages:
+    create: "後台新增：{{slug}}"
     update: "後台更新：{{slug}}"
+    delete: "後台刪除：{{slug}}"
     uploadMedia: "後台上傳圖片：{{path}}"
     deleteMedia: "後台刪除圖片：{{path}}"
 
@@ -25,6 +27,64 @@ media_libraries:
           height: 1600
 
 collections:
+  # ──────────────── 課程：按「新增」就多一堂課（自動產生課程頁，並出現在「所有課程」頁） ────────────────
+  - name: classes
+    label: 課程（自行新增課程）
+    label_singular: 課程
+    description: 按右上角「新增」就能新增一堂課。儲存後約 1–2 分鐘，網站會自動多一個課程頁，並出現在「所有課程」頁。想暫時隱藏某堂課，把「顯示在網站上」關掉即可。
+    icon: school
+    folder: _classes
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{title}}"
+    sortable_fields: [order, title]
+    editor: { preview: false }
+    fields:
+      - { name: published, label: 顯示在網站上（關掉＝暫時隱藏這堂課）, widget: boolean, default: true }
+      - { name: order, label: 排列順序（數字小的排前面）, widget: number, value_type: int, default: 10, required: false }
+      - { name: title, label: ★ 課程名稱, widget: string }
+      - { name: en, label: 英文小標（可留空）, widget: string, required: false }
+      - { name: summary, label: ★ 一句話簡介（顯示在課程卡片與課程頁最上方）, widget: text }
+      - { name: image, label: ★ 課程主圖（建議正方形或橫式）, widget: image }
+      - { name: image_focus, label: 　↳ 人物位置（照片被裁切時要保留哪一部分；留空＝置中）, widget: select, required: false, options: [{ label: "置中", value: "50% 50%" }, { label: "偏上（保留頭部）", value: "50% 15%" }, { label: "偏下", value: "50% 85%" }, { label: "偏左", value: "15% 50%" }, { label: "偏右", value: "85% 50%" }, { label: "左上", value: "15% 15%" }, { label: "右上", value: "85% 15%" }] }
+      - { name: body, label: 課程介紹（可分段；請避免「治療、治癒、改善疾病」等療效說法）, widget: markdown, required: false }
+      - { name: for_you, label: 適合對象（一行一項，可留空）, widget: list, required: false, field: { name: item, label: 項目, widget: string } }
+      - { name: includes, label: 課程內容（一行一項，可留空）, widget: list, required: false, field: { name: item, label: 項目, widget: string } }
+      - { name: duration, label: 課程時間（例 10:00–17:00、共 3 小時）, widget: string, required: false }
+      - { name: place, label: 上課地點, widget: string, required: false }
+      - { name: capacity, label: 課程人數（例 6–10 人小班）, widget: string, required: false }
+      - { name: teacher, label: 授課老師, widget: string, required: false, default: "㻴琳 Maureen" }
+      - { name: price, label: 課程費用（例 NT$3,600；留空＝不顯示）, widget: string, required: false }
+      - name: sessions
+        label: 上課日期／梯次（新增一筆＝一個日期，會出現在課程頁與報名表；狀態選「已結束」就不會出現在報名表）
+        widget: list
+        required: false
+        summary: "{{fields.date}}｜{{fields.status}}｜{{fields.place}}"
+        fields:
+          - { name: date, label: 日期（例 2027/1/18（六））, widget: string }
+          - { name: time, label: 時間（例 10:00–17:00）, widget: string, required: false }
+          - { name: place, label: 地點, widget: string, required: false }
+          - name: status
+            label: 狀態
+            widget: select
+            options: [招生中, 即將額滿, 已額滿, 已結束]
+            default: 招生中
+      - name: photos
+        label: 更多照片（可留空；建議橫式照片）
+        widget: list
+        required: false
+        summary: "{{fields.caption}}"
+        fields:
+          - { name: image, label: 照片, widget: image }
+          - { name: image_focus, label: 　↳ 人物位置（留空＝置中）, widget: select, required: false, options: [{ label: "置中", value: "50% 50%" }, { label: "偏上（保留頭部）", value: "50% 15%" }, { label: "偏下", value: "50% 85%" }, { label: "偏左", value: "15% 50%" }, { label: "偏右", value: "85% 50%" }] }
+          - { name: caption, label: 照片說明（可留空）, widget: string, required: false }
+      - { name: note, label: 報名提醒（例 請自備瑜伽墊；顯示在報名表備註欄，可留空）, widget: string, required: false }
+      - { name: button, label: 報名按鈕文字（留空＝「我要報名」）, widget: string, required: false }
+      - { name: signup_url, label: 其他報名連結（留空＝使用課程頁的線上報名表，報名資料會進 Google 試算表）, widget: string, required: false }
+
   # ──────────────── 常用：經常更新的內容 ────────────────
   - name: updates
     label: 常用更新

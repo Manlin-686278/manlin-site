@@ -1079,3 +1079,19 @@ body.space-airy { --sec-y: 88px; }
 }
 @media (min-width: 1081px) and (max-width: 1360px) { .brand__sub { display: none; } }
 @media (min-width: 1081px) and (max-width: 1240px) { .studio-btn { display: none; } }
+
+/* 後台「課程」新增的課程頁 */
+.topic__body { font-size: 1.02rem; line-height: 2; color: var(--text); margin: 0 auto 44px; max-width: 38em; }
+.topic__body p { margin: 0 0 1.1em; }
+.topic__body h2, .topic__body h3 { font-size: 1.2rem; letter-spacing: .14em; margin: 1.6em 0 .6em; color: var(--ink); }
+.topic__body ul, .topic__body ol { padding-left: 1.4em; margin: 0 0 1.1em; }
+.topic__body img { max-width: 100%; height: auto; border-radius: 6px; }
+.class-sessions__title { font-size: 1rem; letter-spacing: .14em; margin: 20px 0 10px; color: var(--gold); }
+.class-sessions { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.class-sessions li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 10px 12px; background: #fffdf8; border: 1px solid rgba(176, 141, 87, .25); border-radius: 4px; }
+.class-sessions__date { font-weight: 600; color: var(--ink); }
+.class-sessions small { color: var(--muted); }
+.class-sessions em { margin-left: auto; font-style: normal; font-size: .8rem; letter-spacing: .08em; padding: 2px 10px; border-radius: 999px; background: rgba(176, 141, 87, .15); color: var(--gold); }
+.class-sessions em[data-status="已額滿"], .class-sessions em[data-status="已結束"] { background: #eee; color: #888; }
+.class-photos .aw-gallery { margin-top: 0; }
+.hub-card__date { display: block; font-size: .82rem; color: var(--gold); letter-spacing: .06em; margin: -6px 0 10px; }

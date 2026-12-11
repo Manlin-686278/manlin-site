@@ -54,6 +54,25 @@ permalink: /courses/
           </div>
         </article>{% endif %}
 
+        <!-- 後台「課程」自行新增的課程 -->
+        {% assign cls = site.classes | sort: 'order', 'last' %}{% if cls and cls != empty %}<header class="heading reveal hub__heading">
+          <p class="eyebrow" lang="en">Upcoming Courses</p>
+          <h2>近期開課</h2>
+        </header>
+        <ul class="hub-list hub-list--classes">
+          {% for k in cls %}{% assign ksu = k.signup_url | strip %}{% assign k_ext = true %}{% if ksu == nil or ksu == empty %}{% capture ksu %}{{ k.url | relative_url }}#register{% endcapture %}{% assign k_ext = false %}{% endif %}{% assign kd = nil %}{% for x in k.sessions %}{% if kd == nil and x.status != '已結束' %}{% capture kd %}{{ x.date }}{% if x.time and x.time != empty %} {{ x.time }}{% endif %}{% endcapture %}{% endif %}{% endfor %}<li class="hub-card reveal" style="--i:{{ forloop.index0 }}">
+            {% if k.image and k.image != empty %}<div class="hub-card__img"><a href="{{ k.url | relative_url }}" tabindex="-1" aria-hidden="true"><img{% include focus.html f=k.image_focus %} src="{{ k.image | relative_url }}" alt="" width="300" height="300" loading="lazy"></a></div>{% endif %}
+            <div class="hub-card__body">
+              <h3><a class="hub-card__link" href="{{ k.url | relative_url }}">{{ k.title | escape }}</a></h3>
+              {% if kd and kd != empty %}<span class="hub-card__date">最近梯次：{{ kd | strip | escape }}</span>{% endif %}
+              <p>{{ k.summary | escape }}</p>
+              <a class="btn btn--gold btn--small" href="{{ ksu }}"{% if k_ext %} target="_blank" rel="noopener"{% endif %}>{{ k.button | default: hub.button | escape }}<span class="visually-hidden">：{{ k.title | escape }}</span></a>
+              <a class="btn btn--outline btn--small" href="{{ k.url | relative_url }}">課程介紹</a>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>{% endif %}
+
         <!-- 其他課程（沿用「探索更多」卡片） -->
         <header class="heading reveal hub__heading">
           <p class="eyebrow" lang="en">{{ hub.list_eyebrow | escape }}</p>

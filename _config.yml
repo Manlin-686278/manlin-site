@@ -13,3 +13,20 @@ exclude:
   - 資歷核對清單.md
   - tools/
   - preview/
+
+# 後台「課程」新增的課程：每一堂課是 _classes/ 裡的一個檔案，網址為 /classes/檔名/
+collections:
+  classes:
+    output: true
+    permalink: /classes/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: classes
+    values:
+      layout: class
+      key: courses
+      page_css: /css/awakening.css
+      page_js: /js/awakening.js
+      cta_href: "#register"

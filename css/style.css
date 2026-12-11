@@ -1098,17 +1098,25 @@ body.space-airy { --sec-y: 88px; }
 /* 標題換行：各行長度平均，避免最後一個字單獨掉到下一行 */
 h1, h2, h3 { text-wrap: balance; }
 
-/* 頂部選單：字更清楚、做成膠囊按鈕，目前所在頁面以金色標示 */
+/* 頂部選單：每一項前面加上小小的希臘風圓形圖示；目前所在頁面以金色細框標示 */
+.nav__ico { display: none; }
 @media (min-width: 1081px) {
-  .nav { gap: 4px; align-items: center; }
-  .nav a { color: var(--ink); font-weight: 600; font-size: .94rem; letter-spacing: .08em; padding: .42em .78em; border-radius: 999px; transition: color .3s, background-color .3s, box-shadow .3s; }
+  .nav { gap: 2px; align-items: center; }
+  .nav a { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-size: .9rem; letter-spacing: .1em; padding: 5px 10px 5px 6px; border-radius: 999px; border: 1px solid transparent; transition: color .3s, background-color .3s, border-color .3s; }
   .nav a::after { display: none; }
-  .nav a:hover { color: #8A6A35; background: rgba(180, 142, 78, .13); }
-  .nav a.is-active { color: #fff; background: linear-gradient(135deg, #C9A25E, #A9823F); box-shadow: 0 4px 12px rgba(169, 130, 63, .35); }
-  .cart { background: linear-gradient(135deg, #C9A25E, #A9823F); box-shadow: 0 4px 14px rgba(169, 130, 63, .35); font-weight: 600; }
+  .nav__ico { display: block; width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(180, 142, 78, .55); box-shadow: 0 2px 6px rgba(19, 57, 106, .12); transition: transform .4s var(--ease); }
+  .nav a:hover { color: #8A6A35; background: rgba(180, 142, 78, .1); }
+  .nav a:hover .nav__ico { transform: rotate(-8deg) scale(1.08); }
+  .nav a.is-active { color: #8A6A35; background: #FBF6EC; border-color: rgba(180, 142, 78, .6); }
+  .cart { background: linear-gradient(135deg, #C9A25E, #A9823F); box-shadow: 0 3px 10px rgba(169, 130, 63, .3); }
   .cart:hover { background: linear-gradient(135deg, #B8914D, #94712F); }
-  .studio-btn { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+  .studio-btn { border-color: rgba(19, 57, 106, .5); color: var(--ink); }
   .studio-btn:hover { background: var(--ink); color: #fff; }
 }
-@media (min-width: 1081px) and (max-width: 1400px) { .studio-btn { display: none; } }
-@media (min-width: 1081px) and (max-width: 1500px) { .brand__sub { display: none; } }
+@media (min-width: 1081px) and (max-width: 1480px) { .studio-btn { display: none; } }
+@media (min-width: 1081px) and (max-width: 1640px) { .brand__sub { display: none; } }
+/* 手機選單：圖示放在文字左邊 */
+@media (max-width: 1080px) {
+  .nav a { display: flex; align-items: center; gap: 12px; }
+  .nav__ico { display: block; width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(180, 142, 78, .5); }
+}

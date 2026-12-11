@@ -49,7 +49,7 @@
         </span>
       </a>
       <nav class="nav" id="nav" aria-label="主要導覽">
-        {% for e in h.entries %}<a href="{{ e.link | relative_url }}"{% if page.url == e.link %} class="is-active" aria-current="page"{% endif %}>{{ e.title | escape }}</a>
+        {% for e in h.entries %}<a href="{{ e.link | relative_url }}"{% if page.url == e.link %} class="is-active" aria-current="page"{% endif %}>{% if e.icon and e.icon != empty %}<img class="nav__ico" src="{{ e.icon | relative_url }}" alt="" width="26" height="26">{% endif %}<span>{{ e.title | escape }}</span></a>
         {% endfor %}
       </nav>
       <div class="topbar__actions">

@@ -276,3 +276,8 @@ html.js .aw-step.aw-fade.is-in { transform: none; }
 
 /* 這一頁的頁首在主視覺上方：保持可讀 */
 .page-awakening .float-cta { background: var(--aw-aegean, #294D70); }
+
+/* 常見問題（頌缽師培訓班） */
+.aw-policies.aw-faq { background: transparent; padding: 0; border-top: 1px solid rgba(156, 127, 74, .3); }
+.aw-faq summary { font-size: 1.02rem; }
+.aw-hero__title--long { font-size: clamp(1.9rem, 8.4vw, 4.2rem); letter-spacing: .16em; padding-left: .16em; }

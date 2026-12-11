@@ -183,6 +183,7 @@ collections:
                   - { label: 聲音美學, value: /method/ }
                   - { label: 關於㻴琳, value: /about/ }
                   - { label: 一日覺醒課, value: /courses/awakening/ }
+                  - { label: 一日頌缽師培訓班, value: /courses/singing-bowl/ }
                   - { label: 所有課程, value: /courses/ }
                   - { label: 探索更多, value: /explore/ }
               - { name: icon, label: 圖示（可換成老師自己的圖，建議正方形 PNG/SVG）, widget: image }
@@ -388,6 +389,196 @@ collections:
               - { name: intro, label: 說明, widget: string }
               - { name: goals_placeholder, label: 「希望獲得什麼」欄位的提示文字, widget: string }
               - { name: no_session_label, label: 尚無梯次時的選項文字, widget: string }
+              - { name: consent, label: 個資同意文字, widget: text }
+              - { name: button, label: 送出按鈕文字, widget: string }
+              - { name: success_title, label: 報名完成標題, widget: string }
+              - { name: success_text, label: 報名完成內文, widget: text }
+              - { name: waitlist_text, label: 候補時的提示, widget: string }
+          - name: closing
+            label: 10. 品牌結尾與聯絡
+            widget: object
+            fields:
+              - { name: image, label: ★ 背景圖（橫式）, widget: image }
+              - { name: image_focus, label: 　↳ 人物位置（照片被裁切時要保留哪一部分；留空＝置中）, widget: select, required: false, options: [{ label: "置中", value: "50% 50%" }, { label: "偏上（保留頭部）", value: "50% 15%" }, { label: "偏下", value: "50% 85%" }, { label: "偏左", value: "15% 50%" }, { label: "偏右", value: "85% 50%" }, { label: "左上", value: "15% 15%" }, { label: "右上", value: "85% 15%" }] }
+              - { name: image_alt, label: 圖片描述, widget: string }
+              - { name: poem, label: 結尾文案, widget: text }
+              - { name: brand, label: 品牌名稱, widget: string }
+              - { name: slogan, label: 品牌標語, widget: string }
+              - { name: phone, label: 聯絡電話, widget: string, required: false }
+              - { name: line_id, label: LINE ID, widget: string, required: false }
+              - { name: email, label: Email, widget: string, required: false }
+              - { name: button_book, label: 預約按鈕文字, widget: string }
+              - { name: button_line, label: LINE 按鈕文字（連結使用「㻴琳網站 → 連結」的 LINE 網址）, widget: string }
+              - { name: button_email, label: Email 按鈕文字, widget: string }
+          - name: policies
+            label: 頁尾說明
+            widget: object
+            fields:
+              - { name: privacy, label: 隱私權政策, widget: text }
+              - { name: cancellation, label: 報名與取消規則（請依工作室實際規定填寫；留空會顯示「報名確認時一併說明」）, widget: text, required: false }
+              - { name: safety, label: 課程安全說明（建議保留）, widget: text }
+
+      - name: bowl_training
+        label: 一日頌缽師培訓班（課程頁 /courses/singing-bowl/）
+        file: _data/bowl_training.json
+        format: json
+        editor: { preview: false }
+        fields:
+          - name: sessions
+            label: ★ 培訓梯次（新增一筆＝新增一個梯次，會出現在課程資訊與報名表的梯次選單；狀態選「已結束」就不會出現在報名表）
+            widget: list
+            required: false
+            summary: "{{fields.date}}｜{{fields.status}}｜{{fields.place}}"
+            fields:
+              - { name: date, label: 日期（例 2027/1/18（六））, widget: string }
+              - { name: time, label: 時間（例 10:00–18:00）, widget: string, required: false }
+              - { name: place, label: 地點, widget: string, required: false }
+              - name: status
+                label: 狀態
+                widget: select
+                options: [招生中, 即將額滿, 已額滿, 已結束]
+                default: 招生中
+          - { name: seo_title, label: 搜尋引擎標題, widget: string }
+          - { name: seo_description, label: 搜尋引擎與分享說明, widget: text }
+          - name: hero
+            label: 1. 主視覺
+            widget: object
+            fields:
+              - { name: image, label: ★ 背景大圖（橫式，建議 1600px 寬；會加上深藍色漸層讓字清楚）, widget: image }
+              - { name: image_focus, label: 　↳ 人物位置（照片被裁切時要保留哪一部分；留空＝置中）, widget: select, required: false, options: [{ label: "置中", value: "50% 50%" }, { label: "偏上（保留頭部）", value: "50% 15%" }, { label: "偏下", value: "50% 85%" }, { label: "偏左", value: "15% 50%" }, { label: "偏右", value: "85% 50%" }, { label: "左上", value: "15% 15%" }, { label: "右上", value: "85% 15%" }] }
+              - { name: image_alt, label: 圖片描述, widget: string }
+              - { name: eyebrow, label: 英文小標, widget: string }
+              - { name: title, label: 主標題, widget: string }
+              - { name: title_en, label: 英文名稱, widget: string }
+              - { name: subtitle, label: 副標題, widget: string }
+              - { name: slogan, label: 品牌標語, widget: string }
+              - { name: copy, label: 主視覺文案（按 Enter 換行；空一行＝分段）, widget: text }
+              - { name: button_primary, label: 金色按鈕文字（前往報名表）, widget: string }
+              - { name: button_secondary, label: 外框按鈕文字（前往課程流程）, widget: string }
+          - name: philosophy
+            label: 2. 課程理念
+            widget: object
+            fields:
+              - { name: eyebrow, label: 英文標題, widget: string }
+              - { name: heading, label: 中文標題, widget: string }
+              - { name: paragraphs, label: 段落, widget: list, field: { name: p, label: 段落, widget: text } }
+          - name: core
+            label: 3. 四大培訓模組
+            widget: object
+            fields:
+              - { name: eyebrow, label: 英文標題, widget: string }
+              - { name: heading, label: 中文標題, widget: string }
+              - name: items
+                label: 卡片（避免「療癒、治療、改善」等療效說法）
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: 標題, widget: string }
+                  - { name: en, label: 英文, widget: string }
+                  - { name: tagline, label: 小標（目前網頁不顯示）, widget: string, required: false }
+                  - { name: text, label: 說明（目前網頁不顯示）, widget: text, required: false }
+                  - { name: image, label: 圖片（建議橫式 4:3 或 3:2，人物完整顯示；直式圖會保留上半部、裁掉下方）, widget: image }
+                  - { name: image_focus, label: 　↳ 人物位置（照片被裁切時要保留哪一部分；留空＝置中）, widget: select, required: false, options: [{ label: "置中", value: "50% 50%" }, { label: "偏上（保留頭部）", value: "50% 15%" }, { label: "偏下", value: "50% 85%" }, { label: "偏左", value: "15% 50%" }, { label: "偏右", value: "85% 50%" }, { label: "左上", value: "15% 15%" }, { label: "右上", value: "85% 15%" }] }
+                  - { name: image_alt, label: 圖片描述, widget: string }
+          - name: journey
+            label: 4. 一天的培訓流程
+            widget: object
+            fields:
+              - { name: eyebrow, label: 英文標題, widget: string }
+              - { name: heading, label: 中文標題, widget: string }
+              - name: steps
+                label: 流程（可拖曳調整順序）
+                widget: list
+                summary: "{{fields.time}} {{fields.title}}"
+                fields:
+                  - { name: time, label: 左側時間（例 10:00）, widget: string }
+                  - { name: title, label: 標題, widget: string }
+                  - { name: text, label: 說明, widget: string }
+              - { name: note, label: 下方提示句, widget: string, required: false }
+          - name: experiences
+            label: 6. 實作練習照片（網頁顯示照片＋標題）
+            widget: object
+            fields:
+              - { name: eyebrow, label: 英文標題, widget: string }
+              - { name: heading, label: 中文標題, widget: string }
+              - name: items
+                label: 照片
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: 標題（顯示在照片下方）, widget: string }
+                  - { name: en, label: 英文小字（顯示在標題下方，可留空）, widget: string, required: false }
+                  - { name: text, label: 說明（網頁不顯示）, widget: text, required: false }
+                  - { name: image, label: ★ 照片（會裁成直式，手機上為正方形）, widget: image }
+                  - { name: image_focus, label: 　↳ 人物位置（照片被裁切時要保留哪一部分；留空＝置中）, widget: select, required: false, options: [{ label: "置中", value: "50% 50%" }, { label: "偏上（保留頭部）", value: "50% 15%" }, { label: "偏下", value: "50% 85%" }, { label: "偏左", value: "15% 50%" }, { label: "偏右", value: "85% 50%" }, { label: "左上", value: "15% 15%" }, { label: "右上", value: "85% 15%" }] }
+                  - { name: image_alt, label: 圖片描述, widget: string }
+          - { name: faq_heading, label: 7. 常見問題標題, widget: string, required: false }
+          - name: faq
+            label: 7. 常見問題（新增一筆＝多一題；沒有資料時網站不顯示這一區）
+            widget: list
+            required: false
+            summary: "{{fields.q}}"
+            fields:
+              - { name: q, label: 問題, widget: string }
+              - { name: a, label: 回答, widget: text }
+          - name: teacher
+            label: 6. 關於㻴琳老師
+            widget: object
+            fields:
+              - { name: eyebrow, label: 英文標題, widget: string }
+              - { name: heading, label: 中文標題, widget: string }
+              - { name: photo, label: ★ 老師本人照片（直式 4:5，請用本人照片）, widget: image }
+              - { name: photo_focus, label: 　↳ 人物位置（照片被裁切時要保留哪一部分；留空＝置中）, widget: select, required: false, options: [{ label: "置中", value: "50% 50%" }, { label: "偏上（保留頭部）", value: "50% 15%" }, { label: "偏下", value: "50% 85%" }, { label: "偏左", value: "15% 50%" }, { label: "偏右", value: "85% 50%" }, { label: "左上", value: "15% 15%" }, { label: "右上", value: "85% 15%" }] }
+              - { name: photo_alt, label: 照片描述, widget: string }
+              - { name: name, label: 姓名, widget: string }
+              - { name: title, label: 頭銜, widget: string }
+              - { name: studio, label: 工作室, widget: string }
+              - { name: bio, label: 簡介, widget: text }
+              - { name: credentials, label: 專業背景（請與證書核對後再填）, widget: list, field: { name: item, label: 項目, widget: string } }
+              - { name: motto, label: 品牌理念, widget: string }
+              - { name: note, label: 下方說明（建議保留）, widget: string, required: false }
+          - name: audience
+            label: 7. 適合對象
+            widget: object
+            fields:
+              - { name: eyebrow, label: 英文標題, widget: string }
+              - { name: heading, label: 中文標題, widget: string }
+              - { name: image, label: ★ 圖片（直式 4:5）, widget: image }
+              - { name: image_focus, label: 　↳ 人物位置（照片被裁切時要保留哪一部分；留空＝置中）, widget: select, required: false, options: [{ label: "置中", value: "50% 50%" }, { label: "偏上（保留頭部）", value: "50% 15%" }, { label: "偏下", value: "50% 85%" }, { label: "偏左", value: "15% 50%" }, { label: "偏右", value: "85% 50%" }, { label: "左上", value: "15% 15%" }, { label: "右上", value: "85% 15%" }] }
+              - { name: image_alt, label: 圖片描述, widget: string }
+              - { name: items, label: 適合的人, widget: list, field: { name: item, label: 項目, widget: string } }
+              - { name: closing, label: 結語, widget: text }
+          - name: info
+            label: 8. 課程資訊（邀請函；梯次請填在最上面的「培訓梯次」）
+            widget: object
+            fields:
+              - { name: eyebrow, label: 英文名稱, widget: string }
+              - { name: heading, label: 課程名稱, widget: string }
+              - name: rows
+                label: 資訊列（梯次也會自動列在下方）
+                widget: list
+                summary: "{{fields.label}}：{{fields.value}}"
+                fields:
+                  - { name: label, label: 項目, widget: string }
+                  - { name: value, label: 內容, widget: string }
+              - { name: price_label, label: 價格標籤, widget: string }
+              - { name: price, label: 價格（選填；留空就不顯示）, widget: string, required: false }
+              - { name: includes_heading, label: 課程包含標題, widget: string }
+              - { name: includes, label: 課程包含, widget: list, field: { name: item, label: 項目, widget: string } }
+              - { name: note, label: 下方小字, widget: string, required: false }
+              - { name: button, label: 報名按鈕文字, widget: string }
+          - name: form
+            label: 9. 線上報名表單
+            widget: object
+            fields:
+              - { name: endpoint, label: 報名表送出網址（留空＝使用「一日覺醒課」的報名表網址，報名會進同一張 Google 試算表，用「課程」欄區分）, widget: string, required: false }
+              - { name: eyebrow, label: 英文標題, widget: string }
+              - { name: heading, label: 標題, widget: string }
+              - { name: intro, label: 說明, widget: string }
+              - { name: goals_placeholder, label: 「希望獲得什麼」欄位的提示文字, widget: string }
+              - { name: no_session_label, label: 尚無梯次時的選項文字（請保留「頌缽師培訓」字樣，才不會和一日覺醒課的候補混在一起）, widget: string }
+              - { name: note_label, label: 「備註」欄位名稱, widget: string, required: false }
+              - { name: note_hint, label: 「備註」欄位旁的提示, widget: string, required: false }
               - { name: consent, label: 個資同意文字, widget: text }
               - { name: button, label: 送出按鈕文字, widget: string }
               - { name: success_title, label: 報名完成標題, widget: string }

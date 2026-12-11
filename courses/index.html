@@ -3,7 +3,7 @@
 layout: default
 key: courses
 title: 所有課程
-description: 㻴琳聲音美學所有課程與個人服務：一日覺醒課、七脈輪深度頌缽課、星座命盤、靈魂內在探索、卡巴拉生命樹、塔羅流年與情緒調香，線上報名與 LINE 預約。
+description: 㻴琳聲音美學所有課程與個人服務：一日覺醒課、一日頌缽師培訓班、七脈輪深度頌缽課、星座命盤、靈魂內在探索、卡巴拉生命樹、塔羅流年與情緒調香，線上報名與 LINE 預約。
 permalink: /courses/
 ---
 {% include vars.html %}{% assign hub = site.data.courses_hub %}{% assign a = site.data.awakening %}{% for e in h.entries %}{% if e.link == '/courses/awakening/' %}{% assign aw_entry = e %}{% endif %}{% endfor %}
@@ -33,6 +33,26 @@ permalink: /courses/
             </div>
           </div>
         </article>
+
+        <!-- 精選：一日頌缽師培訓班（文字到後台「一日頌缽師培訓班（課程頁）」修改） -->
+        {% assign bt2 = site.data.bowl_training %}{% if bt2.hero.title and bt2.hero.title != empty %}<article class="hub-feature hub-feature--alt reveal">
+          <a class="hub-feature__img" href="{{ '/courses/singing-bowl/' | relative_url }}" tabindex="-1" aria-hidden="true">
+            <img{% include focus.html f=bt2.hero.image_focus %} src="{{ bt2.hero.image | relative_url }}" alt="" width="640" height="440" loading="lazy">
+          </a>
+          <div class="hub-feature__body">
+            <p class="eyebrow" lang="en">Practitioner Training</p>
+            <h2>{{ bt2.info.heading | default: bt2.hero.title | escape }}</h2>
+            <p class="hub-feature__sub">{{ bt2.hero.subtitle | escape }}</p>
+            <ul class="hub-feature__meta">
+              {% for r in bt2.info.rows %}{% if forloop.index <= 3 %}<li><span>{{ r.label | escape }}</span>{{ r.value | escape }}</li>{% endif %}{% endfor %}
+              {% if bt2.info.price and bt2.info.price != empty %}<li><span>{{ bt2.info.price_label | default: '費用' | escape }}</span><strong>{{ bt2.info.price | escape }}</strong></li>{% endif %}
+            </ul>
+            <div class="btn-row">
+              <a class="btn btn--gold" href="{{ '/courses/singing-bowl/#register' | relative_url }}">{{ hub.featured_button_signup | escape }}</a>
+              <a class="btn btn--outline" href="{{ '/courses/singing-bowl/' | relative_url }}">{{ hub.featured_button_more | escape }}</a>
+            </div>
+          </div>
+        </article>{% endif %}
 
         <!-- 其他課程（沿用「探索更多」卡片） -->
         <header class="heading reveal hub__heading">

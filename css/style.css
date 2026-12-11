@@ -894,6 +894,8 @@ body.space-airy { --sec-y: 88px; }
   .hub-feature { grid-template-columns: 1.1fr 1fr; }
   .hub-feature__img { aspect-ratio: auto; min-height: 100%; }
   .hub-feature__body { padding: 44px 42px; align-self: center; }
+  .hub-feature--alt { grid-template-columns: 1fr 1.1fr; }
+  .hub-feature--alt .hub-feature__img { order: 2; }
   .hub-list { grid-template-columns: 1fr 1fr; gap: 22px; }
   .hub-card { grid-template-columns: 132px 1fr; padding: 20px; }
   .hub-steps ol { grid-template-columns: repeat(4, 1fr); }

@@ -189,7 +189,7 @@ function notify_(d, status) {
       d.topic ? null : '梯次：' + d.session,
       '人數：' + d.people + ' 位',
       '',
-      d.topic ? '㻴琳聲音美學期待與您相遇。' : '㻴琳聲音美學期待與您相遇，共同展開一場屬於自己的覺醒之旅。',
+      (d.topic || d.course.indexOf('覺醒') === -1) ? '㻴琳聲音美學期待與您相遇。' : '㻴琳聲音美學期待與您相遇，共同展開一場屬於自己的覺醒之旅。',
       '',
       CONFIG.BRAND,
       CONFIG.CONTACT,

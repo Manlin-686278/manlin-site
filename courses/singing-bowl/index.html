@@ -1,0 +1,311 @@
+---
+# 一日頌缽師培訓班・課程招生頁。文字、圖片與梯次請到後台「一日頌缽師培訓班（課程頁）」修改。
+layout: default
+key: bowl-training
+title: 一日頌缽師培訓班
+permalink: /courses/singing-bowl/
+page_css: /css/awakening.css
+page_js: /js/awakening.js
+page_fonts: "family=Playfair+Display:ital@1&family=Noto+Sans+TC:wght@400;500"
+cta_href: "#register"
+---
+{% include vars.html %}{% assign a = site.data.bowl_training %}{% assign mail_to = a.closing.email | default: s.links.email %}
+<div class="aw">
+
+  <!-- 1. 主視覺 -->
+  <section class="aw-hero" aria-labelledby="aw-title">
+    <img{% include focus.html f=a.hero.image_focus %} class="aw-hero__bg" src="{{ a.hero.image | relative_url }}" alt="" fetchpriority="high">
+    <div class="aw-hero__veil" aria-hidden="true"></div>
+    <img class="aw-hero__column aw-hero__column--l" src="{{ '/images/awakening/column.svg' | relative_url }}" alt="" aria-hidden="true">
+    <img class="aw-hero__column aw-hero__column--r" src="{{ '/images/awakening/column.svg' | relative_url }}" alt="" aria-hidden="true">
+    <div class="aw-wrap aw-hero__inner">
+      <img class="aw-hero__logo" src="{{ '/images/favicon.svg' | relative_url }}" alt="㻴琳 Maureen" width="64" height="64">
+      <p class="aw-eyebrow aw-eyebrow--light" lang="en">{{ a.hero.eyebrow | escape }}</p>
+      <h1 id="aw-title" class="aw-hero__title aw-hero__title--long">{{ a.hero.title | escape }}</h1>
+      <p class="aw-hero__en" lang="en">{{ a.hero.title_en | escape }}</p>
+      <p class="aw-hero__sub">{{ a.hero.subtitle | escape }}</p>
+      <span class="aw-rule aw-rule--light" aria-hidden="true"></span>
+      <p class="aw-hero__slogan">{{ a.hero.slogan | escape }}</p>
+      <p class="aw-hero__copy aw-fade">{{ a.hero.copy | escape | newline_to_br }}</p>
+      <div class="aw-btns aw-fade">
+        <a class="aw-btn aw-btn--gold" href="#register">{{ a.hero.button_primary | escape }}</a>
+        <a class="aw-btn aw-btn--ghost" href="#journey">{{ a.hero.button_secondary | escape }}</a>
+      </div>
+    </div>
+    <a class="aw-hero__scroll" href="#philosophy-aw" aria-label="往下閱讀"><span></span></a>
+  </section>
+
+  <!-- 2. 課程理念 -->
+  <section class="aw-sec aw-sec--ivory" id="philosophy-aw">
+    <div class="aw-wrap aw-narrow aw-center">
+      <p class="aw-eyebrow aw-fade" lang="en">{{ a.philosophy.eyebrow | escape }}</p>
+      <h2 class="aw-h2 aw-fade">{{ a.philosophy.heading | escape }}</h2>
+      <img class="aw-olive aw-fade" src="{{ '/images/awakening/olive.svg' | relative_url }}" alt="" aria-hidden="true" width="180" height="36">
+      {% for p in a.philosophy.paragraphs %}<p class="aw-lead aw-fade">{{ p | escape | newline_to_br }}</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 3. 四大核心面向 -->
+  <section class="aw-sec aw-sec--marble" id="core">
+    <div class="aw-wrap">
+      <header class="aw-head aw-fade">
+        <p class="aw-eyebrow" lang="en">{{ a.core.eyebrow | escape }}</p>
+        <h2 class="aw-h2">{{ a.core.heading | escape }}</h2>
+        <span class="aw-rule" aria-hidden="true"></span>
+      </header>
+      <ol class="aw-cards">
+        {% for x in a.core.items %}<li class="aw-card aw-fade" style="--d:{{ forloop.index0 }}">
+          <figure class="aw-card__img"><img{% include focus.html f=x.image_focus %} src="{{ x.image | relative_url }}" alt="{{ x.image_alt | escape }}" loading="lazy" width="600" height="700"></figure>
+          <div class="aw-card__body">
+            <span class="aw-card__no" lang="en">0{{ forloop.index }}</span>
+            <h3>{{ x.title | escape }}</h3>
+            <p class="aw-card__en" lang="en">{{ x.en | escape }}</p>
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. 一日旅程時間軸 -->
+  <section class="aw-sec aw-sec--night" id="journey">
+    <div class="aw-wrap">
+      <header class="aw-head aw-fade">
+        <p class="aw-eyebrow aw-eyebrow--light" lang="en">{{ a.journey.eyebrow | escape }}</p>
+        <h2 class="aw-h2 aw-h2--light">{{ a.journey.heading | escape }}</h2>
+        <span class="aw-rule aw-rule--light" aria-hidden="true"></span>
+      </header>
+      <ol class="aw-timeline">
+        {% for t in a.journey.steps %}<li class="aw-step aw-fade">
+          <span class="aw-step__time" lang="en">{{ t.time | escape }}</span>
+          <span class="aw-step__dot" aria-hidden="true"></span>
+          <div class="aw-step__body">
+            <h3>{{ t.title | escape }}</h3>
+            <p>{{ t.text | escape }}</p>
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+      {% if a.journey.note and a.journey.note != empty %}<p class="aw-journey__note aw-fade">{{ a.journey.note | escape }}</p>{% endif %}
+    </div>
+  </section>
+
+
+  <!-- 5. 適合對象 -->
+  <section class="aw-sec aw-sec--earth" id="for-you">
+    <div class="aw-wrap aw-for">
+      <figure class="aw-for__img aw-fade"><img{% include focus.html f=a.audience.image_focus %} src="{{ a.audience.image | relative_url }}" alt="{{ a.audience.image_alt | escape }}" loading="lazy" width="700" height="800"></figure>
+      <div class="aw-for__text aw-fade">
+        <p class="aw-eyebrow" lang="en">{{ a.audience.eyebrow | escape }}</p>
+        <h2 class="aw-h2 aw-h2--left">{{ a.audience.heading | escape }}</h2>
+        <ul class="aw-checks">{% for i in a.audience.items %}<li>{{ i | escape }}</li>{% endfor %}</ul>
+        <p class="aw-for__closing">{{ a.audience.closing | escape | newline_to_br }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 實作練習照片 -->
+  <section class="aw-sec aw-sec--ivory" id="experiences">
+    <div class="aw-wrap">
+      <header class="aw-head aw-fade">
+        <p class="aw-eyebrow" lang="en">{{ a.experiences.eyebrow | escape }}</p>
+        <h2 class="aw-h2">{{ a.experiences.heading | escape }}</h2>
+        <span class="aw-rule" aria-hidden="true"></span>
+      </header>
+      <ul class="aw-gallery">
+        {% for x in a.experiences.items %}<li class="aw-gallery__item aw-fade" style="--d:{{ forloop.index0 }}">
+          <figure class="aw-gallery__img"><img{% include focus.html f=x.image_focus %} src="{{ x.image | relative_url }}" alt="{{ x.image_alt | escape }}" loading="lazy" width="600" height="600"></figure>
+          <h3 class="aw-gallery__title">{{ x.title | escape }}</h3>
+          {% if x.en and x.en != empty %}<p class="aw-gallery__en" lang="en">{{ x.en | escape }}</p>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. 關於㻴琳老師 -->
+  <section class="aw-sec aw-sec--marble" id="maureen">
+    <div class="aw-wrap aw-teacher">
+      <figure class="aw-teacher__photo aw-fade"><img{% include focus.html f=a.teacher.photo_focus %} src="{{ a.teacher.photo | relative_url }}" alt="{{ a.teacher.photo_alt | escape }}" loading="lazy" width="600" height="750"></figure>
+      <div class="aw-teacher__text aw-fade">
+        <p class="aw-eyebrow" lang="en">{{ a.teacher.eyebrow | escape }}</p>
+        <h2 class="aw-h2 aw-h2--left">{{ a.teacher.heading | escape }}</h2>
+        <p class="aw-teacher__name">{{ a.teacher.name | escape }}</p>
+        <p class="aw-teacher__role">{{ a.teacher.title | escape }}<br>{{ a.teacher.studio | escape }}</p>
+        <p class="aw-teacher__bio">{{ a.teacher.bio | escape | newline_to_br }}</p>
+        <ul class="aw-creds">{% for c2 in a.teacher.credentials %}<li>{{ c2 | escape }}</li>{% endfor %}</ul>
+        <p class="aw-teacher__motto">{{ a.teacher.motto | escape }}</p>
+        {% if a.teacher.note and a.teacher.note != empty %}<p class="aw-small">{{ a.teacher.note | escape }}</p>{% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7b. 常見問題 -->
+  {% if a.faq and a.faq != empty %}<section class="aw-sec aw-sec--ivory" id="faq">
+    <div class="aw-wrap aw-narrow">
+      <header class="aw-head aw-fade">
+        <p class="aw-eyebrow" lang="en">Questions</p>
+        <h2 class="aw-h2">{{ a.faq_heading | default: '常見問題' | escape }}</h2>
+        <span class="aw-rule" aria-hidden="true"></span>
+      </header>
+      <div class="aw-policies aw-faq aw-fade">
+        {% for f in a.faq %}<details>
+          <summary>{{ f.q | escape }}</summary>
+          <p>{{ f.a | escape | newline_to_br }}</p>
+        </details>
+        {% endfor %}
+      </div>
+    </div>
+  </section>{% endif %}
+
+  <!-- 8. 課程資訊（邀請函） -->
+  <section class="aw-sec aw-sec--marble" id="info">
+    <div class="aw-wrap">
+      <div class="aw-invite aw-fade">
+        <p class="aw-eyebrow" lang="en">{{ a.info.eyebrow | escape }}</p>
+        <h2 class="aw-h2 aw-h2--navy">{{ a.info.heading | escape }}</h2>
+        <span class="aw-rule" aria-hidden="true"></span>
+        <dl class="aw-info">
+          {% for r in a.info.rows %}<div><dt>{{ r.label | escape }}</dt><dd>{{ r.value | escape }}</dd></div>
+          {% endfor %}
+        </dl>
+        {% if a.sessions and a.sessions != empty %}<div class="aw-sessions">
+          <h3>近期梯次</h3>
+          <ul>{% for x in a.sessions %}<li><span>{{ x.date | escape }}{% if x.time and x.time != empty %}　{{ x.time | escape }}{% endif %}</span>{% if x.place and x.place != empty %}<small>{{ x.place | escape }}</small>{% endif %}{% if x.status and x.status != empty %}<em data-status="{{ x.status | escape }}">{{ x.status | escape }}</em>{% endif %}</li>{% endfor %}</ul>
+        </div>{% endif %}
+        {% if a.info.price and a.info.price != empty %}<div class="aw-price">
+          <span>{{ a.info.price_label | escape }}</span>
+          <strong>{{ a.info.price | escape }}</strong>
+        </div>{% endif %}
+        <h3 class="aw-invite__sub">{{ a.info.includes_heading | escape }}</h3>
+        <ul class="aw-includes">{% for i in a.info.includes %}<li>{{ i | escape }}</li>{% endfor %}</ul>
+        {% if a.info.note and a.info.note != empty %}<p class="aw-small aw-center">{{ a.info.note | escape }}</p>{% endif %}
+        <a class="aw-btn aw-btn--gold aw-btn--lg" href="#register">{{ a.info.button | escape }}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. 線上報名表單 -->
+  <section class="aw-sec aw-sec--ivory" id="register">
+    <div class="aw-wrap aw-narrow">
+      <header class="aw-head aw-fade">
+        <p class="aw-eyebrow" lang="en">{{ a.form.eyebrow | escape }}</p>
+        <h2 class="aw-h2">{{ a.form.heading | escape }}</h2>
+        <span class="aw-rule" aria-hidden="true"></span>
+        <p class="aw-small">{{ a.form.intro | escape }}</p>
+      </header>
+      <form class="aw-form aw-fade" id="aw-form" novalidate
+        data-endpoint="{{ a.form.endpoint | default: site.data.awakening.form.endpoint | escape }}"
+        data-mailto="{{ mail_to | escape }}"
+        data-course="{{ a.info.heading | escape }}"
+        data-success-title="{{ a.form.success_title | escape }}"
+        data-success-text="{{ a.form.success_text | escape }}"
+        data-waitlist-text="{{ a.form.waitlist_text | escape }}">
+        <div class="aw-field">
+          <label for="f-name">姓名 <b aria-hidden="true">*</b></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="40">
+          <p class="aw-err" id="e-name"></p>
+        </div>
+        <div class="aw-grid2">
+          <div class="aw-field">
+            <label for="f-phone">手機號碼 <b aria-hidden="true">*</b></label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" placeholder="0912-345-678">
+            <p class="aw-err" id="e-phone"></p>
+          </div>
+          <div class="aw-field">
+            <label for="f-email">電子郵件 <b aria-hidden="true">*</b></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120">
+            <p class="aw-err" id="e-email"></p>
+          </div>
+        </div>
+        <div class="aw-grid2">
+          <div class="aw-field">
+            <label for="f-line">LINE ID <small>（選填）</small></label>
+            <input id="f-line" name="line_id" type="text" maxlength="40">
+          </div>
+          <div class="aw-field">
+            <label for="f-people">報名人數 <b aria-hidden="true">*</b></label>
+            <select id="f-people" name="people" required>
+              <option value="1">1 位</option><option value="2">2 位</option><option value="3">3 位</option><option value="4">4 位</option>
+            </select>
+          </div>
+        </div>
+        <div class="aw-field">
+          <label for="f-session">選擇課程梯次 <b aria-hidden="true">*</b></label>
+          <select id="f-session" name="session" required>
+            <option value="">請選擇</option>
+            {% for x in a.sessions %}{% if x.status != '已結束' %}{% capture sl %}{{ x.date }}{% if x.time and x.time != empty %} {{ x.time }}{% endif %}{% if x.place and x.place != empty %}｜{{ x.place }}{% endif %}{% endcapture %}<option value="頌缽師培訓｜{{ sl | strip | escape }}"{% if x.status == '已額滿' %} data-full="1"{% endif %}>{{ sl | strip | escape }}{% if x.status == '已額滿' %}（已額滿・登記候補）{% endif %}</option>{% endif %}{% endfor %}
+            <option value="{{ a.form.no_session_label | escape }}">{{ a.form.no_session_label | escape }}</option>
+          </select>
+          <p class="aw-err" id="e-session"></p>
+        </div>
+        <div class="aw-field">
+          <label for="f-goal">希望透過本課程獲得什麼 <small>（選填）</small></label>
+          <textarea id="f-goal" name="goal" rows="3" maxlength="500" placeholder="{{ a.form.goals_placeholder | escape }}"></textarea>
+        </div>
+        <div class="aw-field">
+          <label for="f-note">{{ a.form.note_label | default: '其他備註' | escape }} <small>（{{ a.form.note_hint | default: '選填' | escape }}）</small></label>
+          <textarea id="f-note" name="note" rows="2" maxlength="500"></textarea>
+        </div>
+        <div class="aw-hp" aria-hidden="true">
+          <label for="f-web">請勿填寫此欄</label>
+          <input id="f-web" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="aw-field aw-consent">
+          <label><input type="checkbox" name="consent" id="f-consent" required> <span>{{ a.form.consent | escape }} <a href="#policies">查看隱私權政策</a></span></label>
+          <p class="aw-err" id="e-consent"></p>
+        </div>
+        <button class="aw-btn aw-btn--gold aw-btn--lg aw-btn--block" type="submit">{{ a.form.button | escape }}</button>
+        <p class="aw-form__status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="aw-done" id="aw-done" hidden tabindex="-1">
+        <img src="{{ '/images/shop/flower-of-life.svg' | relative_url }}" alt="" width="72" height="72">
+        <h3 class="aw-done__title"></h3>
+        <p class="aw-done__text"></p>
+        <p class="aw-done__extra"></p>
+        {% if s.links.line_url and s.links.line_url != empty %}<a class="aw-btn aw-btn--ghost-dark" href="{{ s.links.line_url }}" target="_blank" rel="noopener">{{ a.closing.button_line | escape }}</a>{% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. 品牌結尾與聯絡 -->
+  <section class="aw-closing" id="contact">
+    <img{% include focus.html f=a.closing.image_focus %} class="aw-closing__bg" src="{{ a.closing.image | relative_url }}" alt="" loading="lazy">
+    <div class="aw-closing__veil" aria-hidden="true"></div>
+    <div class="aw-wrap aw-narrow aw-center aw-closing__inner">
+      <p class="aw-closing__poem aw-fade">{{ a.closing.poem | escape | newline_to_br }}</p>
+      <span class="aw-rule aw-rule--light" aria-hidden="true"></span>
+      <p class="aw-closing__brand">{{ a.closing.brand | escape }}</p>
+      <p class="aw-closing__slogan">{{ a.closing.slogan | escape }}</p>
+      <ul class="aw-contact">
+        {% if a.closing.phone and a.closing.phone != empty %}<li><span>聯絡電話</span><a href="tel:{{ a.closing.phone | escape }}">{{ a.closing.phone | escape }}</a></li>{% endif %}
+        {% if a.closing.line_id and a.closing.line_id != empty %}<li><span>LINE ID</span>{{ a.closing.line_id | escape }}</li>{% endif %}
+        {% if mail_to and mail_to != empty %}<li><span>Email</span><a href="mailto:{{ mail_to | escape }}">{{ mail_to | escape }}</a></li>{% endif %}
+      </ul>
+      <div class="aw-btns aw-btns--center">
+        <a class="aw-btn aw-btn--gold" href="#register">{{ a.closing.button_book | escape }}</a>
+        {% if s.links.line_url and s.links.line_url != empty %}<a class="aw-btn aw-btn--ghost" href="{{ s.links.line_url }}" target="_blank" rel="noopener">{{ a.closing.button_line | escape }}</a>{% endif %}
+        {% if mail_to and mail_to != empty %}<a class="aw-btn aw-btn--ghost" href="mailto:{{ mail_to | escape }}">{{ a.closing.button_email | escape }}</a>{% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 隱私權、報名與取消、課程安全 -->
+  <section class="aw-policies" id="policies">
+    <div class="aw-wrap aw-narrow">
+      <details>
+        <summary>隱私權政策</summary>
+        <p>{{ a.policies.privacy | escape | newline_to_br }}</p>
+      </details>
+      <details>
+        <summary>報名與取消規則</summary>
+        <p>{% if a.policies.cancellation and a.policies.cancellation != empty %}{{ a.policies.cancellation | escape | newline_to_br }}{% else %}報名確認後，我們會以電話、LINE 或電子郵件與您聯繫，並一併說明繳費、改期與取消方式。如有任何疑問，歡迎隨時來電或透過 LINE 詢問。{% endif %}</p>
+      </details>
+      <details>
+        <summary>課程安全說明</summary>
+        <p>{{ a.policies.safety | escape | newline_to_br }}</p>
+      </details>
+    </div>
+  </section>
+</div>

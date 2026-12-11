@@ -1097,3 +1097,18 @@ body.space-airy { --sec-y: 88px; }
 .hub-card__date { display: block; font-size: .82rem; color: var(--gold); letter-spacing: .06em; margin: -6px 0 10px; }
 /* 標題換行：各行長度平均，避免最後一個字單獨掉到下一行 */
 h1, h2, h3 { text-wrap: balance; }
+
+/* 頂部選單：字更清楚、做成膠囊按鈕，目前所在頁面以金色標示 */
+@media (min-width: 1081px) {
+  .nav { gap: 4px; align-items: center; }
+  .nav a { color: var(--ink); font-weight: 600; font-size: .94rem; letter-spacing: .08em; padding: .42em .78em; border-radius: 999px; transition: color .3s, background-color .3s, box-shadow .3s; }
+  .nav a::after { display: none; }
+  .nav a:hover { color: #8A6A35; background: rgba(180, 142, 78, .13); }
+  .nav a.is-active { color: #fff; background: linear-gradient(135deg, #C9A25E, #A9823F); box-shadow: 0 4px 12px rgba(169, 130, 63, .35); }
+  .cart { background: linear-gradient(135deg, #C9A25E, #A9823F); box-shadow: 0 4px 14px rgba(169, 130, 63, .35); font-weight: 600; }
+  .cart:hover { background: linear-gradient(135deg, #B8914D, #94712F); }
+  .studio-btn { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+  .studio-btn:hover { background: var(--ink); color: #fff; }
+}
+@media (min-width: 1081px) and (max-width: 1400px) { .studio-btn { display: none; } }
+@media (min-width: 1081px) and (max-width: 1500px) { .brand__sub { display: none; } }
